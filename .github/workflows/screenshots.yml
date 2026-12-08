@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 env:
   CIQ_IMAGE: ghcr.io/matco/connectiq-tester:latest
@@ -32,30 +33,35 @@ jobs:
         if: always()
         run: bash ci/annotate.sh shots.log "Screenshots"
 
-      # The images are also attached as base64 notices, so they can be read through the checks API.
-      - name: Attach fenix7 and venu3
+      # The images are also published as base64 text in "screenshots N" check runs (64 KB each),
+      # so they can be read through the checks API.
+      - name: Publish as check runs
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          for f in shots/fenix7-*.png shots/venu3-*.png shots/*-debug.png; do
-            [ -f "$f" ] && echo "::notice title=$(basename "$f")::$(base64 -w0 "$f")"
+          mkdir -p pack
+          n=0
+          size=0
+          : > pack/0.txt
+          for f in shots/*.png; do
+            [ -f "$f" ] || continue
+            line="$(basename "$f") $(base64 -w0 "$f")"
+            if [ $((size + ${#line} + 1)) -gt 60000 ] && [ "$size" -gt 0 ]; then
+              n=$((n + 1))
+              size=0
+              : > "pack/$n.txt"
+            fi
+            echo "$line" >> "pack/$n.txt"
+            size=$((size + ${#line} + 1))
           done
-          true
-
-      - name: Attach the other watches
-        if: always()
-        run: |
-          for f in shots/fr255s-*.png shots/venusq2-*.png; do
-            [ -f "$f" ] && echo "::notice title=$(basename "$f")::$(base64 -w0 "$f")"
+          for p in pack/*.txt; do
+            [ -s "$p" ] || continue
+            jq -n --arg sha "$GITHUB_SHA" --arg name "screenshots $(basename "$p" .txt)" --rawfile text "$p" \
+              '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral",
+                output: {title: $name, summary: "PNG screenshots, one per line: <file> <base64>", text: $text}}' \
+              | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - --jq '.id'
           done
-          true
-
-      - name: Attach fenix6pro
-        if: always()
-        run: |
-          for f in shots/fenix6pro-*.png; do
-            [ -f "$f" ] && echo "::notice title=$(basename "$f")::$(base64 -w0 "$f")"
-          done
-          true
 
       - name: Upload
         if: always()
