@@ -264,18 +264,23 @@ class GameRenderer {
             if (x + halfW < 0.0 || x - halfW > _w) {
                 continue;
             }
-            var dyingP = 0.0;
-            if (z.state == ZState.DYING) {
-                dyingP = MathUtil.clampF(z.stateTime / Config.DEATH_TIME, 0.0, 1.0);
-            }
-            drawZombieFigure(dc, x, groundY(z.dist), h, z.kind, z.animPhase,
-                z.hitFlash > 0.0, z.state == ZState.ATTACK, dyingP, z.hp, z.maxHp);
+            drawZombieFigure(dc, x, groundY(z.dist), h, z);
         }
     }
 
     // Draws one zombie standing on (x, feetY), facing the player, h pixels tall.
-    function drawZombieFigure(dc as Dc, x as Float, feetY as Float, h as Float, kind as Number, phase as Float,
-            flash as Boolean, attacking as Boolean, dyingP as Float, hp as Number, maxHp as Number) as Void {
+    // (Older watches accept at most 9 arguments per method, hence the Zombie parameter.)
+    function drawZombieFigure(dc as Dc, x as Float, feetY as Float, h as Float, z as Zombie) as Void {
+        var kind = z.kind;
+        var phase = z.animPhase;
+        var flash = z.hitFlash > 0.0;
+        var attacking = z.state == ZState.ATTACK;
+        var hp = z.hp;
+        var maxHp = z.maxHp;
+        var dyingP = 0.0;
+        if (z.state == ZState.DYING) {
+            dyingP = MathUtil.clampF(z.stateTime / Config.DEATH_TIME, 0.0, 1.0);
+        }
         var skin = 0x55AA55;
         var cloth = 0x0055AA;
         var widthMul = 0.42;

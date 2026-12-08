@@ -35,13 +35,17 @@ tests=$(grep -E 'PASS|FAIL|ERROR|Exception|assert|Executing test|Test(s)? ' "$lo
 # A single summary annotation with everything, readable through the API.
 {
     echo "$title: $errors error(s), $warnings warning(s)"
-    grep -E '^(ERROR|WARNING): ' /tmp/messages.txt | head -120
+    icons=$(grep -c 'launcher icon' /tmp/messages.txt)
+    if [ "$icons" -gt 0 ]; then
+        echo "($icons launcher icon warning(s): the icon is scaled automatically)"
+    fi
+    grep -E '^(ERROR|WARNING): ' /tmp/messages.txt | grep -v 'launcher icon' | head -120
     if [ -n "$tests" ]; then
         echo "--- tests ---"
         echo "$tests"
     fi
     echo "--- end of log ---"
-    tail -25 "$log"
+    grep -v 'launcher icon' "$log" | tail -25
 } | head -c 30000 > /tmp/summary.txt
 
 if [ "$errors" -gt 0 ] || grep -qE '^(FAILED|Failure!|Compilation failed)' "$log"; then
