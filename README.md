@@ -6,6 +6,12 @@ Le joueur **tourne réellement sur lui-même** : la boussole de la montre orient
 arrivent de toutes les directions. On les abat à l'arbalète avant qu'ils ne soient au contact, sinon ils
 attaquent et retirent des points de vie.
 
+![Fenix 7 : partie, attaque, intro de niveau, titre, fin de partie](docs/screenshots-fenix7.png)
+
+<img src="docs/screenshot-venu3-game.png" width="300" alt="Venu 3 (AMOLED)"> <img src="docs/screenshots-venusq2.png" width="500" alt="Venu Sq 2 (écran rectangulaire)">
+
+*Captures du simulateur Connect IQ (Fenix 7, Venu 3, Venu Sq 2), générées par le workflow « Screenshots ».*
+
 ## Modes de jeu
 
 - **Survie** : vagues infinies, de plus en plus difficiles : plus de zombies, plus rapides, et des types
@@ -82,6 +88,11 @@ montres et le simulateur. Il :
 Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour
 le Connect IQ Store.
 
+Le workflow **Screenshots** (`.github/workflows/screenshots.yml`) lance une version de démonstration
+(`ci/demo`) dans le simulateur sur 5 montres. Il capture chaque scène et vérifie que l'app ne plante
+pas. Il se lance à la main (« Run workflow ») ou pour tout commit dont le message contient `[screenshots]`.
+Les images se trouvent dans l'artefact **screenshots**.
+
 ### En local
 
 1. Installe le [SDK Connect IQ](https://developer.garmin.com/connect-iq/sdk/) et VS Code avec l'extension
@@ -125,3 +136,4 @@ Branche la montre en USB, puis copie le fichier `ZombieCompass-<ta montre>.prg` 
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
 | `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |
+| `ci/`                          | scripts de la CI : compilation, annotations, captures d'écran |
