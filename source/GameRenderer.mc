@@ -381,10 +381,15 @@ class GameRenderer {
 
             // Health pips for tough zombies
             if (maxHp > 1 && dyingP == 0.0) {
-                var pipW = w * 0.9 / maxHp;
-                var pipH = h * 0.025 < 2.0 ? 2.0 : h * 0.025;
-                var px = x - w * 0.45;
+                // Bar above the head, kept small and below the compass strip for close zombies.
+                var barW = MathUtil.clampF(w * 0.9, 6.0 * _u, 36.0 * _u);
+                var pipW = barW / maxHp;
+                var pipH = MathUtil.clampF(h * 0.025, 2.0, 4.0 * _u);
+                var px = x - barW / 2.0;
                 var py = top - pipH * 2.5;
+                if (py < _h * 0.25) {
+                    py = _h * 0.25;
+                }
                 for (var i = 0; i < maxHp; i++) {
                     dc.setColor(i < hp ? COL_RED : COL_DIM, Graphics.COLOR_TRANSPARENT);
                     dc.fillRectangle(px + i * pipW, py, pipW * 0.8, pipH);
@@ -449,8 +454,11 @@ class GameRenderer {
     }
 
     private function _drawCrosshair(dc as Dc, model as GameModel) as Void {
+        if (model.state != Config.STATE_PLAYING) {
+            return;   // keeps the wave / level messages readable
+        }
         var ay = _horizon - _h * 0.03;
-        var onTarget = model.state == Config.STATE_PLAYING && model.findTarget(model.heading) != null;
+        var onTarget = model.findTarget(model.heading) != null;
         var col = onTarget ? COL_RED : COL_WHITE;
         var g = 4.0 * _u;
         var l = 7.0 * _u;

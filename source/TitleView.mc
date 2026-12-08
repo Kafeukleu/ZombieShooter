@@ -30,11 +30,11 @@ class TitleView extends WatchUi.View {
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         _renderer.drawBackground(dc, 100.0);
-        _renderer.drawZombieFigure(dc, w * 0.5, h * 0.86, h * 0.5, _zombie);
+        _renderer.drawZombieFigure(dc, w * 0.5, h * 0.84, h * 0.42, _zombie);
 
         _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, 0x55FF00, just);
         _renderer.drawOutlined(dc, w / 2, h * 0.29, Graphics.FONT_SMALL, _bottom, 0xFFFFFF, just);
-        _renderer.drawOutlined(dc, w / 2, h * 0.92, Graphics.FONT_XTINY, _press, 0xFFFF00, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.87, Graphics.FONT_XTINY, _press, 0xFFFF00, just);
     }
 }
 
