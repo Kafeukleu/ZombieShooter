@@ -80,6 +80,15 @@ class ResultDelegate extends WatchUi.BehaviorDelegate {
         _mode = mode;
     }
 
+    // START also as a key: on some touch watches the button does not raise onSelect.
+    function onKey(keyEvent as WatchUi.KeyEvent) as Boolean {
+        if (keyEvent.getKey() == WatchUi.KEY_ENTER) {
+            _restart();
+            return true;
+        }
+        return BehaviorDelegate.onKey(keyEvent);
+    }
+
     function onSelect() as Boolean {
         _restart();
         return true;

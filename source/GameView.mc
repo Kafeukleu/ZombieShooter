@@ -59,6 +59,7 @@ class GameView extends WatchUi.View {
 
         compass.update(dt);
         model.heading = compass.heading;
+        model.aimAssist = compass.manual ? Config.MANUAL_AIM_ASSIST_DEG : Config.AIM_ASSIST_DEG;
         model.update(dt);
         _handleEvents(model.consumeEvents());
 
@@ -75,9 +76,14 @@ class GameView extends WatchUi.View {
         model.shoot();
     }
 
+    // True when the buttons and the touch screen turn the view (manual mode, game running).
+    function canTurn() as Boolean {
+        return compass.manual && !model.isOver();
+    }
+
     // Manual rotation. Returns false when the compass drives the view.
     function turn(deltaDeg as Float) as Boolean {
-        if (!compass.manual || model.isOver()) {
+        if (!canTurn()) {
             return false;
         }
         compass.rotate(deltaDeg);
@@ -171,13 +177,26 @@ class GameView extends WatchUi.View {
 // Inputs during the game.
 class GameDelegate extends WatchUi.BehaviorDelegate {
     private var _view as GameView;
+    private var _dragX as Number or Null = null;
+    private var _lastDragMs as Number = 0;
+    private var _degPerPx as Float;
 
     function initialize(view as GameView) {
         BehaviorDelegate.initialize();
         _view = view;
+        _degPerPx = Config.FOV_DEG / System.getDeviceSettings().screenWidth;
     }
 
-    // START / ENTER: fire
+    // START / ENTER: fire. Handled as a key because on some touch watches (Venu Sq 2, vivoactive...)
+    // this button does not raise onSelect. Returning true keeps onSelect from firing a second time.
+    function onKey(keyEvent as WatchUi.KeyEvent) as Boolean {
+        if (keyEvent.getKey() == WatchUi.KEY_ENTER) {
+            _view.shoot();
+            return true;
+        }
+        return BehaviorDelegate.onKey(keyEvent);
+    }
+
     function onSelect() as Boolean {
         _view.shoot();
         return true;
@@ -199,18 +218,39 @@ class GameDelegate extends WatchUi.BehaviorDelegate {
         return _view.turn(-Config.MANUAL_STEP_DEG);
     }
 
-    // Swipes rotate the view in manual mode (swipe left = turn right, like dragging the world).
+    // Touch screens, manual mode: the landscape follows the finger (drag left = turn right).
+    // Dragging rather than swiping: some watches (Venu 3) never report a swipe to the right.
+    function onDrag(dragEvent as WatchUi.DragEvent) as Boolean {
+        if (!_view.canTurn()) {
+            _dragX = null;
+            return false;
+        }
+        _lastDragMs = System.getTimer();
+        var x = dragEvent.getCoordinates()[0];
+        var type = dragEvent.getType();
+        var last = type == WatchUi.DRAG_TYPE_START ? null : _dragX;
+        _dragX = type == WatchUi.DRAG_TYPE_STOP ? null : x;
+        if (last != null && x != last) {
+            _view.turn((last - x) * _degPerPx);
+        }
+        return true;
+    }
+
+    // The drag above already turned the view: swallow the horizontal swipe that ends it.
     function onSwipe(swipeEvent as WatchUi.SwipeEvent) as Boolean {
         var dir = swipeEvent.getDirection();
-        if (dir == WatchUi.SWIPE_LEFT) {
-            return _view.turn(Config.MANUAL_STEP_DEG);
-        } else if (dir == WatchUi.SWIPE_RIGHT) {
-            return _view.turn(-Config.MANUAL_STEP_DEG);
+        if (dir == WatchUi.SWIPE_LEFT || dir == WatchUi.SWIPE_RIGHT) {
+            return _view.canTurn();
         }
         return false;
     }
 
     function onBack() as Boolean {
+        // Some touch watches (Venu Sq 2) also turn a swipe to the right into BACK. Right after a drag,
+        // the player is turning, not asking for the pause menu.
+        if (_lastDragMs != 0 && System.getTimer() - _lastDragMs < 500) {
+            return true;
+        }
         _view.pause();
         return true;
     }

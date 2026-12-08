@@ -10,6 +10,7 @@ class GameModel {
     var time as Float = 0.0;
 
     var heading as Float = 0.0;             // player direction (degrees), set by the view
+    var aimAssist as Float = Config.AIM_ASSIST_DEG;   // extra hit cone (degrees), set by the view
 
     var hp as Number = Config.PLAYER_MAX_HP;
     var maxHp as Number = Config.PLAYER_MAX_HP;
@@ -138,7 +139,8 @@ class GameModel {
         var target = findTarget(heading);
         if (target != null) {
             target.pendingHits += 1;
-            bolts.add(new Bolt(heading, target, target.dist));
+            // Aimed at the zombie: with the aim assist it may be a few degrees off the heading.
+            bolts.add(new Bolt(target.bearing, target, target.dist));
         } else {
             bolts.add(new Bolt(heading, null, Config.MISS_FLIGHT_DIST));
             comboHits = 0;
@@ -158,7 +160,7 @@ class GameModel {
             }
             var rel = MathUtil.absF(MathUtil.wrapDeg(z.bearing - aimDeg));
             var tol = MathUtil.angularHalfWidth(Config.ZOMBIE_HALF_WIDTH * ZombieKind.scale(z.kind), z.dist)
-                + Config.AIM_ASSIST_DEG;
+                + aimAssist;
             if (rel <= tol && z.dist < bestDist) {
                 best = z;
                 bestDist = z.dist;
@@ -214,8 +216,8 @@ class GameModel {
     function spawn(kind as Number) as Zombie {
         var bearing = 0.0;
         if (!_firstSpawnDone) {
-            // The very first zombie shows up in front of the player.
-            bearing = heading + MathUtil.randRange(-15.0, 15.0);
+            // The very first zombie shows up in front of the player, within the manual mode cone.
+            bearing = heading + MathUtil.randRange(-8.0, 8.0);
             _firstSpawnDone = true;
         } else {
             bearing = _pickBearing();

@@ -77,7 +77,7 @@ class GameRenderer {
         _txtLevelCleared = _str(Rez.Strings.LevelCleared);
         _txtBoss = _str(Rez.Strings.BossIncoming);
         _txtNoCompass = _str(Rez.Strings.NoCompass);
-        _txtManualHint = _str(Rez.Strings.ManualHint);
+        _txtManualHint = _str(_hasUpDownButtons() ? Rez.Strings.ManualHint : Rez.Strings.ManualHintTouch);
         _txtTurnToAim = _str(Rez.Strings.TurnToAim);
         _txtGameOver = _str(Rez.Strings.GameOver);
         _txtVictory = _str(Rez.Strings.Victory);
@@ -525,7 +525,8 @@ class GameRenderer {
 
     private function _drawCompassStrip(dc as Dc, model as GameModel, heading as Float) as Void {
         var y = _h * 0.115;
-        var halfW = _w * 0.27;
+        // Narrower on round screens, where the top of the circle leaves less room.
+        var halfW = _w * (_round ? 0.27 : 0.36);
         var pxPerDeg = halfW / STRIP_HALF_DEG;
         var font = Graphics.FONT_XTINY;
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
@@ -784,6 +785,15 @@ class GameRenderer {
     private function _penPx(px as Float) as Number {
         var p = px.toNumber();
         return p < 1 ? 1 : p;
+    }
+
+    // False on touch watches without UP / DOWN buttons (Venu, vivoactive): they turn by dragging.
+    private function _hasUpDownButtons() as Boolean {
+        var ds = System.getDeviceSettings();
+        if (ds has :inputButtons) {
+            return (ds.inputButtons & (System.BUTTON_INPUT_UP | System.BUTTON_INPUT_DOWN)) != 0;
+        }
+        return !ds.isTouchScreen;
     }
 
     private function _str(id as ResourceId) as String {

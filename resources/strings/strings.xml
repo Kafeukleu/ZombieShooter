@@ -17,7 +17,7 @@
     <string id="WavePrefix">Wave</string>
     <string id="Completed">Completed</string>
     <string id="ManualControl">Manual control</string>
-    <string id="ManualOn">UP/DOWN, swipe</string>
+    <string id="ManualOn">UP/DOWN, drag</string>
     <string id="ManualOff">Compass</string>
     <string id="Vibration">Vibration</string>
     <string id="Sound">Sound</string>
@@ -35,6 +35,7 @@
     <string id="BossIncoming">A boss is coming!</string>
     <string id="NoCompass">No compass: manual mode</string>
     <string id="ManualHint">UP/DOWN to turn</string>
+    <string id="ManualHintTouch">Drag to turn</string>
     <string id="Directions">N NE E SE S SW W NW</string>
 
     <!-- Results -->

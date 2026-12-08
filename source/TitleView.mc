@@ -43,6 +43,15 @@ class TitleDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
     }
 
+    // START also as a key: on some touch watches the button does not raise onSelect.
+    function onKey(keyEvent as WatchUi.KeyEvent) as Boolean {
+        if (keyEvent.getKey() == WatchUi.KEY_ENTER) {
+            Nav.pushMainMenu();
+            return true;
+        }
+        return BehaviorDelegate.onKey(keyEvent);
+    }
+
     function onSelect() as Boolean {
         Nav.pushMainMenu();
         return true;

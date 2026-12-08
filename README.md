@@ -34,12 +34,12 @@ tir raté ou un coup reçu le remet à ×1.
 
 ## Commandes
 
-| Action                    | Boutons                 | Écran tactile         |
-|---------------------------|-------------------------|-----------------------|
-| Viser                     | tourner sur soi-même    | tourner sur soi-même  |
-| Tirer                     | START / ENTER           | tap                   |
-| Pause                     | RETOUR (ou MENU)        | bouton retour         |
-| Tourner (mode manuel)     | HAUT / BAS (±20°)       | glisser gauche/droite |
+| Action                    | Boutons                 | Écran tactile            |
+|---------------------------|-------------------------|--------------------------|
+| Viser                     | tourner sur soi-même    | tourner sur soi-même     |
+| Tirer                     | START / ENTER           | tap                      |
+| Pause                     | RETOUR (ou MENU)        | bouton retour            |
+| Tourner (mode manuel)     | HAUT / BAS (±20°)       | faire glisser le paysage |
 
 ### Écran de jeu
 
@@ -55,8 +55,12 @@ tir raté ou un coup reçu le remet à ×1.
 ## Boussole et mode manuel
 
 Le jeu lit `Sensor.getInfo().heading` à chaque image et lisse la valeur. Si la montre ne donne aucun cap
-pendant 3 s (pas de magnétomètre, simulateur…), le jeu passe tout seul en **mode manuel**. On peut aussi
-forcer ce mode dans **Options → Contrôle manuel**.
+pendant 3 s (pas de magnétomètre…), le jeu passe tout seul en **mode manuel**. On peut aussi forcer ce
+mode dans **Options → Contrôle manuel**. Le simulateur, lui, donne un cap fixe (le nord) : il faut y
+activer cette option pour pouvoir tourner.
+
+En mode manuel, la visée est plus tolérante (`MANUAL_AIM_ASSIST_DEG`, 10°) : avec des pas de 20°, une des
+positions vise toujours le zombie. Sur écran tactile, le paysage suit le doigt.
 
 La fréquence de mise à jour du cap dépend du modèle de montre. Les réglages sont dans `source/Config.mc` :
 

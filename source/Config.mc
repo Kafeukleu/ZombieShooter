@@ -23,6 +23,7 @@ module Config {
     const MISS_FLIGHT_DIST = 14.0;       // visual distance of a missed bolt
     const ZOMBIE_HALF_WIDTH = 0.55;      // hit box half width at scale 1 (units)
     const AIM_ASSIST_DEG = 2.5;          // extra tolerance added to the hit cone
+    const MANUAL_AIM_ASSIST_DEG = 10.0;  // manual mode: half a MANUAL_STEP_DEG, so one step always lines up
 
     // Zombies
     const ATTACK_INTERVAL = 1.5;         // seconds between two hits

@@ -73,6 +73,21 @@ function testTargetSelection(logger as Logger) as Boolean {
 }
 
 (:test)
+function testManualAimAssist(logger as Logger) as Boolean {
+    // Manual mode turns by MANUAL_STEP_DEG: a far zombie half a step away must still be hittable.
+    var m = newPlayingModel(Config.MODE_SURVIVAL, 1);
+    var z = new Zombie(ZombieKind.WALKER, Config.MANUAL_STEP_DEG / 2.0 - 0.5, Config.SPAWN_DIST, 1.0);
+    m.zombies.add(z);
+    Test.assertMessage(m.findTarget(0.0) == null, "too far off for the compass cone");
+    m.aimAssist = Config.MANUAL_AIM_ASSIST_DEG;
+    Test.assertMessage(m.findTarget(0.0) == z, "inside the manual cone");
+    m.heading = 0.0;
+    Test.assertMessage(m.shoot(), "fires");
+    Test.assertMessage(approxEq(m.bolts[0].bearing, z.bearing, 0.01), "the bolt flies towards the zombie");
+    return true;
+}
+
+(:test)
 function testShootHitAndMiss(logger as Logger) as Boolean {
     var m = newPlayingModel(Config.MODE_SURVIVAL, 1);
     var z = new Zombie(ZombieKind.WALKER, 0.0, 10.0, 1.0);

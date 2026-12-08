@@ -35,6 +35,7 @@
     <string id="BossIncoming">Un boss arrive !</string>
     <string id="NoCompass">Pas de boussole : mode manuel</string>
     <string id="ManualHint">HAUT/BAS pour tourner</string>
+    <string id="ManualHintTouch">Glisse pour tourner</string>
     <string id="Directions">N NE E SE S SO O NO</string>
 
     <!-- Résultats -->
