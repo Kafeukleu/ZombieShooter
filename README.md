@@ -1,1 +1,127 @@
-# ZombieShooter
+# Zombie Compass
+
+Jeu de tir à la première personne pour montres Garmin (Connect IQ, Monkey C).
+
+Le joueur **tourne réellement sur lui-même** : la boussole de la montre oriente la caméra. Des zombies
+arrivent de toutes les directions. On les abat à l'arbalète avant qu'ils ne soient au contact, sinon ils
+attaquent et retirent des points de vie.
+
+## Modes de jeu
+
+- **Survie** : vagues infinies, de plus en plus difficiles : plus de zombies, plus rapides, et des types
+  plus coriaces. +1 PV à chaque vague. Le meilleur score et la meilleure vague sont enregistrés.
+- **Campagne** : 10 niveaux définis à l'avance, avec un boss au niveau 10. +2 PV entre deux niveaux. La
+  progression est enregistrée : « Campagne » reprend au dernier niveau atteint, « Nouvelle campagne »
+  repart du niveau 1.
+
+## Zombies
+
+| Type    | PV | Vitesse | Dégâts | Points |
+|---------|----|---------|--------|--------|
+| Rôdeur  | 1  | lente   | 1      | 10     |
+| Coureur | 1  | ×2      | 1      | 20     |
+| Brute   | 3  | lente   | 2      | 50     |
+| Boss    | 8  | lente   | 2      | 250    |
+
+Une Brute ou un Boss touché recule un peu. Les touches consécutives font monter le combo jusqu'à ×3 ; un
+tir raté ou un coup reçu le remet à ×1.
+
+## Commandes
+
+| Action                    | Boutons                 | Écran tactile         |
+|---------------------------|-------------------------|-----------------------|
+| Viser                     | tourner sur soi-même    | tourner sur soi-même  |
+| Tirer                     | START / ENTER           | tap                   |
+| Pause                     | RETOUR (ou MENU)        | bouton retour         |
+| Tourner (mode manuel)     | HAUT / BAS (±20°)       | glisser gauche/droite |
+
+### Écran de jeu
+
+- **En haut** : bandeau-boussole (N, NE, E…), avec un point orange ou rouge par zombie dans cette zone.
+  En dessous, le numéro de vague ou de niveau.
+- **Bord gauche** : points de vie. **Bord droit** : recharge de l'arbalète, verte quand elle est prête.
+- **Réticule** : il devient rouge quand un zombie est dans la ligne de tir.
+- **Radar** en bas à gauche : l'avant est en haut. Chaque zombie autour de toi y est un point, rouge
+  quand il est proche.
+- **Flèches rouges** sur les côtés : un zombie dangereux hors du champ de vision. Tourne-toi du côté de
+  la flèche.
+
+## Boussole et mode manuel
+
+Le jeu lit `Sensor.getInfo().heading` à chaque image et lisse la valeur. Si la montre ne donne aucun cap
+pendant 3 s (pas de magnétomètre, simulateur…), le jeu passe tout seul en **mode manuel**. On peut aussi
+forcer ce mode dans **Options → Contrôle manuel**.
+
+La fréquence de mise à jour du cap dépend du modèle de montre. Les réglages sont dans `source/Config.mc` :
+
+- `HEADING_SMOOTHING` : lissage, de 0 à 1. Plus la valeur est haute, plus la vue réagit vite.
+- `HEADING_POLL_EVERY` : lecture du capteur toutes les N images, si `getInfo()` est lent sur ta montre.
+- `FRAME_MS` : cadence du jeu (66 ms, soit environ 15 images par seconde).
+
+Pense à calibrer la boussole de la montre si la vue dérive.
+
+## Montres prises en charge
+
+Fenix 6 Pro, Fenix 7 / 7 Pro, Fenix 8, Fenix E, Epix 2 / Pro, Forerunner 165, 255, 265, 745, 945,
+955, 965, Venu 2 / 2 Plus / 3 / Sq 2, Vivoactive 4 / 5. La liste exacte est dans `manifest.xml`. Les
+montres à écran monochrome (Instinct…) ne sont pas prises en charge. Sur les montres sans boussole, le
+jeu passe en mode manuel.
+
+## Compiler et installer
+
+### Avec la CI (sans rien installer)
+
+Chaque push lance le workflow GitHub Actions **Build** (`.github/workflows/build.yml`). Il utilise
+l'image Docker communautaire `ghcr.io/matco/connectiq-tester`, qui contient le SDK, les fichiers des
+montres et le simulateur. Il :
+
+1. compile un `.prg` pour chaque montre du manifest, ainsi que le paquet `.iq` ;
+2. lance les tests unitaires (`source/test/`) dans le simulateur ;
+3. publie les fichiers dans l'artefact **ZombieCompass** de l'exécution.
+
+Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour
+le Connect IQ Store.
+
+### En local
+
+1. Installe le [SDK Connect IQ](https://developer.garmin.com/connect-iq/sdk/) et VS Code avec l'extension
+   **Monkey C**.
+2. Génère une clé développeur avec la commande VS Code « Monkey C: Generate a Developer Key », ou :
+   ```sh
+   openssl genrsa -out developer_key.pem 4096
+   openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
+   ```
+3. Lance le simulateur avec « Monkey C: Run » et choisis une montre. En ligne de commande :
+   ```sh
+   monkeyc -f monkey.jungle -d fenix7 -o bin/ZombieCompass.prg -y developer_key.der
+   connectiq &
+   monkeydo bin/ZombieCompass.prg fenix7
+   ```
+   Dans le simulateur, active **Options → Contrôle manuel** pour tourner avec HAUT/BAS.
+4. Pour les tests unitaires :
+   ```sh
+   monkeyc -f monkey.jungle -d fenix7 -o bin/test.prg -y developer_key.der -t
+   monkeydo bin/test.prg fenix7 -t
+   ```
+
+### Sur la montre
+
+Branche la montre en USB, puis copie le fichier `ZombieCompass-<ta montre>.prg` dans le dossier
+`GARMIN/APPS` de la montre. L'app apparaît dans la liste des applications.
+
+## Organisation du code
+
+| Fichier                        | Rôle |
+|--------------------------------|------|
+| `source/ZombieShooterApp.mc`   | point d'entrée |
+| `source/Config.mc`             | constantes de réglage |
+| `source/GameModel.mc`          | logique du jeu : vagues, tirs, dégâts, score. Sans affichage, testée |
+| `source/WaveDirector.mc`       | composition des vagues de Survie et table des 10 niveaux de Campagne |
+| `source/Zombie.mc`             | types de zombies, zombie, carreau d'arbalète |
+| `source/HeadingProvider.mc`    | boussole, lissage, mode manuel |
+| `source/GameRenderer.mc`       | dessin vectoriel : décor, zombies, arbalète, interface |
+| `source/GameView.mc`           | boucle de jeu, vibrations et sons, entrées |
+| `source/Menus.mc`              | menus principal, options et pause, navigation |
+| `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
+| `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
+| `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |

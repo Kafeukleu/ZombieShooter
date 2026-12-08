@@ -1,0 +1,105 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+// End of game screen: game over or campaign victory.
+class ResultView extends WatchUi.View {
+    private var _victory as Boolean;
+    private var _campaign as Boolean;
+    private var _score as Number;
+    private var _wave as Number;
+    private var _kills as Number;
+    private var _best as Number;
+    private var _newRecord as Boolean;
+
+    function initialize(model as GameModel, newRecord as Boolean) {
+        View.initialize();
+        _victory = model.state == Config.STATE_VICTORY;
+        _campaign = model.isCampaign();
+        _score = model.score;
+        _wave = model.wave;
+        _kills = model.kills;
+        _best = Prefs.bestScore(model.mode);
+        _newRecord = newRecord;
+    }
+
+    function onUpdate(dc as Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var cx = w / 2;
+        var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+        dc.setColor(0x000000, 0x000000);
+        dc.clear();
+
+        // Title
+        dc.setColor(_victory ? 0x00FF00 : 0xFF0000, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.19, Graphics.FONT_MEDIUM,
+            Nav.str(_victory ? Rez.Strings.Victory : Rez.Strings.GameOver), just);
+
+        // Mode and wave / level reached
+        var modeLine = _campaign
+            ? Nav.str(Rez.Strings.Campaign) + " - " + Nav.str(Rez.Strings.LevelPrefix) + " " + _wave.toString()
+            : Nav.str(Rez.Strings.Survival) + " - " + Nav.str(Rez.Strings.WavePrefix) + " " + _wave.toString();
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.31, Graphics.FONT_XTINY, modeLine, just);
+
+        // Score
+        dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.45, Graphics.FONT_NUMBER_MEDIUM, _score.toString(), just);
+
+        // Record
+        if (_newRecord) {
+            dc.setColor(0xFFFF00, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, h * 0.59, Graphics.FONT_TINY, Nav.str(Rez.Strings.NewRecord), just);
+        } else {
+            dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, h * 0.59, Graphics.FONT_TINY,
+                Nav.str(Rez.Strings.BestPrefix) + " " + _best.toString(), just);
+        }
+
+        // Kills
+        dc.setColor(0x55AA55, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.68, Graphics.FONT_XTINY,
+            Nav.str(Rez.Strings.KillsPrefix) + " " + _kills.toString(), just);
+
+        // Hints
+        var replay = (_campaign && !_victory) ? Rez.Strings.Continue : Rez.Strings.Replay;
+        dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.79, Graphics.FONT_XTINY, Nav.str(replay), just);
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.87, Graphics.FONT_XTINY, Nav.str(Rez.Strings.BackToMenu), just);
+    }
+}
+
+class ResultDelegate extends WatchUi.BehaviorDelegate {
+    private var _mode as Number;
+
+    function initialize(mode as Number) {
+        BehaviorDelegate.initialize();
+        _mode = mode;
+    }
+
+    function onSelect() as Boolean {
+        _restart();
+        return true;
+    }
+
+    function onTap(clickEvent as WatchUi.ClickEvent) as Boolean {
+        _restart();
+        return true;
+    }
+
+    function onBack() as Boolean {
+        Nav.switchToMainMenu();
+        return true;
+    }
+
+    private function _restart() as Void {
+        if (_mode == Config.MODE_CAMPAIGN) {
+            Nav.startCampaign();
+        } else {
+            Nav.startSurvival();
+        }
+    }
+}

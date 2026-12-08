@@ -1,0 +1,69 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Community image with the Connect IQ SDK, the device files and the simulator.
+  CIQ_IMAGE: ghcr.io/matco/connectiq-tester:latest
+
+jobs:
+  build:
+    name: Compile for every watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the Connect IQ SDK image
+        run: docker pull "$CIQ_IMAGE"
+
+      - name: Compile
+        run: |
+          set -o pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app --entrypoint /bin/bash "$CIQ_IMAGE" /app/ci/build.sh 2>&1 | tee build.log
+
+      - name: Report compiler messages
+        if: always()
+        run: bash ci/annotate.sh build.log "Compilation"
+
+      - name: List the watches known by the SDK
+        if: always()
+        run: |
+          if [ -f bin/devices.txt ]; then
+            echo "::notice title=SDK devices::$(tr '\n' ' ' < bin/devices.txt)"
+          fi
+
+      - name: Upload the programs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZombieCompass
+          path: |
+            bin/*.prg
+            bin/*.iq
+          if-no-files-found: error
+
+  test:
+    name: Unit tests in the simulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the Connect IQ SDK image
+        run: docker pull "$CIQ_IMAGE"
+
+      - name: Run the unit tests (fenix7)
+        run: |
+          set -o pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app "$CIQ_IMAGE" fenix7 2>&1 | tee test.log
+
+      - name: Report test results
+        if: always()
+        run: bash ci/annotate.sh test.log "Unit tests"

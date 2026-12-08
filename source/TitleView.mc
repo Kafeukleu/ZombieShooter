@@ -1,0 +1,52 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+// Title screen: START (or a tap) opens the main menu, BACK leaves the app.
+class TitleView extends WatchUi.View {
+    private var _renderer as GameRenderer;
+    private var _top as String;
+    private var _bottom as String;
+    private var _press as String;
+
+    function initialize() {
+        View.initialize();
+        _renderer = new GameRenderer();
+        _top = Nav.str(Rez.Strings.TitleTop);
+        _bottom = Nav.str(Rez.Strings.TitleBottom);
+        _press = Nav.str(Rez.Strings.PressStart);
+    }
+
+    function onUpdate(dc as Dc) as Void {
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+        _renderer.drawBackground(dc, 100.0);
+        _renderer.drawZombieFigure(dc, w * 0.5, h * 0.86, h * 0.5, ZombieKind.WALKER, 1.2,
+            false, true, 0.0, 1, 1);
+
+        _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, 0x55FF00, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.29, Graphics.FONT_SMALL, _bottom, 0xFFFFFF, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.92, Graphics.FONT_XTINY, _press, 0xFFFF00, just);
+    }
+}
+
+class TitleDelegate extends WatchUi.BehaviorDelegate {
+    function initialize() {
+        BehaviorDelegate.initialize();
+    }
+
+    function onSelect() as Boolean {
+        Nav.pushMainMenu();
+        return true;
+    }
+
+    function onTap(clickEvent as WatchUi.ClickEvent) as Boolean {
+        Nav.pushMainMenu();
+        return true;
+    }
+}

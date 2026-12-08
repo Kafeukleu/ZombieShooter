@@ -1,0 +1,48 @@
+<strings>
+    <string id="AppName">Zombie Compass</string>
+
+    <!-- Écran titre -->
+    <string id="TitleTop">ZOMBIE</string>
+    <string id="TitleBottom">COMPASS</string>
+    <string id="PressStart">Appuie sur START</string>
+    <string id="TurnToAim">Tourne-toi pour viser</string>
+
+    <!-- Menus -->
+    <string id="Survival">Survie</string>
+    <string id="Campaign">Campagne</string>
+    <string id="NewCampaign">Nouvelle campagne</string>
+    <string id="Options">Options</string>
+    <string id="BestPrefix">Record :</string>
+    <string id="LevelPrefix">Niveau</string>
+    <string id="WavePrefix">Vague</string>
+    <string id="Completed">Terminée</string>
+    <string id="ManualControl">Contrôle manuel</string>
+    <string id="ManualOn">HAUT/BAS, glisser</string>
+    <string id="ManualOff">Boussole</string>
+    <string id="Vibration">Vibrations</string>
+    <string id="Sound">Sons</string>
+    <string id="On">Oui</string>
+    <string id="Off">Non</string>
+    <string id="Paused">Pause</string>
+    <string id="Resume">Reprendre</string>
+    <string id="Quit">Quitter</string>
+
+    <!-- En jeu -->
+    <string id="WaveUpper">VAGUE</string>
+    <string id="LevelUpper">NIVEAU</string>
+    <string id="WaveCleared">Vague terminée !</string>
+    <string id="LevelCleared">Niveau terminé !</string>
+    <string id="BossIncoming">Un boss arrive !</string>
+    <string id="NoCompass">Pas de boussole : mode manuel</string>
+    <string id="ManualHint">HAUT/BAS pour tourner</string>
+    <string id="Directions">N NE E SE S SO O NO</string>
+
+    <!-- Résultats -->
+    <string id="GameOver">GAME OVER</string>
+    <string id="Victory">VICTOIRE !</string>
+    <string id="NewRecord">Nouveau record !</string>
+    <string id="KillsPrefix">Zombies :</string>
+    <string id="Replay">START : rejouer</string>
+    <string id="Continue">START : réessayer</string>
+    <string id="BackToMenu">RETOUR : menu</string>
+</strings>
