@@ -109,6 +109,7 @@ class GameModel {
             updateZombies(dt, true);
             if (hp <= 0) {
                 hp = 0;
+                bolts = [] as Array<Bolt>;   // the score is final: bolts in flight no longer count
                 _setState(Config.STATE_GAME_OVER);
                 _events |= Config.EV_GAME_OVER;
             } else if (director.isDone() && zombies.size() == 0 && bolts.size() == 0) {
@@ -120,7 +121,6 @@ class GameModel {
             }
         } else {
             // Game over / victory: only let the animations finish.
-            updateBolts(dt);
             updateZombies(dt, false);
         }
     }
