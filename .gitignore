@@ -1,0 +1,14 @@
+# Build output
+bin/
+gen/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Developer keys: never commit them
+*.der
+*.pem
+
+# Editors / OS
+.vscode/settings.json
+.DS_Store

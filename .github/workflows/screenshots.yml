@@ -1,0 +1,71 @@
+name: Screenshots
+
+# Runs the demo build in the Connect IQ simulator and captures each scene on a few watches.
+# Started by hand, or by a commit whose message contains [screenshots].
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+env:
+  CIQ_IMAGE: ghcr.io/matco/connectiq-tester:latest
+
+jobs:
+  screenshots:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pull the Connect IQ SDK image
+        run: docker pull "$CIQ_IMAGE"
+
+      - name: Capture
+        run: |
+          set -o pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app --entrypoint /bin/bash "$CIQ_IMAGE" /app/ci/screenshots.sh 2>&1 | tee shots.log
+
+      - name: Report
+        if: always()
+        run: bash ci/annotate.sh shots.log "Screenshots"
+
+      # The images are also published as base64 text in "screenshots N" check runs (64 KB each),
+      # so they can be read through the checks API.
+      - name: Publish as check runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pack
+          n=0
+          size=0
+          : > pack/0.txt
+          for f in shots/*.png; do
+            [ -f "$f" ] || continue
+            line="$(basename "$f") $(base64 -w0 "$f")"
+            if [ $((size + ${#line} + 1)) -gt 60000 ] && [ "$size" -gt 0 ]; then
+              n=$((n + 1))
+              size=0
+              : > "pack/$n.txt"
+            fi
+            echo "$line" >> "pack/$n.txt"
+            size=$((size + ${#line} + 1))
+          done
+          for p in pack/*.txt; do
+            [ -s "$p" ] || continue
+            jq -n --arg sha "$GITHUB_SHA" --arg name "screenshots $(basename "$p" .txt)" --rawfile text "$p" \
+              '{name: $name, head_sha: $sha, status: "completed", conclusion: "neutral",
+                output: {title: $name, summary: "PNG screenshots, one per line: <file> <base64>", text: $text}}' \
+              | gh api "repos/$GITHUB_REPOSITORY/check-runs" --input - --jq '.id'
+          done
+
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: screenshots
+          path: shots/
