@@ -43,7 +43,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v5
         with:
-          name: ZombieCompass
+          name: ZombieShooterFPS
           path: |
             bin/*.prg
             bin/*.iq

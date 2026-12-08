@@ -1,11 +1,11 @@
 #!/bin/bash
-# Compiles Zombie Compass for every watch listed in manifest.xml.
+# Compiles Zombie Shooter FPS for every watch listed in manifest.xml.
 # Runs inside the ghcr.io/matco/connectiq-tester image (Connect IQ SDK in /connectiq,
 # device files in /root/.Garmin/ConnectIQ/Devices), with the repository mounted on /app.
 #
 # Output in bin/:
-#   ZombieCompass-<device>.prg  one sideloadable program per watch
-#   ZombieCompass.iq            store package (signed with a throwaway key, for checking only)
+#   ZombieShooterFPS-<device>.prg  one sideloadable program per watch
+#   ZombieShooterFPS.iq            store package (signed with a throwaway key, for checking only)
 #   devices.txt                 device ids known by the SDK of the image
 
 set -u
@@ -35,7 +35,7 @@ for p in $products; do
         continue
     fi
     echo "== $p =="
-    if monkeyc -f monkey.jungle -d "$p" -o "bin/ZombieCompass-$p.prg" -y /tmp/key.der -l "$TYPECHECK" -w > /tmp/out.txt 2>&1; then
+    if monkeyc -f monkey.jungle -d "$p" -o "bin/ZombieShooterFPS-$p.prg" -y /tmp/key.der -l "$TYPECHECK" -w > /tmp/out.txt 2>&1; then
         built=$((built + 1))
     else
         status=1
@@ -50,7 +50,7 @@ done
 
 if [ $status -eq 0 ]; then
     echo "== Export (.iq, all products) =="
-    if ! monkeyc -f monkey.jungle -e -r -o bin/ZombieCompass.iq -y /tmp/key.der -l "$TYPECHECK" 2>&1; then
+    if ! monkeyc -f monkey.jungle -e -r -o bin/ZombieShooterFPS.iq -y /tmp/key.der -l "$TYPECHECK" 2>&1; then
         status=1
     fi
 fi

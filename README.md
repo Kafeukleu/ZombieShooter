@@ -1,4 +1,4 @@
-# Zombie Compass
+# Zombie Shooter FPS
 
 Jeu de tir à la première personne pour montres Garmin (Connect IQ, Monkey C).
 
@@ -52,6 +52,21 @@ tir raté ou un coup reçu le remet à ×1.
 - **Flèches rouges** sur les côtés : un zombie dangereux hors du champ de vision. Tourne-toi du côté de
   la flèche.
 
+L'écran reste éclairé pendant toute la partie, même sans toucher la montre : le jeu rallume le
+rétroéclairage chaque seconde (`BACKLIGHT_MS`). Sur les écrans AMOLED, la montre refuse au bout d'environ
+une minute pour protéger l'écran du marquage. Les réglages de la montre reprennent alors la main : un
+bouton ou un geste du poignet rallume l'écran.
+
+## Glance
+
+Dans la liste des glances (à côté du cadran), le jeu affiche le meilleur score de Survie et le niveau
+de Campagne en cours. Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
+les libellés raccourcissent (« Survie », « Niveau 3/10 », « ZOMBIE SHOOTER »).
+
+Les montres dont le système est antérieur à Connect IQ 4 (Fenix 6, Forerunner 745 / 945, Venu,
+Vivoactive 4) n'ont pas de glance pour les applications : le jeu s'y lance seulement depuis la liste des
+applications. Dans le simulateur, **Settings → Glance Launch Mode** choisit entre le glance et le jeu.
+
 ## Boussole et mode manuel
 
 Le jeu lit `Sensor.getInfo().heading` à chaque image et lisse la valeur. Si la montre ne donne aucun cap
@@ -87,7 +102,7 @@ montres et le simulateur. Il :
 
 1. compile un `.prg` pour chaque montre du manifest, ainsi que le paquet `.iq` ;
 2. lance les tests unitaires (`source/test/`) dans le simulateur ;
-3. publie les fichiers dans l'artefact **ZombieCompass** de l'exécution.
+3. publie les fichiers dans l'artefact **ZombieShooterFPS** de l'exécution.
 
 Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour
 le Connect IQ Store.
@@ -108,9 +123,9 @@ Les images se trouvent dans l'artefact **screenshots**.
    ```
 3. Lance le simulateur avec « Monkey C: Run » et choisis une montre. En ligne de commande :
    ```sh
-   monkeyc -f monkey.jungle -d fenix7 -o bin/ZombieCompass.prg -y developer_key.der
+   monkeyc -f monkey.jungle -d fenix7 -o bin/ZombieShooterFPS.prg -y developer_key.der
    connectiq &
-   monkeydo bin/ZombieCompass.prg fenix7
+   monkeydo bin/ZombieShooterFPS.prg fenix7
    ```
    Dans le simulateur, active **Options → Contrôle manuel** pour tourner avec HAUT/BAS.
 4. Pour les tests unitaires :
@@ -121,7 +136,7 @@ Les images se trouvent dans l'artefact **screenshots**.
 
 ### Sur la montre
 
-Branche la montre en USB, puis copie le fichier `ZombieCompass-<ta montre>.prg` dans le dossier
+Branche la montre en USB, puis copie le fichier `ZombieShooterFPS-<ta montre>.prg` dans le dossier
 `GARMIN/APPS` de la montre. L'app apparaît dans la liste des applications.
 
 ## Organisation du code
@@ -138,6 +153,7 @@ Branche la montre en USB, puis copie le fichier `ZombieCompass-<ta montre>.prg` 
 | `source/GameView.mc`           | boucle de jeu, vibrations et sons, entrées |
 | `source/Menus.mc`              | menus principal, options et pause, navigation |
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
+| `source/GlanceView.mc`         | glance : record de Survie et niveau de Campagne |
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
 | `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |
 | `ci/`                          | scripts de la CI : compilation, annotations, captures d'écran |

@@ -1,6 +1,8 @@
 import Toybox.Lang;
 
 // Tuning constants for the whole game. Tweak these after trying the game on a real watch.
+// Also read by the glance.
+(:glance)
 module Config {
     // Game loop
     const FRAME_MS = 66;                 // ~15 FPS
@@ -43,6 +45,9 @@ module Config {
     const RESULT_DELAY = 1.6;            // time on the game over overlay before the result screen
     const DAMAGE_FLASH_TIME = 0.35;
     const CAMPAIGN_LEVELS = 10;
+
+    // Screen
+    const BACKLIGHT_MS = 1000;           // during a game, lights the screen again this often (ms)
 
     // Modes
     const MODE_SURVIVAL = 0;

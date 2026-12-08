@@ -20,6 +20,8 @@ class GameView extends WatchUi.View {
     private var _resultShown as Boolean = false;
     private var _vibe as Boolean;
     private var _sound as Boolean;
+    private var _lastLightMs as Number = 0;
+    private var _lightRefused as Boolean = false;
 
     function initialize(mode as Number, startWave as Number) {
         View.initialize();
@@ -37,6 +39,8 @@ class GameView extends WatchUi.View {
         }
         compass.start();
         _lastMs = System.getTimer();
+        _lightRefused = false;
+        _keepLightOn(_lastMs);
         if (!_running) {
             _timer.start(method(:onTick), Config.FRAME_MS, true);
             _running = true;
@@ -56,6 +60,9 @@ class GameView extends WatchUi.View {
         var dt = (now - _lastMs) / 1000.0;
         _lastMs = now;
         dt = MathUtil.clampF(dt, 0.0, Config.MAX_DT);
+        if (now - _lastLightMs >= Config.BACKLIGHT_MS) {
+            _keepLightOn(now);
+        }
 
         compass.update(dt);
         model.heading = compass.heading;
@@ -115,6 +122,22 @@ class GameView extends WatchUi.View {
             _running = false;
         }
         compass.stop();
+    }
+
+    // Keeps the screen lit during the game: in compass mode the player aims by turning around without
+    // touching the watch, so the light would go off after the system timeout. Watches with burn-in
+    // protection (AMOLED) refuse after about a minute: from then on the system settings apply again
+    // (buttons and wrist gestures light the screen) until the game is resumed from the pause menu.
+    private function _keepLightOn(now as Number) as Void {
+        _lastLightMs = now;
+        if (_lightRefused || !(Attention has :backlight)) {
+            return;
+        }
+        try {
+            Attention.backlight(true);
+        } catch (e) {
+            _lightRefused = true;      // BacklightOnTooLongException
+        }
     }
 
     private function _showResult() as Void {

@@ -26,6 +26,9 @@ grep '^ERROR: ' /tmp/messages.txt | head -8 | while IFS= read -r line; do
     fi
 done
 
+# Older watches (system before Connect IQ 4) have no glance for watch apps: expected, one line in the summary.
+GLANCE_WARNING="does not support glances|Glance applications are not supported"
+
 errors=$(grep -c '^ERROR: ' /tmp/messages.txt)
 warnings=$(grep -c '^WARNING: ' /tmp/messages.txt)
 
@@ -39,7 +42,11 @@ tests=$(grep -E 'PASS|FAIL|ERROR|Exception|assert|Executing test|Test(s)? ' "$lo
     if [ "$icons" -gt 0 ]; then
         echo "($icons launcher icon warning(s): the icon is scaled automatically)"
     fi
-    grep -E '^(ERROR|WARNING): ' /tmp/messages.txt | grep -v 'launcher icon' | head -120
+    glances=$(grep -cE "$GLANCE_WARNING" /tmp/messages.txt)
+    if [ "$glances" -gt 0 ]; then
+        echo "($glances glance warning(s): watches without glances for watch apps, the glance is left out there)"
+    fi
+    grep -E '^(ERROR|WARNING): ' /tmp/messages.txt | grep -v 'launcher icon' | grep -vE "$GLANCE_WARNING" | head -120
     if [ -n "$tests" ]; then
         echo "--- tests ---"
         echo "$tests"

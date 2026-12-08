@@ -42,13 +42,8 @@ module Nav {
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Survival), survivalSub, :survival, null));
 
         // Campaign, with the progress
-        var level = Prefs.campaignLevel();
-        var campaignSub = str(Rez.Strings.LevelPrefix) + " " + level.toString() + "/" + Config.CAMPAIGN_LEVELS.toString();
-        if (Prefs.campaignDone() && level == 1) {
-            campaignSub = str(Rez.Strings.Completed);
-        }
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), campaignSub, :campaign, null));
-        if (level > 1) {
+        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), Prefs.campaignProgressText(), :campaign, null));
+        if (Prefs.campaignLevel() > 1) {
             menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.NewCampaign), null, :newCampaign, null));
         }
 

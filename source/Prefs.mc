@@ -1,7 +1,10 @@
 import Toybox.Application;
 import Toybox.Lang;
+import Toybox.WatchUi;
 
 // Persistent records, campaign progress and options (Application.Storage).
+// Also read by the glance, hence (:glance).
+(:glance)
 module Prefs {
     const KEY_BEST_SCORE = "bestScore";
     const KEY_BEST_WAVE = "bestWave";
@@ -68,7 +71,19 @@ module Prefs {
         return getBool(KEY_CAMPAIGN_DONE, false);
     }
 
-    // Called when a campaign level is cleared.
+    // Progress shown by the main menu and the glance: "Level 3/10", or "Completed" once the campaign
+    // has been won and not restarted.
+    function campaignProgressText() as String {
+        var level = campaignLevel();
+        if (campaignDone() && level == 1) {
+            return WatchUi.loadResource(Rez.Strings.Completed) as String;
+        }
+        return (WatchUi.loadResource(Rez.Strings.LevelPrefix) as String) + " " + level.toString() + "/"
+            + Config.CAMPAIGN_LEVELS.toString();
+    }
+
+    // Called when a campaign level is cleared (by the game, never in the glance).
+    (:typecheck(disableGlanceCheck))
     function onCampaignLevelCleared(level as Number) as Void {
         var next = MathUtil.minN(level + 1, Config.CAMPAIGN_LEVELS);
         if (next > campaignLevel()) {
@@ -95,7 +110,9 @@ module Prefs {
         return getNumber(KEY_BEST_WAVE, 0);
     }
 
-    // Saves the result of a finished game. Returns true for a new best score.
+    // Saves the result of a finished game (by the game, never in the glance). Returns true for a new
+    // best score.
+    (:typecheck(disableGlanceCheck))
     function recordResult(model as GameModel) as Boolean {
         var isRecord = false;
         var key = model.isCampaign() ? KEY_CAMPAIGN_BEST : KEY_BEST_SCORE;

@@ -29,7 +29,9 @@ class TitleView extends WatchUi.View {
         var h = dc.getHeight();
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        _renderer.drawBackground(dc, 100.0);
+        // Facing 70°: a grave, a tree and a house around the zombie, and the moon (120°) out of view,
+        // where it would sit behind "SHOOTER FPS".
+        _renderer.drawBackground(dc, 70.0);
         _renderer.drawZombieFigure(dc, w * 0.5, h * 0.84, h * 0.42, _zombie);
 
         _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, 0x55FF00, just);

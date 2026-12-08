@@ -1,21 +1,21 @@
 <strings>
-    <string id="AppName">Zombie Compass</string>
+    <string id="AppName" scope="glance">Zombie Shooter FPS</string>
 
     <!-- Écran titre -->
     <string id="TitleTop">ZOMBIE</string>
-    <string id="TitleBottom">COMPASS</string>
+    <string id="TitleBottom">SHOOTER FPS</string>
     <string id="PressStart">Appuie sur START</string>
     <string id="TurnToAim">Tourne-toi pour viser</string>
 
     <!-- Menus -->
-    <string id="Survival">Survie</string>
-    <string id="Campaign">Campagne</string>
+    <string id="Survival" scope="glance">Survie</string>
+    <string id="Campaign" scope="glance">Campagne</string>
     <string id="NewCampaign">Nouvelle campagne</string>
     <string id="Options">Options</string>
     <string id="BestPrefix">Record :</string>
-    <string id="LevelPrefix">Niveau</string>
+    <string id="LevelPrefix" scope="glance">Niveau</string>
     <string id="WavePrefix">Vague</string>
-    <string id="Completed">Terminée</string>
+    <string id="Completed" scope="glance">Terminée</string>
     <string id="ManualControl">Contrôle manuel</string>
     <string id="ManualOn">HAUT/BAS, glisser</string>
     <string id="ManualOff">Boussole</string>
@@ -37,6 +37,9 @@
     <string id="ManualHint">HAUT/BAS pour tourner</string>
     <string id="ManualHintTouch">Glisse pour tourner</string>
     <string id="Directions">N NE E SE S SO O NO</string>
+
+    <!-- Glance -->
+    <string id="GlanceBest" scope="glance">Record survie</string>
 
     <!-- Résultats -->
     <string id="GameOver">GAME OVER</string>

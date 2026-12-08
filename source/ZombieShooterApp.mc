@@ -4,7 +4,9 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// Zombie Compass: turn around in real life to aim, shoot the zombies with your crossbow.
+// Zombie Shooter FPS: turn around in real life to aim, shoot the zombies with your crossbow.
+// (:glance): the glance process also starts this class, then only calls getGlanceView().
+(:glance)
 class ZombieShooterApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
@@ -17,7 +19,13 @@ class ZombieShooterApp extends Application.AppBase {
     function onStop(state as Dictionary or Null) as Void {
     }
 
+    // The game itself: never called in the glance process.
+    (:typecheck(disableGlanceCheck))
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [new TitleView(), new TitleDelegate()];
+    }
+
+    function getGlanceView() as [WatchUi.GlanceView] or [WatchUi.GlanceView, WatchUi.GlanceViewDelegate] or Null {
+        return [new ZombieGlanceView()];
     }
 }
