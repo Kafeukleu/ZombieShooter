@@ -29,13 +29,14 @@ class ResultView extends WatchUi.View {
         var cx = w / 2;
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        dc.setColor(0x000000, 0x000000);
+        dc.setColor(Theme.RESULT_BG, Theme.RESULT_BG);
         dc.clear();
 
         // Title
-        dc.setColor(_victory ? 0x00FF00 : 0xFF0000, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 0.19, Graphics.FONT_MEDIUM,
-            Nav.str(_victory ? Rez.Strings.Victory : Rez.Strings.GameOver), just);
+        // On round screens the circle is about 0.78 of the width that high up.
+        var title = Nav.str(_victory ? Rez.Strings.Victory : Rez.Strings.GameOver);
+        dc.setColor(_victory ? Theme.RESULT_VICTORY : Theme.RESULT_GAME_OVER, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, h * 0.19, TextFit.font(dc, title, Graphics.FONT_MEDIUM, w * 0.76), title, just);
 
         // Mode and wave / level reached
         var modeLine = _campaign
@@ -59,7 +60,7 @@ class ResultView extends WatchUi.View {
         }
 
         // Kills
-        dc.setColor(0x55AA55, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Theme.RESULT_KILLS, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * 0.68, Graphics.FONT_XTINY,
             Nav.str(Rez.Strings.KillsPrefix) + " " + _kills.toString(), just);
 

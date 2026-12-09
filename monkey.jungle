@@ -1,1 +1,4 @@
+# Zombie Shooter FPS: the shared game (source) and the zombie art (source-zombie).
+# The cute flavor, Lick Attack!, is built from cute/monkey.jungle.
 project.manifest = manifest.xml
+base.sourcePath = source;source-zombie

@@ -1,0 +1,53 @@
+<strings>
+    <!-- Lick Attack! (Attaque de bisous !) : les mêmes identifiants que ../../../resources-fre/strings/strings.xml -->
+    <string id="AppName" scope="glance">Attaque de bisous !</string>
+
+    <!-- Écran titre -->
+    <string id="TitleTop">ATTAQUE</string>
+    <string id="TitleBottom">DE BISOUS !</string>
+    <string id="PressStart">Appuie sur START</string>
+    <string id="TurnToAim">Tourne-toi pour viser</string>
+
+    <!-- Menus -->
+    <string id="Survival" scope="glance">Survie</string>
+    <string id="Campaign" scope="glance">Campagne</string>
+    <string id="NewCampaign">Nouvelle campagne</string>
+    <string id="Options">Options</string>
+    <string id="BestPrefix">Record :</string>
+    <string id="LevelPrefix" scope="glance">Niveau</string>
+    <string id="WavePrefix">Vague</string>
+    <string id="Completed" scope="glance">Terminée</string>
+    <string id="ManualControl">Contrôle manuel</string>
+    <string id="ManualOn">HAUT/BAS, glisser</string>
+    <string id="ManualOff">Boussole</string>
+    <string id="Vibration">Vibrations</string>
+    <string id="Sound">Sons</string>
+    <string id="On">Oui</string>
+    <string id="Off">Non</string>
+    <string id="Paused">Pause</string>
+    <string id="Resume">Reprendre</string>
+    <string id="Quit">Quitter</string>
+
+    <!-- En jeu -->
+    <string id="WaveUpper">VAGUE</string>
+    <string id="LevelUpper">NIVEAU</string>
+    <string id="WaveCleared">Que d'amour !</string>
+    <string id="LevelCleared">Niveau terminé !</string>
+    <string id="BossIncoming">Le chat géant arrive !</string>
+    <string id="NoCompass">Pas de boussole : mode manuel</string>
+    <string id="ManualHint">HAUT/BAS pour tourner</string>
+    <string id="ManualHintTouch">Glisse pour tourner</string>
+    <string id="Directions">N NE E SE S SO O NO</string>
+
+    <!-- Glance -->
+    <string id="GlanceBest" scope="glance">Record survie</string>
+
+    <!-- Résultats -->
+    <string id="GameOver">TOUT BAVÉ !</string>
+    <string id="Victory">TOUS CÂLINÉS !</string>
+    <string id="NewRecord">Nouveau record !</string>
+    <string id="KillsPrefix">Câlinés :</string>
+    <string id="Replay">START : rejouer</string>
+    <string id="Continue">START : réessayer</string>
+    <string id="BackToMenu">RETOUR : menu</string>
+</strings>

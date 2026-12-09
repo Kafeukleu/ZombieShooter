@@ -7,7 +7,7 @@ import Toybox.WatchUi;
 // resources with scope="glance" are available there.
 (:glance)
 class ZombieGlanceView extends WatchUi.GlanceView {
-    const COL_TITLE = 0x55FF00;      // the green of the title screen
+    const COL_TITLE = Theme.GLANCE_TITLE;   // the title screen's colour
     const COL_LABEL = 0xAAAAAA;
     const COL_VALUE = 0xFFFFFF;
 

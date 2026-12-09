@@ -1,0 +1,53 @@
+<strings>
+    <!-- Lick Attack!: the same ids as ../../../resources/strings/strings.xml -->
+    <string id="AppName" scope="glance">Lick Attack!</string>
+
+    <!-- Title screen -->
+    <string id="TitleTop">LICK</string>
+    <string id="TitleBottom">ATTACK!</string>
+    <string id="PressStart">Press START</string>
+    <string id="TurnToAim">Turn around to aim</string>
+
+    <!-- Menus -->
+    <string id="Survival" scope="glance">Survival</string>
+    <string id="Campaign" scope="glance">Campaign</string>
+    <string id="NewCampaign">New campaign</string>
+    <string id="Options">Options</string>
+    <string id="BestPrefix">Best:</string>
+    <string id="LevelPrefix" scope="glance">Level</string>
+    <string id="WavePrefix">Wave</string>
+    <string id="Completed" scope="glance">Completed</string>
+    <string id="ManualControl">Manual control</string>
+    <string id="ManualOn">UP/DOWN, drag</string>
+    <string id="ManualOff">Compass</string>
+    <string id="Vibration">Vibration</string>
+    <string id="Sound">Sound</string>
+    <string id="On">On</string>
+    <string id="Off">Off</string>
+    <string id="Paused">Paused</string>
+    <string id="Resume">Resume</string>
+    <string id="Quit">Quit</string>
+
+    <!-- In game -->
+    <string id="WaveUpper">WAVE</string>
+    <string id="LevelUpper">LEVEL</string>
+    <string id="WaveCleared">So much love!</string>
+    <string id="LevelCleared">Level cleared!</string>
+    <string id="BossIncoming">The giant cat is coming!</string>
+    <string id="NoCompass">No compass: manual mode</string>
+    <string id="ManualHint">UP/DOWN to turn</string>
+    <string id="ManualHintTouch">Drag to turn</string>
+    <string id="Directions">N NE E SE S SW W NW</string>
+
+    <!-- Glance -->
+    <string id="GlanceBest" scope="glance">Survival best</string>
+
+    <!-- Results -->
+    <string id="GameOver">SLOBBERED!</string>
+    <string id="Victory">ALL LOVED!</string>
+    <string id="NewRecord">New record!</string>
+    <string id="KillsPrefix">Animals loved:</string>
+    <string id="Replay">START: play again</string>
+    <string id="Continue">START: retry level</string>
+    <string id="BackToMenu">BACK: menu</string>
+</strings>

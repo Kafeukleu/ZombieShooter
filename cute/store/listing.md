@@ -1,0 +1,172 @@
+# Lick Attack!: Connect IQ Store listing
+
+Text to paste into the store form, in English and French (the game ships both), and which image goes
+in which slot. The descriptions avoid emoji, which the store may not show.
+
+Lick Attack! is the cute flavor of Zombie Shooter FPS: the same game, with animals instead of zombies and
+hearts instead of crossbow bolts. It is a separate app with its own listing.
+
+## Store fields
+
+| Field | Value |
+|---|---|
+| App name | Lick Attack! |
+| Type | Device app, with a glance |
+| Category | Games |
+| Languages | English, French |
+| Permissions | Sensor (the compass) |
+| Short description (EN) | Turn around for real to aim, and send hearts to the cute animals before they lick you. |
+| Short description (FR) | Tourne-toi pour de vrai pour viser, et envoie des cœurs aux animaux avant qu'ils te lèchent. |
+
+## Description (English)
+
+Kittens, puppies and bear cubs are running at you from every side, and they all want to lick your face. Your watch is a heart wand.
+
+Lick Attack! is a first-person game on your wrist. The watch's compass turns the view: to aim, you turn around for real. Face the animals, line them up in the crosshair and send them a heart before they reach you. Once they get a heart, they are won over and run off happy.
+
+TURN AROUND TO AIM
+The view follows you all the way round. The compass strip at the top shows where you are facing, with a dot for each animal that way. The crosshair turns pink when an animal is in line: press START to send a heart.
+
+WATCH YOUR BACK
+The radar shows every animal around you, and red arrows on the edges of the screen warn you when one gets close out of sight. Turn the way the arrow points, or you get licked.
+
+FOUR KINDS OF ANIMALS
+- Kittens: slow, one heart.
+- Puppies: twice as fast.
+- Bear cubs: three hearts, and they lick twice as hard.
+- The giant cat: eight hearts.
+A row of little hearts above the bear cubs and the giant cat fills up as you send them love.
+
+TWO WAYS TO PLAY
+- Survival: endless waves, with more animals, faster and harder to win over each time. Your best score and best wave are saved.
+- Campaign: 10 levels, with the giant cat at the end. Your progress is saved: carry on from the last level you reached.
+
+COMBOS
+Heart after heart without missing or getting licked, your score goes up to 3x.
+
+AT A GLANCE
+Add the game to your glances to see your best Survival score and the Campaign level you are at.
+
+NO COMPASS? NO PROBLEM
+Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual control. Watches without a compass switch to it by themselves.
+
+CONTROLS
+- Aim: turn around
+- Send a heart: START, or tap the screen
+- Pause: BACK (or MENU)
+- Manual control: UP / DOWN, or drag the landscape
+
+The screen stays lit while you play. AMOLED watches turn it off after about a minute to protect the screen: press a button or raise your wrist to light it again.
+
+Tips: you need room to turn around, so play outside or in an open space. If the view drifts, calibrate your watch's compass.
+
+PRIVACY
+No account and no network: nothing leaves the watch. The game reads the compass (Sensor permission) and keeps your records on the watch.
+
+## Description (français)
+
+Des chatons, des chiots et des oursons accourent de tous les côtés, et ils veulent tous te lécher la figure. Ta montre est une baguette à cœurs.
+
+Attaque de bisous ! est un jeu à la première personne au poignet. La boussole de la montre oriente la vue : pour viser, tu te tournes pour de vrai. Fais face aux animaux, place-les dans le réticule et envoie-leur un cœur avant qu'ils ne t'atteignent. Un cœur reçu, ils sont conquis et repartent tout contents.
+
+TOURNE-TOI POUR VISER
+La vue te suit sur tout le tour. Le bandeau-boussole en haut indique où tu regardes, avec un point pour chaque animal dans cette direction. Le réticule devient rose quand un animal est en ligne : appuie sur START pour envoyer un cœur.
+
+SURVEILLE TES ARRIÈRES
+Le radar montre tous les animaux autour de toi, et des flèches rouges sur les bords de l'écran t'avertissent quand l'un d'eux approche hors de ta vue. Tourne-toi du côté de la flèche, sinon tu te fais lécher.
+
+QUATRE SORTES D'ANIMAUX
+- Les chatons : lents, un cœur.
+- Les chiots : deux fois plus rapides.
+- Les oursons : trois cœurs, et ils lèchent deux fois plus fort.
+- Le chat géant : huit cœurs.
+Une rangée de petits cœurs au-dessus des oursons et du chat géant se remplit à chaque cœur reçu.
+
+DEUX FAÇONS DE JOUER
+- Survie : des vagues sans fin, avec plus d'animaux, plus rapides et plus durs à conquérir à chaque fois. Ton meilleur score et ta meilleure vague sont enregistrés.
+- Campagne : 10 niveaux, avec le chat géant à la fin. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+
+COMBOS
+Cœur après cœur, sans rater ni te faire lécher, ton score monte jusqu'à x3.
+
+EN UN COUP D'ŒIL
+Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau de Campagne où tu en es.
+
+PAS DE BOUSSOLE ? PAS DE PROBLÈME
+Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : Options > Contrôle manuel. Les montres sans boussole y passent toutes seules.
+
+COMMANDES
+- Viser : tourne-toi
+- Envoyer un cœur : START, ou touche l'écran
+- Pause : RETOUR (ou MENU)
+- Contrôle manuel : HAUT / BAS, ou fais glisser le paysage
+
+L'écran reste allumé pendant la partie. Les montres AMOLED l'éteignent au bout d'environ une minute pour le protéger : appuie sur un bouton ou lève le poignet pour le rallumer.
+
+Conseils : il faut de la place pour se retourner, joue dehors ou dans un espace dégagé. Si la vue dérive, calibre la boussole de ta montre.
+
+CONFIDENTIALITÉ
+Pas de compte ni de réseau : rien ne sort de la montre. Le jeu lit la boussole (autorisation Sensor) et garde tes records sur la montre.
+
+## What's new / Nouveautés
+
+First release:
+
+> Version 1.0, the first release:
+> - turn around for real to aim, with the watch's compass;
+> - Survival (endless waves) and Campaign (10 levels and the giant cat);
+> - kittens, puppies, bear cubs and a giant cat, combos up to x3, radar and danger arrows;
+> - your records in a glance;
+> - manual control for watches without a compass.
+
+> Version 1.0, la première :
+> - tourne-toi pour de vrai pour viser, avec la boussole de la montre ;
+> - Survie (vagues sans fin) et Campagne (10 niveaux et le chat géant) ;
+> - chatons, chiots, oursons et un chat géant, combos jusqu'à x3, radar et flèches de danger ;
+> - tes records dans une glance ;
+> - contrôle manuel pour les montres sans boussole.
+
+## Devices
+
+The same 63 products as Zombie Shooter FPS (`../manifest.xml` lists them): see the Devices section of
+[../../store/listing.md](../../store/listing.md), which also applies here. The store builds its own list
+from the `.iq` file.
+
+Notes:
+- watches on Connect IQ 3.x (fēnix 6 series, Forerunner 745 / 945 / 945 LTE, Venu, vívoactive 4 / 4S) have no glances for apps: the game starts from the app list only;
+- black-and-white screens (Instinct...) are not supported;
+- the game is a bright, sunny meadow: on AMOLED watches it uses more battery than Zombie Shooter FPS's night.
+
+## Support
+
+[Add your support contact or page here before publishing.]
+
+## Images
+
+All files are in this folder. Each GIF has a PNG of the same size, in case the form refuses animated GIFs or the file is too large.
+
+| Store slot | File | Size | Fallback |
+|---|---|---|---|
+| Cover image | `cover.gif` | 500 x 500 | `cover.png` |
+| On-device icon, high colour (AMOLED) | `icon-oled.png` | 128 x 128 | |
+| On-device icon, low colour (MIP) | `icon-mip.png` | 128 x 128, 64-colour palette | |
+| Hero image | `hero.gif` | 1440 x 720, no text | `hero.png` |
+| Screenshot 1: turning to aim, two hearts and the x2 combo | `screen-1-aim.gif` | 500 x 500 | `screen-1-aim.png` |
+| Screenshot 2: a lick from behind, the red arrows and the radar, then turning to send a heart | `screen-2-sides.gif` | 500 x 500 | `screen-2-sides.png` |
+| Screenshot 3: Campaign level 10, the giant cat and the victory | `screen-3-boss.gif` | 500 x 500 | `screen-3-boss.png` |
+| Screenshot 4: Survival, a wave won over and the next one coming in | `screen-4-waves.gif` | 500 x 500 | `screen-4-waves.png` |
+| Screenshot 5: slobbered, and a new record | `screen-5-record.gif` | 500 x 500 | `screen-5-record.png` |
+| Screenshot 6: the glance with the records, the title screen and a first wave | `screen-6-glance.gif` | 500 x 500 | `screen-6-glance.png` |
+
+The screenshots are in order of importance. Garmin does not publish how many the form takes: if it takes fewer than six, leave out the last ones.
+
+The screenshots are the game itself, played by a script on the Forerunner 570 simulator, at 10 frames per second (the game runs at 15). The cover, the hero and the icons are drawn by a Python copy of the game's drawing code (`tools/store/world_cute.py`).
+
+Size limits developers report on the forum: 300 KB for the cover, 150 KB for each screenshot, 1.5 MB for the hero. Garmin only publishes pixel sizes, so the upload form is the final word.
+
+To regenerate (the simulator stays open, and the PC must stay idle during the capture):
+
+```
+python tools/store/make_store.py cute        # screenshots: capture, then compose
+python tools/store/make_art_cute.py          # hero, cover, icons and the launcher icon
+```

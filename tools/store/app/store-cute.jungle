@@ -1,0 +1,5 @@
+# Store build of Lick Attack! (tools/store/make_store.py cute): the game sources with the cute art,
+# plus the scripted clips, English strings.
+project.manifest = manifest.xml
+base.sourcePath = ../../../source;../../../cute/source;source
+base.resourcePath = ../../../cute/resources

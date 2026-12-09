@@ -1,0 +1,4 @@
+# Lick Attack!, the cute flavor: the shared game (../source) with the cute art (source),
+# and its own strings and icon (resources, resources-fre).
+project.manifest = manifest.xml
+base.sourcePath = ../source;source

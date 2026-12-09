@@ -1,4 +1,4 @@
 # Store build (tools/store/make_store.py): the game sources plus the scripted clips, English strings.
 project.manifest = manifest.xml
-base.sourcePath = ../../../source;source
+base.sourcePath = ../../../source;../../../source-zombie;source
 base.resourcePath = ../../../resources

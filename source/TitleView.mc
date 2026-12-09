@@ -16,7 +16,7 @@ class TitleView extends WatchUi.View {
         _top = Nav.str(Rez.Strings.TitleTop);
         _bottom = Nav.str(Rez.Strings.TitleBottom);
         _press = Nav.str(Rez.Strings.PressStart);
-        _zombie = new Zombie(ZombieKind.WALKER, 0.0, Config.ATTACK_DIST, 1.0);
+        _zombie = new Zombie(Theme.TITLE_KIND, 0.0, Config.ATTACK_DIST, 1.0);
         _zombie.state = ZState.ATTACK;
         _zombie.animPhase = 1.2;
     }
@@ -29,14 +29,14 @@ class TitleView extends WatchUi.View {
         var h = dc.getHeight();
         var just = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        // Facing 70°: a grave, a tree and a house around the zombie, and the moon (120°) out of view,
-        // where it would sit behind "SHOOTER FPS".
-        _renderer.drawBackground(dc, 70.0);
+        // Zombies: facing 70°, a grave, a tree and a house around the zombie, and the moon (120°) out of
+        // view, where it would sit behind "SHOOTER FPS". Each flavor picks its own heading (Theme).
+        _renderer.drawBackground(dc, Theme.TITLE_HEADING);
         _renderer.drawZombieFigure(dc, w * 0.5, h * 0.84, h * 0.42, _zombie);
 
-        _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, 0x55FF00, just);
-        _renderer.drawOutlined(dc, w / 2, h * 0.29, Graphics.FONT_SMALL, _bottom, 0xFFFFFF, just);
-        _renderer.drawOutlined(dc, w / 2, h * 0.87, Graphics.FONT_XTINY, _press, 0xFFFF00, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, Theme.TITLE_TOP, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.29, Graphics.FONT_SMALL, _bottom, Theme.TITLE_BOTTOM, just);
+        _renderer.drawOutlined(dc, w / 2, h * 0.87, Graphics.FONT_XTINY, _press, Theme.TITLE_PRESS, just);
     }
 }
 

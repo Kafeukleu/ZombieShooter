@@ -7,6 +7,8 @@ Usage (Windows, Connect IQ SDK, Pillow):
     python tools/store/make_store.py capture   # builds tools/store/app, plays it in the simulator, grabs every frame
     python tools/store/make_store.py screens   # composes store/screen-*.gif and .png from the capture
     python tools/store/make_store.py           # both
+    python tools/store/make_store.py cute ...  # the same for Lick Attack! (store-cute.jungle, cute/store/,
+                                               # frames in tools/out/store-cute/)
 
 One play of the clips takes about three minutes. It neither clicks nor presses keys: the store build
 plays its clips by itself, one frame every 600 ms, and tools/store/capture.ps1 reads the simulator
@@ -30,13 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gfx  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "tools" / "out" / "store"
-FRAMES = OUT / "frames"         # the last play, one file per slot
-BANK = OUT / "bank"             # the good frames of all plays, one per clip and frame
-STORE = ROOT / "store"
 DEVICE = "fr57042mm"
-PRG = ROOT / "bin" / f"store-{DEVICE}.prg"
-JUNGLE = ROOT / "tools" / "store" / "app" / "store.jungle"
 APP_SOURCE = ROOT / "tools" / "store" / "app" / "source" / "StoreApp.mc"
 CAPTURE = ROOT / "tools" / "store" / "capture.ps1"
 
@@ -52,15 +48,55 @@ SEP = (0, 255, 255)
 
 # The clips, in the order of the timeline of StoreApp.mc: file name, caption, caption colour,
 # frames kept (first, last; None = to the end) and which frame is the PNG fallback (index in the
-# frames kept).
-CLIPS = [
-    dict(id="1-aim", text="Turn around to aim", color=gfx.GREEN, keep=(0, None), still=11),
-    dict(id="2-sides", text="They come from all sides", color=gfx.RED, keep=(0, None), still=22),
-    dict(id="3-boss", text="10 levels and a boss", color=gfx.ORANGE, keep=(0, None), still=19),
-    dict(id="4-waves", text="Survive endless waves", color=gfx.YELLOW, keep=(0, None), still=13),
-    dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1),
-    dict(id="6-glance", text="Your records at a glance", color=gfx.GREEN, keep=(0, None), still=0),
-]
+# frames kept). Each flavor has its own build, folders, captions and background.
+# thin: ranges of the frames kept, [first, last[, where every other frame goes (the one before stays on
+# screen twice as long). Lick Attack!'s sunny meadow costs more bytes per frame than the night of the
+# zombies: its turns go to 5 frames per second, so that each GIF stays under 150 KB.
+FLAVORS = {
+    "zombie": dict(
+        jungle="tools/store/app/store.jungle", prg="store", out="tools/out/store", store="store", bg=gfx.BG,
+        clips=[
+            dict(id="1-aim", text="Turn around to aim", color=gfx.GREEN, keep=(0, None), still=11),
+            dict(id="2-sides", text="They come from all sides", color=gfx.RED, keep=(0, None), still=22),
+            dict(id="3-boss", text="10 levels and a boss", color=gfx.ORANGE, keep=(0, None), still=19),
+            dict(id="4-waves", text="Survive endless waves", color=gfx.YELLOW, keep=(0, None), still=13),
+            dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1),
+            dict(id="6-glance", text="Your records at a glance", color=gfx.GREEN, keep=(0, None), still=0),
+        ]),
+    "cute": dict(
+        jungle="tools/store/app/store-cute.jungle", prg="store-cute", out="tools/out/store-cute", store="cute/store",
+        bg=gfx.CUTE_BG,
+        clips=[
+            dict(id="1-aim", text="Turn around to aim", color=gfx.PINK, keep=(0, None), still=11,
+                 thin=[(3, 10), (16, 25)]),
+            dict(id="2-sides", text="They come from all sides", color=gfx.HOT_PINK, keep=(0, None), still=22,
+                 thin=[(15, 28)]),
+            dict(id="3-boss", text="10 levels and a giant cat", color=gfx.YELLOW, keep=(0, None), still=19,
+                 thin=[(10, 28)]),
+            dict(id="4-waves", text="Endless waves of cuddles", color=gfx.PINK, keep=(0, None), still=13),
+            dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1,
+                 thin=[(10, 17)]),
+            dict(id="6-glance", text="Your records at a glance", color=gfx.PINK, keep=(0, None), still=0),
+        ]),
+}
+
+
+def select_flavor(name):
+    """Points the module at one flavor's build, folders, captions and background."""
+    global FLAVOR, JUNGLE, PRG, OUT, FRAMES, BANK, STORE, CLIPS, BG
+    f = FLAVORS[name]
+    FLAVOR = name
+    JUNGLE = ROOT / f["jungle"]
+    PRG = ROOT / "bin" / f"{f['prg']}-{DEVICE}.prg"
+    OUT = ROOT / f["out"]
+    FRAMES = OUT / "frames"         # the last play, one file per slot
+    BANK = OUT / "bank"             # the good frames of all plays, one per clip and frame
+    STORE = ROOT / f["store"]
+    CLIPS = f["clips"]
+    BG = f["bg"]
+
+
+select_flavor("zombie")
 
 
 # ---------------------------------------------------------------- capture
@@ -208,6 +244,18 @@ def load_clips():
 
 # ---------------------------------------------------------------- composition
 
+def thin(frames, durations, ranges):
+    """Drops every other frame in each [first, last[ range; the frame before shows for its time too."""
+    out, times = [], []
+    for i, (f, d) in enumerate(zip(frames, durations)):
+        if out and any(a <= i < b and (i - a) % 2 == 1 for a, b in ranges):
+            times[-1] += d
+        else:
+            out.append(f)
+            times.append(d)
+    return out, times
+
+
 def screens():
     clips = load_clips()
     STORE.mkdir(exist_ok=True)
@@ -217,11 +265,13 @@ def screens():
         a, b = clip["keep"]
         frames = frames[a:b]
         durations = gfx.frame_durations(len(frames), FRAME_MS)
-        composed = [gfx.watch_shot(f, clip["text"], clip["color"]) for f in frames]
+        composed = [gfx.watch_shot(f, clip["text"], clip["color"], BG) for f in frames]
+        still = composed[clip["still"]]
+        composed, durations = thin(composed, durations, clip.get("thin", ()))
         gif = STORE / f"screen-{clip['id']}.gif"
         png = STORE / f"screen-{clip['id']}.png"
         r = gfx.save_gif(composed, durations, gif, BUDGET_KB)
-        size_png = gfx.save_png(composed[clip["still"]], png, BUDGET_KB)
+        size_png = gfx.save_png(still, png, BUDGET_KB)
         gfx.contact_sheet(gif, OUT / f"screen-{clip['id']}-sheet.png")
         for path, size, note in [(gif, r["size"], f"{r['frames']} frames, {r['seconds']:.1f} s, {r['colors']} colours"),
                                  (png, size_png, "")]:
@@ -232,7 +282,10 @@ def screens():
 
 
 if __name__ == "__main__":
-    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    args = sys.argv[1:]
+    if args and args[0] in FLAVORS:
+        select_flavor(args.pop(0))
+    what = args[0] if args else "all"
     if what in ("capture", "resume", "all"):
         # resume keeps the frames already banked (same build, an interrupted capture).
         capture(fresh=what != "resume")

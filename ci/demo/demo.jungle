@@ -1,4 +1,4 @@
 # Screenshot build: the game sources plus a demo entry point, French strings.
 project.manifest = manifest.xml
-base.sourcePath = ../../source;source
+base.sourcePath = ../../source;../../source-zombie;source
 base.resourcePath = ../../resources/drawables;../../resources-fre

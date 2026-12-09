@@ -12,6 +12,10 @@ attaquent et retirent des points de vie.
 
 *Captures du simulateur Connect IQ (Fenix 7, Venu 3, Venu Sq 2), générées par le workflow « Screenshots ».*
 
+Le dépôt contient aussi une version mignonne du même jeu, **Lick Attack!** (« Attaque de bisous ! » en
+français) : on envoie des cœurs à des animaux avant qu'ils viennent nous lécher. Voir
+[Lick Attack!](#lick-attack-la-version-mignonne) plus bas.
+
 ## Modes de jeu
 
 - **Survie** : vagues infinies, de plus en plus difficiles : plus de zombies, plus rapides, et des types
@@ -85,6 +89,30 @@ La fréquence de mise à jour du cap dépend du modèle de montre. Les réglages
 
 Pense à calibrer la boussole de la montre si la vue dérive.
 
+## Lick Attack!, la version mignonne
+
+<img src="cute/store/cover.png" width="200" alt="Lick Attack! : un chaton tout près de l'écran"> <img src="cute/store/screen-1-aim.png" width="200" alt="Lick Attack! en jeu">
+
+Le même jeu, avec les mêmes règles, modes, records, glance et options, dans une prairie ensoleillée. Les
+zombies deviennent des animaux qui veulent te lécher, et l'arbalète une baguette qui envoie des cœurs.
+Un animal qui reçoit assez de cœurs est conquis : il ferme les yeux, rougit et s'en va sous un grand cœur.
+Une léchouille retire un point de vie (bord rose autour de l'écran).
+
+| Animal      | Rôle (comme le…) | Cœurs | Vitesse | Léchouille |
+|-------------|------------------|-------|---------|------------|
+| Chaton      | Rôdeur           | 1     | lente   | 1          |
+| Chiot       | Coureur          | 1     | ×2      | 1          |
+| Ourson      | Brute            | 3     | lente   | 2          |
+| Chat géant  | Boss (niveau 10) | 8     | lente   | 2          |
+
+Au-dessus de l'ourson et du chat géant, une rangée de petits cœurs se remplit à chaque cœur reçu.
+
+C'est une application à part : son propre identifiant, son nom, son icône, sa fiche du store
+([cute/store/listing.md](cute/store/listing.md)) et ses records. Elle est construite à partir du même code
+(`source/`). Seuls le dessin du monde, des ennemis et de l'arme (`cute/source/WorldArt.mc`), les couleurs de
+l'interface (`cute/source/Theme.mc`), les textes et l'icône changent. Sur les écrans AMOLED, la prairie claire
+consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MIP (Forerunner 255…), rien ne change.
+
 ## Montres prises en charge
 
 Fenix 6 Pro, Fenix 7 / 7 Pro, Fenix 8, Fenix E, Epix 2 / Pro, Forerunner 165, 255, 265, 745, 945,
@@ -100,9 +128,10 @@ Chaque push lance le workflow GitHub Actions **Build** (`.github/workflows/build
 l'image Docker communautaire `ghcr.io/matco/connectiq-tester`, qui contient le SDK, les fichiers des
 montres et le simulateur. Il :
 
-1. compile un `.prg` pour chaque montre du manifest, ainsi que le paquet `.iq` ;
+1. compile un `.prg` pour chaque montre du manifest, ainsi que le paquet `.iq`, pour les deux jeux, dans
+   deux tâches en parallèle ;
 2. lance les tests unitaires (`source/test/`) dans le simulateur ;
-3. publie les fichiers dans l'artefact **ZombieShooterFPS** de l'exécution.
+3. publie les fichiers dans les artefacts **ZombieShooterFPS** et **LickAttack** de l'exécution.
 
 Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour
 le Connect IQ Store.
@@ -128,7 +157,13 @@ Les images se trouvent dans l'artefact **screenshots**.
    monkeydo bin/ZombieShooterFPS.prg fenix7
    ```
    Dans le simulateur, active **Options → Contrôle manuel** pour tourner avec HAUT/BAS.
-4. Pour les tests unitaires :
+
+   Pour Lick Attack!, même chose avec le jungle de `cute/` :
+   ```sh
+   monkeyc -f cute/monkey.jungle -d fenix7 -o bin/LickAttack.prg -y developer_key.der
+   monkeydo bin/LickAttack.prg fenix7
+   ```
+4. Pour les tests unitaires (la logique est commune aux deux jeux) :
    ```sh
    monkeyc -f monkey.jungle -d fenix7 -o bin/test.prg -y developer_key.der -t
    monkeydo bin/test.prg fenix7 -t
@@ -136,8 +171,9 @@ Les images se trouvent dans l'artefact **screenshots**.
 
 ### Sur la montre
 
-Branche la montre en USB, puis copie le fichier `ZombieShooterFPS-<ta montre>.prg` dans le dossier
-`GARMIN/APPS` de la montre. L'app apparaît dans la liste des applications.
+Branche la montre en USB, puis copie le fichier `ZombieShooterFPS-<ta montre>.prg` (ou
+`LickAttack-<ta montre>.prg`) dans le dossier `GARMIN/APPS` de la montre. L'app apparaît dans la liste des
+applications.
 
 ## Organisation du code
 
@@ -149,7 +185,11 @@ Branche la montre en USB, puis copie le fichier `ZombieShooterFPS-<ta montre>.pr
 | `source/WaveDirector.mc`       | composition des vagues de Survie et table des 10 niveaux de Campagne |
 | `source/Zombie.mc`             | types de zombies, zombie, carreau d'arbalète |
 | `source/HeadingProvider.mc`    | boussole, lissage, mode manuel |
-| `source/GameRenderer.mc`       | dessin vectoriel : décor, zombies, arbalète, interface |
+| `source/RenderBase.mc`         | mise en page et projection, communes aux deux jeux |
+| `source/GameRenderer.mc`       | interface (boussole, PV, radar, score, messages), commune aux deux jeux |
+| `source-zombie/WorldArt.mc`    | dessin vectoriel de Zombie Shooter FPS : décor, zombies, arbalète |
+| `source-zombie/Theme.mc`       | couleurs de l'interface, de l'écran titre, de fin et de la glance |
+| `cute/`                        | Lick Attack! : manifest, jungle, `source/WorldArt.mc` et `source/Theme.mc` (prairie, animaux, baguette), textes, icône, fiche du store |
 | `source/GameView.mc`           | boucle de jeu, vibrations et sons, entrées |
 | `source/Menus.mc`              | menus principal, options et pause, navigation |
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
@@ -172,6 +212,15 @@ python tools/store/make_store.py          # captures (environ 3 min par passage)
 python tools/store/make_store.py resume   # reprend une capture interrompue, sans refaire les images gardées
 python tools/store/make_store.py screens  # recompose les GIF à partir des images gardées
 python tools/store/make_art.py            # hero, couverture et icônes, dessinés avec les formes du jeu
+```
+
+Pour Lick Attack!, les mêmes outils écrivent dans `cute/store/` (images intermédiaires dans
+`tools/out/store-cute/`). `make_art_cute.py` dessine aussi l'icône de lancement
+(`cute/resources/drawables/launcher_icon.png`) :
+
+```sh
+python tools/store/make_store.py cute     # captures puis cute/store/screen-*.gif / .png
+python tools/store/make_art_cute.py       # hero, couverture, icônes, icône de lancement (world_cute.py)
 ```
 
 Le simulateur peut prendre du retard si le PC travaille à côté : une image affichée en retard est

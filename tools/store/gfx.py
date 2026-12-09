@@ -14,6 +14,8 @@ GREEN = (85, 255, 0)       # title
 RED = (255, 0, 0)
 ORANGE = (255, 170, 0)
 YELLOW = (255, 255, 0)
+PINK = (255, 85, 170)      # Lick Attack!'s title
+HOT_PINK = (255, 0, 85)
 
 SIZE = 500
 SCREEN = 390               # Forerunner 570 42 mm, shown 1:1
@@ -28,6 +30,7 @@ def font(px):
 # ---------------------------------------------------------------- screenshots
 
 BG = (12, 16, 34)          # night blue: flat, the GIF budget goes to the game
+CUTE_BG = (255, 225, 240)  # Lick Attack!: light pink, flat too
 
 
 def _watch(img):
@@ -73,11 +76,11 @@ def _screen_mask():
     return m.resize((SCREEN, SCREEN), Image.LANCZOS)
 
 
-def watch_shot(screen, text, color):
+def watch_shot(screen, text, color, bg=BG):
     """A 390 px screen capture in the watch, on the background, with the caption."""
-    key = (text, color)
+    key = (text, color, bg)
     if key not in _BASES:
-        base = _watch(Image.new("RGB", (SIZE, SIZE), BG))
+        base = _watch(Image.new("RGB", (SIZE, SIZE), bg))
         _caption(base, text, color)
         _BASES[key] = (base, _screen_mask())
     base, mask = _BASES[key]

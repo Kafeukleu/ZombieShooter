@@ -14,9 +14,18 @@ env:
 
 jobs:
   build:
-    name: Compile for every watch
+    # One job per flavor: Zombie Shooter FPS (zombie) and Lick Attack! (cute).
+    name: Compile for every watch (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flavor: zombie
+            name: ZombieShooterFPS
+          - flavor: cute
+            name: LickAttack
     steps:
       - uses: actions/checkout@v5
 
@@ -26,11 +35,11 @@ jobs:
       - name: Compile
         run: |
           set -o pipefail
-          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app --entrypoint /bin/bash "$CIQ_IMAGE" /app/ci/build.sh 2>&1 | tee build.log
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app -e FLAVORS=${{ matrix.flavor }} --entrypoint /bin/bash "$CIQ_IMAGE" /app/ci/build.sh 2>&1 | tee build.log
 
       - name: Report compiler messages
         if: always()
-        run: bash ci/annotate.sh build.log "Compilation"
+        run: bash ci/annotate.sh build.log "Compilation (${{ matrix.name }})"
 
       - name: List the watches known by the SDK
         if: always()
@@ -43,7 +52,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v5
         with:
-          name: ZombieShooterFPS
+          name: ${{ matrix.name }}
           path: |
             bin/*.prg
             bin/*.iq
