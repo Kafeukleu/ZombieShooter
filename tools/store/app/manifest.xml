@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Store build only (tools/store/make_store.py): plays the scripted clips of the store GIFs.
+     Its own app id, so its storage (the records it shows) never touches the game's. -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="5c0f7e2b9d8a4e61a3b47c2d91e6f058" type="watch-app" name="@Strings.AppName" entry="StoreApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+        <iq:products>
+            <iq:product id="fr57042mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Sensor"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

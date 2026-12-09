@@ -1,0 +1,183 @@
+# Zombie Shooter FPS: Connect IQ Store listing
+
+Text to paste into the store form, in English and French (the game ships both), and which image goes
+in which slot. The descriptions avoid emoji, which the store may not show.
+
+## Store fields
+
+| Field | Value |
+|---|---|
+| App name | Zombie Shooter FPS |
+| Type | Device app, with a glance |
+| Category | Games |
+| Languages | English, French |
+| Permissions | Sensor (the compass) |
+| Short description (EN) | Turn around for real to aim, and shoot the zombies coming at you from every side. |
+| Short description (FR) | Tourne-toi pour de vrai pour viser, et abats les zombies qui arrivent de tous les côtés. |
+
+## Description (English)
+
+Zombies are closing in from every side, and your watch is the sight of your crossbow.
+
+Zombie Shooter FPS is a first-person shooter on your wrist. The watch's compass turns the view: to aim, you turn around for real. Face the zombies, line them up in the crosshair and shoot before they reach you.
+
+TURN AROUND TO AIM
+The view follows you all the way round. The compass strip at the top shows where you are facing, with a dot for each zombie that way. The crosshair turns red when a zombie is in your line of fire: press START to shoot.
+
+WATCH YOUR BACK
+The radar shows every zombie around you, and red arrows on the edges of the screen warn you when one gets close out of sight. Turn the way the arrow points, or it bites.
+
+FOUR KINDS OF ZOMBIES
+- Walkers: slow, one bolt.
+- Runners: twice as fast.
+- Brutes: three bolts, and they hit twice as hard.
+- The boss: eight bolts.
+Brutes and bosses stagger back when a bolt hits them.
+
+TWO WAYS TO PLAY
+- Survival: endless waves, more zombies, faster and tougher each time. Your best score and best wave are saved.
+- Campaign: 10 levels, with a boss at the end. Your progress is saved: carry on from the last level you reached.
+
+COMBOS
+Hit after hit without missing or getting hurt, your score goes up to 3x.
+
+AT A GLANCE
+Add the game to your glances to see your best Survival score and the Campaign level you are at.
+
+NO COMPASS? NO PROBLEM
+Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual control. Watches without a compass switch to it by themselves.
+
+CONTROLS
+- Aim: turn around
+- Shoot: START, or tap the screen
+- Pause: BACK (or MENU)
+- Manual control: UP / DOWN, or drag the landscape
+
+The screen stays lit while you play. AMOLED watches turn it off after about a minute to protect the screen: press a button or raise your wrist to light it again.
+
+Tips: you need room to turn around, so play outside or in an open space. If the view drifts, calibrate your watch's compass.
+
+PRIVACY
+No account and no network: nothing leaves the watch. The game reads the compass (Sensor permission) and keeps your records on the watch.
+
+## Description (français)
+
+Les zombies arrivent de tous les côtés, et ta montre est le viseur de ton arbalète.
+
+Zombie Shooter FPS est un jeu de tir à la première personne au poignet. La boussole de la montre oriente la vue : pour viser, tu te tournes pour de vrai. Fais face aux zombies, place-les dans le réticule et tire avant qu'ils ne t'atteignent.
+
+TOURNE-TOI POUR VISER
+La vue te suit sur tout le tour. Le bandeau-boussole en haut indique où tu regardes, avec un point pour chaque zombie dans cette direction. Le réticule devient rouge quand un zombie est dans ta ligne de tir : appuie sur START pour tirer.
+
+SURVEILLE TES ARRIÈRES
+Le radar montre tous les zombies autour de toi, et des flèches rouges sur les bords de l'écran t'avertissent quand l'un d'eux approche hors de ta vue. Tourne-toi du côté de la flèche, sinon il mord.
+
+QUATRE SORTES DE ZOMBIES
+- Les rôdeurs : lents, un carreau.
+- Les coureurs : deux fois plus rapides.
+- Les brutes : trois carreaux, et elles frappent deux fois plus fort.
+- Le boss : huit carreaux.
+Les brutes et le boss reculent sous l'impact.
+
+DEUX FAÇONS DE JOUER
+- Survie : des vagues sans fin, avec plus de zombies, plus rapides et plus coriaces à chaque fois. Ton meilleur score et ta meilleure vague sont enregistrés.
+- Campagne : 10 niveaux, avec un boss à la fin. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+
+COMBOS
+Touche après touche, sans rater ni être blessé, ton score monte jusqu'à x3.
+
+EN UN COUP D'ŒIL
+Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau de Campagne où tu en es.
+
+PAS DE BOUSSOLE ? PAS DE PROBLÈME
+Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : Options > Contrôle manuel. Les montres sans boussole y passent toutes seules.
+
+COMMANDES
+- Viser : tourne-toi
+- Tirer : START, ou touche l'écran
+- Pause : RETOUR (ou MENU)
+- Contrôle manuel : HAUT / BAS, ou fais glisser le paysage
+
+L'écran reste allumé pendant la partie. Les montres AMOLED l'éteignent au bout d'environ une minute pour le protéger : appuie sur un bouton ou lève le poignet pour le rallumer.
+
+Conseils : il faut de la place pour se retourner, joue dehors ou dans un espace dégagé. Si la vue dérive, calibre la boussole de ta montre.
+
+CONFIDENTIALITÉ
+Pas de compte ni de réseau : rien ne sort de la montre. Le jeu lit la boussole (autorisation Sensor) et garde tes records sur la montre.
+
+## What's new / Nouveautés
+
+First release:
+
+> Version 1.0, the first release:
+> - turn around for real to aim, with the watch's compass;
+> - Survival (endless waves) and Campaign (10 levels and a boss);
+> - four kinds of zombies, combos up to x3, radar and danger arrows;
+> - your records in a glance;
+> - manual control for watches without a compass.
+
+> Version 1.0, la première :
+> - tourne-toi pour de vrai pour viser, avec la boussole de la montre ;
+> - Survie (vagues sans fin) et Campagne (10 niveaux et un boss) ;
+> - quatre sortes de zombies, combos jusqu'à x3, radar et flèches de danger ;
+> - tes records dans une glance ;
+> - contrôle manuel pour les montres sans boussole.
+
+## Devices
+
+The 63 products of `manifest.xml`, more models counting the ones that share a definition. The store
+builds its own list from the `.iq` file; this one is for the description or a support page.
+
+- **Forerunner:** 165, 165 Music, 170, 170 Music, 255, 255 Music, 255S, 255S Music, 265, 265S, 570 (42 and 47 mm), 745, 945, 945 LTE, 955 / Solar, 965, 970.
+- **Venu and vívoactive:** Venu, Venu 2, 2 Plus, 2S, 3, 3S, 4 (41 and 45 mm), Sq 2, Sq 2 Music, X1; vívoactive 4, 4S, 5, 6.
+- **fēnix, epix, Enduro:**
+  - fēnix 6 Pro, 6S Pro, 6X Pro (with the Sapphire, Solar and Dual Power editions);
+  - fēnix 7, 7S, 7X, 7 Pro, 7S Pro, 7X Pro (with the Solar no-Wi-Fi editions);
+  - fēnix 8 (43, 47 and 51 mm), 8 Pro, 8 Solar (47 and 51 mm), fēnix E;
+  - fēnix 9 (43, 47 and 51 mm), 9 Pro (43, 47 and 51 mm), 9 Pro Solar (47 and 51 mm);
+  - epix (Gen 2), epix Pro (Gen 2) 42, 47 and 51 mm;
+  - Enduro 2, Enduro 3.
+- **quatix, tactix, D2, MARQ:** quatix 6, 6X, 7, 7X Solar, 7 Sapphire, 7 Pro, 8, 8 Pro; tactix Delta, 7, 7 AMOLED Edition, 8, 8 Solar; D2 Mach 1 Pro, D2 Air X15; MARQ (Gen 2) Athlete, Adventurer, Captain, Golfer, Carbon Edition, Commander.
+
+Notes:
+- watches on Connect IQ 3.x (fēnix 6 series, Forerunner 745 / 945 / 945 LTE, Venu, vívoactive 4 / 4S) have no glances for apps: the game starts from the app list only;
+- black-and-white screens (Instinct...) are not supported.
+
+## Support
+
+[Add your support contact or page here before publishing.]
+
+## Images
+
+All files are in this folder. Each GIF has a PNG of the same size, in case the form refuses animated GIFs or the file is too large.
+
+| Store slot | File | Size | Fallback |
+|---|---|---|---|
+| Cover image | `cover.gif` | 500 x 500 | `cover.png` |
+| On-device icon, high colour (AMOLED) | `icon-oled.png` | 128 x 128 | |
+| On-device icon, low colour (MIP) | `icon-mip.png` | 128 x 128, 64-colour palette | |
+| Hero image | `hero.gif` | 1440 x 720, no text | `hero.png` |
+| Screenshot 1: turning to aim, two kills and the x2 combo | `screen-1-aim.gif` | 500 x 500 | `screen-1-aim.png` |
+| Screenshot 2: a bite from behind, the red arrows and the radar, then turning to shoot | `screen-2-sides.gif` | 500 x 500 | `screen-2-sides.png` |
+| Screenshot 3: Campaign level 10, the boss and the victory | `screen-3-boss.gif` | 500 x 500 | `screen-3-boss.png` |
+| Screenshot 4: Survival, a wave cleared and the next one coming in | `screen-4-waves.gif` | 500 x 500 | `screen-4-waves.png` |
+| Screenshot 5: game over and a new record | `screen-5-record.gif` | 500 x 500 | `screen-5-record.png` |
+| Screenshot 6: the glance with the records, the title screen and a first wave | `screen-6-glance.gif` | 500 x 500 | `screen-6-glance.png` |
+
+The screenshots are in order of importance. Garmin does not publish how many the form takes: if it takes fewer than six, leave out the last ones.
+
+The screenshots are the game itself, played by a script on the Forerunner 570 simulator, at 10 frames per second (the game runs at 15). The cover, the hero and the icons are drawn by a Python copy of the game's drawing code.
+
+File sizes stay under the limits developers report on the forum:
+- 300 KB for the cover (105 KB);
+- 150 KB for each screenshot (108 to 149 KB);
+- 1.5 MB for the hero (610 KB), against the 2 MB mentioned.
+
+Garmin only publishes pixel sizes, so the upload form is the final word.
+
+To regenerate (the simulator stays open, and the PC must stay idle during the capture):
+
+```
+python tools/store/make_store.py        # screenshots: capture, then compose
+python tools/store/make_art.py          # hero, cover and icons
+```

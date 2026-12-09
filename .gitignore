@@ -12,3 +12,7 @@ gen/
 # Editors / OS
 .vscode/settings.json
 .DS_Store
+
+# Store tooling output (tools/store/make_store.py, make_art.py)
+tools/out/
+__pycache__/

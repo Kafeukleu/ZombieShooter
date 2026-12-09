@@ -157,3 +157,26 @@ Branche la montre en USB, puis copie le fichier `ZombieShooterFPS-<ta montre>.pr
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
 | `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |
 | `ci/`                          | scripts de la CI : compilation, annotations, captures d'écran |
+| `store/`                       | fiche du Connect IQ Store (`listing.md`) et ses images : GIF animés et PNG de secours |
+| `tools/store/`                 | génération des images du store (voir plus bas) |
+
+## Images du store
+
+Les captures du store sont celles du vrai jeu, dans le simulateur (Forerunner 570 42 mm, écran de
+390 px affiché pixel pour pixel). Une version scriptée (`tools/store/app`) joue des scènes avec le
+`GameModel` et le `GameRenderer` du jeu, image par image. `tools/store/capture.ps1` les capture sans
+cliquer ni toucher au clavier. Sous Windows, avec le SDK et Pillow :
+
+```sh
+python tools/store/make_store.py          # captures (environ 3 min par passage) puis store/screen-*.gif / .png
+python tools/store/make_store.py resume   # reprend une capture interrompue, sans refaire les images gardées
+python tools/store/make_store.py screens  # recompose les GIF à partir des images gardées
+python tools/store/make_art.py            # hero, couverture et icônes, dessinés avec les formes du jeu
+```
+
+Le simulateur peut prendre du retard si le PC travaille à côté : une image affichée en retard est
+rejetée, et la scène est rejouée (jusqu'à 4 fois) pour la compléter. Mieux vaut laisser le PC au repos
+pendant la capture.
+
+Chaque GIF respecte les limites relevées sur le forum Garmin : 150 Ko par capture, 300 Ko pour la
+couverture, 1,5 Mo pour le hero.

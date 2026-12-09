@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Store screenshots: the real game, captured in the Connect IQ simulator on a Forerunner 570 42 mm
+(390 px screen, shown 1:1), each in a drawn watch with a caption. 500 x 500 animated GIFs and PNG
+fallbacks in store/.
+
+Usage (Windows, Connect IQ SDK, Pillow):
+    python tools/store/make_store.py capture   # builds tools/store/app, plays it in the simulator, grabs every frame
+    python tools/store/make_store.py screens   # composes store/screen-*.gif and .png from the capture
+    python tools/store/make_store.py           # both
+
+One play of the clips takes about three minutes. It neither clicks nor presses keys: the store build
+plays its clips by itself, one frame every 600 ms, and tools/store/capture.ps1 reads the simulator
+window with PrintWindow, so other windows may cover it. The simulator opens if it is not running.
+It sometimes stalls for half a second: the frames it showed late are taken from another play (up to
+4 plays), so leave the PC idle meanwhile.
+The clips are scripted in tools/store/app/source/StoreApp.mc: the game code itself is unchanged.
+Frames go to tools/out/store/ (git-ignored), with contact sheets of each GIF for checking.
+CIQ_SDK / CIQ_KEY: SDK folder and developer key, else the SDK Manager and VS Code settings.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gfx  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "tools" / "out" / "store"
+FRAMES = OUT / "frames"         # the last play, one file per slot
+BANK = OUT / "bank"             # the good frames of all plays, one per clip and frame
+STORE = ROOT / "store"
+DEVICE = "fr57042mm"
+PRG = ROOT / "bin" / f"store-{DEVICE}.prg"
+JUNGLE = ROOT / "tools" / "store" / "app" / "store.jungle"
+APP_SOURCE = ROOT / "tools" / "store" / "app" / "source" / "StoreApp.mc"
+CAPTURE = ROOT / "tools" / "store" / "capture.ps1"
+
+# The timeline, as StoreApp.mc defines it.
+_src = APP_SOURCE.read_text(encoding="utf8")
+SLOT_MS = int(re.search(r"const SLOT_MS = (\d+);", _src).group(1))
+SYNC_LINE = int(re.search(r"const SYNC_LINE = (\d+);", _src).group(1))
+FRAME_MS = 1000 * float(re.search(r"const DT = ([\d.]+);", _src).group(1))
+LENGTHS = [int(n) for n in re.search(r"_lengths = \[([\d, ]+)\]", _src).group(1).split(",")]
+BUDGET_KB = 150
+
+SEP = (0, 255, 255)
+
+# The clips, in the order of the timeline of StoreApp.mc: file name, caption, caption colour,
+# frames kept (first, last; None = to the end) and which frame is the PNG fallback (index in the
+# frames kept).
+CLIPS = [
+    dict(id="1-aim", text="Turn around to aim", color=gfx.GREEN, keep=(0, None), still=11),
+    dict(id="2-sides", text="They come from all sides", color=gfx.RED, keep=(0, None), still=22),
+    dict(id="3-boss", text="10 levels and a boss", color=gfx.ORANGE, keep=(0, None), still=19),
+    dict(id="4-waves", text="Survive endless waves", color=gfx.YELLOW, keep=(0, None), still=13),
+    dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1),
+    dict(id="6-glance", text="Your records at a glance", color=gfx.GREEN, keep=(0, None), still=0),
+]
+
+
+# ---------------------------------------------------------------- capture
+
+def sdk_and_key():
+    appdata = Path(os.environ["APPDATA"])
+    sdk = os.environ.get("CIQ_SDK") or (appdata / "Garmin/ConnectIQ/current-sdk.cfg").read_text().strip()
+    key = os.environ.get("CIQ_KEY")
+    if not key:
+        settings = (appdata / "Code/User/settings.json").read_text(encoding="utf8")
+        key = re.search(r'"monkeyC.developerKeyPath":\s*"([^"]*)"', settings).group(1).replace("\\\\", "\\")
+    return Path(sdk), key
+
+
+def build(sdk, key):
+    PRG.parent.mkdir(exist_ok=True)
+    r = subprocess.run(["cmd", "/c", str(sdk / "bin" / "monkeyc.bat"), "-f", str(JUNGLE), "-d", DEVICE,
+                        "-o", str(PRG), "-y", key, "-l", "3"], cwd=ROOT, capture_output=True, text=True, timeout=600)
+    if "BUILD SUCCESSFUL" not in r.stdout:
+        raise SystemExit(r.stdout + r.stderr)
+
+
+def simulator_running():
+    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq simulator.exe"], capture_output=True, text=True)
+    return "simulator.exe" in r.stdout
+
+
+def run_once(sdk):
+    """One play of the timeline: grabs every slot to FRAMES, the app's log to app.log."""
+    log = OUT / "app.log"
+    # The capture waits for the magenta sync screen: start it first.
+    cap = subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(CAPTURE),
+                            "-OutDir", str(FRAMES), "-Size", str(gfx.SCREEN), "-SlotMs", str(SLOT_MS),
+                            "-SyncLine", str(SYNC_LINE)],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    time.sleep(3)
+    with open(log, "w") as f:
+        # println output only shows when monkeydo's output goes to a file.
+        app = subprocess.Popen(["cmd", "/c", str(sdk / "bin" / "monkeydo.bat"), str(PRG), DEVICE],
+                               cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
+    try:
+        out, _ = cap.communicate(timeout=900)
+    finally:
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(app.pid)], capture_output=True)
+    print(" ", out.strip())
+    if cap.returncode:
+        raise SystemExit("capture failed")
+    return log
+
+
+def slots():
+    """The timeline after the sync screen: (clip, frame) per slot, None for the separators."""
+    out = []
+    for c, n in enumerate(LENGTHS):
+        out.append(None)
+        out += [(c, f) for f in range(n)]
+    return out
+
+
+def bank_good_frames(log):
+    """Keeps the frames grabbed while they were on screen. The app logs when each frame showed (ms
+    into its slot); the capture logs when it grabbed (times.txt; its clock starts within a few tens of
+    ms of the app's). A frame the simulator drew late, or never, was grabbed over the previous one:
+    another play fills it in, the store build being deterministic."""
+    shown = {}
+    for line in log.read_text(errors="replace").splitlines():
+        m = re.search(r"FRAME (\d+) (\d+) (\d+) (\d+)", line)
+        if m:
+            shown[(int(m.group(1)), int(m.group(2)))] = int(m.group(3)) + int(m.group(4))
+    grabbed = {}
+    for line in (FRAMES / "times.txt").read_text().splitlines():
+        i, t = line.split()
+        grabbed[int(i)] = float(t.replace(",", ".")) - int(i) * SLOT_MS
+    BANK.mkdir(parents=True, exist_ok=True)
+    new = 0
+    for i, key in enumerate(slots()):
+        path = FRAMES / f"f{i:04d}.png"
+        if not path.exists():
+            print(f"  slot {i} not captured, run discarded")
+            return 0
+        if key is None:
+            # The separators keep the capture and the app in step: one grabbed elsewhere means the
+            # whole play is off.
+            if not is_color(Image.open(path).convert("RGB"), SEP):
+                print(f"  slot {i}: no separator there, run discarded")
+                return 0
+            continue
+        ok = key in shown and shown[key] < SLOT_MS * 0.78 and grabbed.get(i, SLOT_MS) < SLOT_MS - 15
+        dst = BANK / f"c{key[0]}_f{key[1]:03d}.png"
+        if ok and not dst.exists():
+            path.replace(dst)
+            new += 1
+    return new
+
+
+def missing():
+    return [k for k in slots() if k is not None and not (BANK / f"c{k[0]}_f{k[1]:03d}.png").exists()]
+
+
+def capture(attempts=4, fresh=True):
+    sdk, key = sdk_and_key()
+    print("building the store build...")
+    build(sdk, key)
+    if not simulator_running():
+        print("opening the simulator...")
+        subprocess.Popen([str(sdk / "bin" / "simulator.exe")], cwd=sdk / "bin",
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(10)
+    OUT.mkdir(parents=True, exist_ok=True)
+    if fresh:
+        for f in BANK.glob("*.png"):
+            f.unlink()
+    left = missing()
+    if not left:
+        return
+    for n in range(1, attempts + 1):
+        minutes = (len(slots()) * SLOT_MS + 6000) / 60000
+        print(f"play {n}: {len(left)} frames to capture, {minutes:.1f} min")
+        got = bank_good_frames(run_once(sdk))
+        left = missing()
+        print(f"  {got} frames kept, {len(left)} left")
+        if not left:
+            return
+    raise SystemExit(f"{len(left)} frames still missing after {attempts} plays, e.g. {left[:5]}")
+
+
+def is_color(img, rgb):
+    w, h = img.size
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            p = img.getpixel((w // 2 + i * w // 4, h // 2 + j * h // 4))
+            if max(abs(p[k] - rgb[k]) for k in range(3)) >= 12:
+                return False
+    return True
+
+
+def load_clips():
+    """The frames of each clip, from the bank."""
+    left = missing()
+    if left:
+        raise SystemExit(f"{len(left)} frames not captured: run 'capture' first")
+    return [[Image.open(BANK / f"c{c}_f{f:03d}.png").convert("RGB") for f in range(n)]
+            for c, n in enumerate(LENGTHS)]
+
+
+# ---------------------------------------------------------------- composition
+
+def screens():
+    clips = load_clips()
+    STORE.mkdir(exist_ok=True)
+    print(f"{'file':22} {'KB':>6}  notes")
+    ok = True
+    for clip, frames in zip(CLIPS, clips):
+        a, b = clip["keep"]
+        frames = frames[a:b]
+        durations = gfx.frame_durations(len(frames), FRAME_MS)
+        composed = [gfx.watch_shot(f, clip["text"], clip["color"]) for f in frames]
+        gif = STORE / f"screen-{clip['id']}.gif"
+        png = STORE / f"screen-{clip['id']}.png"
+        r = gfx.save_gif(composed, durations, gif, BUDGET_KB)
+        size_png = gfx.save_png(composed[clip["still"]], png, BUDGET_KB)
+        gfx.contact_sheet(gif, OUT / f"screen-{clip['id']}-sheet.png")
+        for path, size, note in [(gif, r["size"], f"{r['frames']} frames, {r['seconds']:.1f} s, {r['colors']} colours"),
+                                 (png, size_png, "")]:
+            flag = "" if size <= BUDGET_KB * 1024 else "  OVER BUDGET"
+            ok = ok and not flag
+            print(f"{path.name:22} {size / 1024:6.1f}  {note}{flag}")
+    return ok
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("capture", "resume", "all"):
+        # resume keeps the frames already banked (same build, an interrupted capture).
+        capture(fresh=what != "resume")
+    if what in ("screens", "all"):
+        sys.exit(0 if screens() else 1)
