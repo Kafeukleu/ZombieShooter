@@ -19,9 +19,10 @@ class ZombieShooterApp extends Application.AppBase {
     function onStop(state as Dictionary or Null) as Void {
     }
 
-    // The game itself: never called in the glance process.
+    // The game itself: never called in the glance process (so glance refreshes are not counted as launches).
     (:typecheck(disableGlanceCheck))
     function getInitialView() as [Views] or [Views, InputDelegates] {
+        Prefs.addLaunch(Review.now());
         return [new TitleView(), new TitleDelegate()];
     }
 

@@ -586,3 +586,28 @@ function testRadioLines(logger as Logger) as Boolean {
     Test.assertMessage(s.radio == -1, "no radio in survival");
     return true;
 }
+
+(:test)
+function testReviewRule(logger as Logger) as Boolean {
+    var day = Review.DAY_SEC;
+    var first = 1700000000;
+    var now = first + 3 * day;
+    // An engaged player at a good moment: asked
+    Test.assertMessage(Review.shouldAsk(true, 5, 3, first, 0, 0, now), "engaged player, new record");
+    // Never without a good moment
+    Test.assertMessage(!Review.shouldAsk(false, 50, 30, first, 0, 0, now), "not after a plain game over");
+    // Not too early
+    Test.assertMessage(!Review.shouldAsk(true, 4, 3, first, 0, 0, now), "fewer than 5 games");
+    Test.assertMessage(!Review.shouldAsk(true, 5, 2, first, 0, 0, now), "fewer than 3 launches");
+    Test.assertMessage(!Review.shouldAsk(true, 5, 3, first, 0, 0, first + day), "first launch yesterday");
+    Test.assertMessage(!Review.shouldAsk(true, 5, 3, 0, 0, 0, now), "first launch unknown");
+    // Months apart, and a few times at most
+    var last = now;
+    Test.assertMessage(!Review.shouldAsk(true, 20, 10, first, 1, last, last + 89 * day), "within 90 days");
+    Test.assertMessage(Review.shouldAsk(true, 20, 10, first, 1, last, last + 90 * day), "after 90 days");
+    Test.assertMessage(!Review.shouldAsk(true, 99, 99, first, Review.MAX_ASKS, last, last + 400 * day),
+        "no more than MAX_ASKS");
+    // A refusal from the store (date, no ask counted) also waits
+    Test.assertMessage(!Review.shouldAsk(true, 20, 10, first, 0, last, last + 10 * day), "after a refusal");
+    return true;
+}

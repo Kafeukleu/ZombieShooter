@@ -21,6 +21,8 @@
     <string id="ManualOff">Boussole</string>
     <string id="Vibration">Vibrations</string>
     <string id="Sound">Sons</string>
+    <string id="RateGame">Noter le jeu</string>
+    <string id="ReviewUnavailable">Indisponible pour le moment</string>
     <string id="On">Oui</string>
     <string id="Off">Non</string>
     <string id="Paused">Pause</string>

@@ -19,6 +19,12 @@ module Prefs {
     const KEY_MANUAL = "manualControl";
     const KEY_VIBRATION = "vibration";
     const KEY_SOUND = "sound";
+    // Engagement and store review requests (Review.mc): times in seconds (Time.now().value())
+    const KEY_GAMES = "gamesPlayed";
+    const KEY_LAUNCHES = "launches";
+    const KEY_FIRST_LAUNCH = "firstLaunch";
+    const KEY_REVIEW_ASKS = "reviewAsks";  // review screens shown
+    const KEY_REVIEW_LAST = "reviewLast";  // last review screen shown, or last refusal from the store
 
     function getNumber(key as String, def as Number) as Number {
         var v = Application.Storage.getValue(key);
@@ -160,6 +166,51 @@ module Prefs {
         if (level > storyTold()) {
             setNumber(KEY_STORY, level);
         }
+    }
+
+    // ---- Engagement and review requests ----
+
+    function gamesPlayed() as Number {
+        return getNumber(KEY_GAMES, 0);
+    }
+
+    function addGamePlayed() as Void {
+        setNumber(KEY_GAMES, gamesPlayed() + 1);
+    }
+
+    function launches() as Number {
+        return getNumber(KEY_LAUNCHES, 0);
+    }
+
+    function firstLaunch() as Number {
+        return getNumber(KEY_FIRST_LAUNCH, 0);
+    }
+
+    // Called when the game itself starts (not the glance). The first one is dated.
+    function addLaunch(now as Number) as Void {
+        setNumber(KEY_LAUNCHES, launches() + 1);
+        if (firstLaunch() <= 0) {
+            setNumber(KEY_FIRST_LAUNCH, now);
+        }
+    }
+
+    function reviewAsks() as Number {
+        return getNumber(KEY_REVIEW_ASKS, 0);
+    }
+
+    function reviewLast() as Number {
+        return getNumber(KEY_REVIEW_LAST, 0);
+    }
+
+    function onReviewShown(now as Number) as Void {
+        setNumber(KEY_REVIEW_ASKS, reviewAsks() + 1);
+        setNumber(KEY_REVIEW_LAST, now);
+    }
+
+    // The store refused (the player does not meet its requirements, e.g. already reviewed): wait as
+    // long as after a review screen before asking again.
+    function onReviewDenied(now as Number) as Void {
+        setNumber(KEY_REVIEW_LAST, now);
     }
 
     // ---- Records ----
