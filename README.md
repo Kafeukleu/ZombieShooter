@@ -150,6 +150,23 @@ Les montres dont le système est antérieur à Connect IQ 4 (Fenix 6, Forerunner
 Vivoactive 4) n'ont pas de glance pour les applications : le jeu s'y lance seulement depuis la liste des
 applications. Dans le simulateur, **Settings → Glance Launch Mode** choisit entre le glance et le jeu.
 
+## Avis sur le store
+
+Le joueur peut noter le jeu depuis la montre, sur l'écran d'avis du système (`WatchUi.makeReviewTokenRequest`
+puis `startUserReview`, Connect IQ 3.4.2 et plus). Comme le conseille Garmin, le jeu ne le demande qu'après
+un bon moment, et seulement aux joueurs qui reviennent (`source/Review.mc`) :
+
+- après un **nouveau record en Survie** ou l'**Aventure gagnée**, jamais après un niveau perdu, une simple
+  défaite ou pendant une partie ;
+- à partir de 5 parties, 3 lancements et 2 jours après le premier lancement ;
+- 3 fois au plus, à 90 jours d'écart (90 jours aussi après un refus du store).
+
+L'écran de fin reste affiché tel quel. L'écran d'avis s'ouvre à la touche suivante (START ou BACK), si le
+store l'a accordé ; on revient ensuite à l'écran de fin. Il n'y a pas de question « Le jeu vous plaît ? »
+avant : tous les joueurs à qui on le demande voient le même écran d'avis. **Options → Noter le jeu**
+l'ouvre à tout moment. Les montres plus anciennes n'ont ni la demande ni l'option. Le store n'accorde
+sans doute l'avis qu'aux applications installées depuis le store : à vérifier avec une version bêta.
+
 ## Boussole et mode manuel
 
 Le jeu lit `Sensor.getInfo().heading` à chaque image et lisse la valeur. Si la montre ne donne aucun cap
@@ -286,6 +303,7 @@ applications.
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
 | `source/GlanceView.mc`         | glance : record de Survie et niveau d'Aventure |
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
+| `source/Review.mc`             | demande d'avis sur le store : quand demander, jeton et écran d'avis |
 | `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |
 | `ci/`                          | scripts de la CI : compilation, annotations, captures d'écran |
 | `store/`                       | fiche du Connect IQ Store (`listing.md`) et ses images : GIF animés et PNG de secours |

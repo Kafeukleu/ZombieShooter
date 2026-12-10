@@ -71,6 +71,10 @@ module Nav {
             :manual, Prefs.manualControl(), null));
         menu.addItem(new WatchUi.ToggleMenuItem(str(Rez.Strings.Vibration), null, :vibration, Prefs.vibration(), null));
         menu.addItem(new WatchUi.ToggleMenuItem(str(Rez.Strings.Sound), null, :sound, Prefs.sound(), null));
+        // Store review from the watch, on systems that have it (Review.mc)
+        if (Review.supported()) {
+            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.RateGame), null, :rate, null));
+        }
         return menu;
     }
 
@@ -125,11 +129,22 @@ class NewCampaignConfirmDelegate extends WatchUi.ConfirmationDelegate {
 }
 
 class OptionsDelegate extends WatchUi.Menu2InputDelegate {
+    private var _review as ReviewRequest or Null;   // kept until the store answers
+
     function initialize() {
         Menu2InputDelegate.initialize();
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
+        if (item.getId() == :rate) {
+            // The review screen opens when the store answers (a toast if it refuses). One request at a
+            // time: taps while waiting are ignored.
+            var pending = _review;
+            if (pending == null || !pending.waiting()) {
+                _review = new ReviewRequest(true);
+            }
+            return;
+        }
         if (!(item instanceof WatchUi.ToggleMenuItem)) {
             return;
         }

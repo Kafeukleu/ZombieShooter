@@ -21,6 +21,8 @@
     <string id="ManualOff">Compass</string>
     <string id="Vibration">Vibration</string>
     <string id="Sound">Sound</string>
+    <string id="RateGame">Rate the game</string>
+    <string id="ReviewUnavailable">Not available right now</string>
     <string id="On">On</string>
     <string id="Off">Off</string>
     <string id="Paused">Paused</string>

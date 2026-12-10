@@ -95,9 +95,17 @@ class GameView extends WatchUi.View {
         model.startNextLevel();
     }
 
-    // Shows the epilogue's end: the result screen.
+    // Shows the epilogue's end: the result screen. After a good moment, a store review may be asked for:
+    // the token is requested now, the review screen comes on the player's next action. Good moments: the
+    // adventure won, or a new Survival record (in the adventure, this screen otherwise follows a lost level).
     function showResultScreen() as Void {
-        WatchUi.switchToView(new ResultView(model, _newRecord), new ResultDelegate(model.mode), WatchUi.SLIDE_UP);
+        var review = null as ReviewRequest or Null;
+        var positive = model.state == Config.STATE_VICTORY || (_newRecord && !model.isCampaign());
+        if (Review.isDue(positive)) {
+            review = new ReviewRequest(false);
+        }
+        WatchUi.switchToView(new ResultView(model, _newRecord), new ResultDelegate(model.mode, review),
+            WatchUi.SLIDE_UP);
     }
 
     // ---- Called by GameDelegate ----
@@ -143,6 +151,7 @@ class GameView extends WatchUi.View {
     function recordIfNeeded() as Void {
         if (!_recorded) {
             _recorded = true;
+            Prefs.addGamePlayed();
             _newRecord = Prefs.recordResult(model);
             // The scrap earned is kept, even after a game over (not after a victory: the next adventure
             // starts from scratch).

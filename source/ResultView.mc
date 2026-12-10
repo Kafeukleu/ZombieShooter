@@ -89,10 +89,13 @@ class ResultView extends WatchUi.View {
 
 class ResultDelegate extends WatchUi.BehaviorDelegate {
     private var _mode as Number;
+    private var _review as ReviewRequest or Null;
 
-    function initialize(mode as Number) {
+    // `review`: a store review requested after a good moment (GameView.showResultScreen), or null.
+    function initialize(mode as Number, review as ReviewRequest or Null) {
         BehaviorDelegate.initialize();
         _mode = mode;
+        _review = review;
     }
 
     // START also as a key: on some touch watches the button does not raise onSelect.
@@ -115,15 +118,32 @@ class ResultDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onBack() as Boolean {
-        Nav.switchToMainMenu();
+        if (!_reviewFirst()) {
+            Nav.switchToMainMenu();
+        }
         return true;
     }
 
     private function _restart() as Void {
+        if (_reviewFirst()) {
+            return;
+        }
         if (_mode == Config.MODE_CAMPAIGN) {
             Nav.startCampaign();
         } else {
             Nav.startSurvival();
         }
+    }
+
+    // The first action after a good moment opens the store's review screen, once, when the store has
+    // granted it. The player comes back to this screen afterwards, and the next action works as usual.
+    // Returns true when the review screen was opened.
+    private function _reviewFirst() as Boolean {
+        var review = _review;
+        if (review == null || !review.ready()) {
+            return false;
+        }
+        _review = null;
+        return review.start();
     }
 }
