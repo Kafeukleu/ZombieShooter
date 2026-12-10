@@ -6,6 +6,7 @@ import Toybox.WatchUi;
 class ResultView extends WatchUi.View {
     private var _victory as Boolean;
     private var _campaign as Boolean;
+    private var _toilet as Boolean;
     private var _score as Number;
     private var _wave as Number;
     private var _kills as Number;
@@ -17,6 +18,7 @@ class ResultView extends WatchUi.View {
         View.initialize();
         _victory = model.state == Config.STATE_VICTORY;
         _campaign = model.isCampaign();
+        _toilet = model.isSeated();
         _score = model.score;
         _wave = model.wave;
         _kills = model.kills;
@@ -43,7 +45,8 @@ class ResultView extends WatchUi.View {
         // Mode and wave / level reached
         var modeLine = _campaign
             ? Nav.str(Rez.Strings.Campaign) + " - " + Nav.str(Rez.Strings.LevelPrefix) + " " + _wave.toString()
-            : Nav.str(Rez.Strings.Survival) + " - " + Nav.str(Rez.Strings.WavePrefix) + " " + _wave.toString();
+            : Nav.str(_toilet ? Rez.Strings.Toilet : Rez.Strings.Survival) + " - " + Nav.str(Rez.Strings.WavePrefix)
+                + " " + _wave.toString();
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * 0.31, Graphics.FONT_XTINY, modeLine, just);
 
@@ -131,7 +134,7 @@ class ResultDelegate extends WatchUi.BehaviorDelegate {
         if (_mode == Config.MODE_CAMPAIGN) {
             Nav.startCampaign();
         } else {
-            Nav.startSurvival();
+            Nav.startGame(_mode, 1);    // Survival or Toilet mode: the same mode again
         }
     }
 

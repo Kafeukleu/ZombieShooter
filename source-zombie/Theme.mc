@@ -14,6 +14,7 @@ module Theme {
     const RELOAD = 0xFFFF00;
     const RELOAD_READY = 0x00FF00;
     const DAMAGE = 0xFF0000;
+    const ARC_EDGE = 0xFFAA00;          // Toilet mode: the edges of the zombies' arc on the compass strip
 
     // Adventure HUD
     const PICKUP_DOT = 0xFFFF00;    // crates on the compass strip and the radar

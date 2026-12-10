@@ -34,8 +34,9 @@ FOUR KINDS OF ZOMBIES
 - The boss: eight bolts.
 Brutes and bosses stagger back when a bolt hits them.
 
-TWO WAYS TO PLAY
+THREE WAYS TO PLAY
 - Survival: endless waves, more zombies, faster and tougher each time. Your best score and best wave are saved.
+- Toilet mode: Survival for when you are sitting down. The zombies only come from the front, on 160°. It keeps its own record.
 - Campaign: 10 levels, with a boss at the end. Your progress is saved: carry on from the last level you reached.
 
 COMBOS
@@ -55,7 +56,7 @@ CONTROLS
 
 The screen stays lit while you play. AMOLED watches turn it off after about a minute to protect the screen: press a button or raise your wrist to light it again.
 
-Tips: you need room to turn around, so play outside or in an open space. If the view drifts, calibrate your watch's compass.
+Tips: you need room to turn around, so play outside or in an open space, or sit down and play Toilet mode. If the view drifts, calibrate your watch's compass.
 
 PRIVACY
 No account and no network: nothing leaves the watch. The game reads the compass (Sensor permission) and keeps your records on the watch.
@@ -79,8 +80,9 @@ QUATRE SORTES DE ZOMBIES
 - Le boss : huit carreaux.
 Les brutes et le boss reculent sous l'impact.
 
-DEUX FAÇONS DE JOUER
+TROIS FAÇONS DE JOUER
 - Survie : des vagues sans fin, avec plus de zombies, plus rapides et plus coriaces à chaque fois. Ton meilleur score et ta meilleure vague sont enregistrés.
+- Mode toilettes : la Survie quand tu es assis. Les zombies n'arrivent que de face, sur 160°. Il a son propre record.
 - Campagne : 10 niveaux, avec un boss à la fin. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
 
 COMBOS
@@ -100,7 +102,7 @@ COMMANDES
 
 L'écran reste allumé pendant la partie. Les montres AMOLED l'éteignent au bout d'environ une minute pour le protéger : appuie sur un bouton ou lève le poignet pour le rallumer.
 
-Conseils : il faut de la place pour se retourner, joue dehors ou dans un espace dégagé. Si la vue dérive, calibre la boussole de ta montre.
+Conseils : il faut de la place pour se retourner, joue dehors ou dans un espace dégagé, ou assieds-toi et joue en mode toilettes. Si la vue dérive, calibre la boussole de ta montre.
 
 CONFIDENTIALITÉ
 Pas de compte ni de réseau : rien ne sort de la montre. Le jeu lit la boussole (autorisation Sensor) et garde tes records sur la montre.

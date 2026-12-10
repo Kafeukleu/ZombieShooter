@@ -19,6 +19,7 @@ class GameRenderer extends WorldArt {
     private var _txtNoCompass as String;
     private var _txtManualHint as String;
     private var _txtTurnToAim as String;
+    private var _txtToiletHint as String;
     private var _txtGameOver as String;
     private var _txtVictory as String;
     // Adventure
@@ -39,6 +40,7 @@ class GameRenderer extends WorldArt {
         _txtNoCompass = _str(Rez.Strings.NoCompass);
         _txtManualHint = _str(_hasUpDownButtons() ? Rez.Strings.ManualHint : Rez.Strings.ManualHintTouch);
         _txtTurnToAim = _str(Rez.Strings.TurnToAim);
+        _txtToiletHint = _str(Rez.Strings.ToiletHint);
         _txtGameOver = _str(Rez.Strings.GameOver);
         _txtVictory = _str(Rez.Strings.Victory);
     }
@@ -231,6 +233,16 @@ class GameRenderer extends WorldArt {
             }
         }
 
+        // Toilet mode: the edges of the arc the zombies come from
+        if (model.isSeated()) {
+            var edges = _arcEdges(model, heading);
+            for (var e = 0; e < edges.size(); e++) {
+                if (MathUtil.absF(edges[e]) <= STRIP_HALF_DEG) {
+                    _drawArcEdge(dc, _cx + edges[e] * pxPerDeg, y);
+                }
+            }
+        }
+
         // Enemies on the strip
         var zy = y + 9.0 * _u;
         var zombies = model.zombies;
@@ -266,6 +278,28 @@ class GameRenderer extends WorldArt {
         var waveLabel = (model.isCampaign() ? _txtLevel : _txtWave) + " " + model.wave.toString();
         _stripText(dc, _cx, _h * 0.205, waveLabel, Theme.WAVE_LABEL);
         _labelHalfW = dc.getTextWidthInPixels(waveLabel, Graphics.FONT_XTINY) / 2.0;
+    }
+
+    // Toilet mode: the edges of the zombies' arc, relative to the heading (degrees, left then right).
+    private function _arcEdges(model as GameModel, heading as Float) as Array<Float> {
+        var c = MathUtil.wrapDeg(model.arcCenter - heading);
+        return [MathUtil.wrapDeg(c - Config.TOILET_HALF_ARC_DEG), MathUtil.wrapDeg(c + Config.TOILET_HALF_ARC_DEG)]
+            as Array<Float>;
+    }
+
+    // A bar across the compass strip where the zombies' arc ends (outlined on the bright skies).
+    private function _drawArcEdge(dc as Dc, x as Float, y as Float) as Void {
+        var top = y - 7.0 * _u;
+        var bottom = y + 7.0 * _u;
+        var pen = _pen(2.0);
+        if (Theme.STRIP_OUTLINED) {
+            dc.setColor(COL_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(pen + 2);
+            dc.drawLine(x, top - 1.0, x, bottom + 1.0);
+        }
+        dc.setColor(Theme.ARC_EDGE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(pen);
+        dc.drawLine(x, top, x, bottom);
     }
 
     private function _arcRadius() as Float {
@@ -328,6 +362,14 @@ class GameRenderer extends WorldArt {
         var fc = MathUtil.cosDeg(Config.HALF_FOV_DEG) * r;
         dc.drawLine(rx, ry, rx - fs, ry - fc);
         dc.drawLine(rx, ry, rx + fs, ry - fc);
+        // Toilet mode: the edges of the zombies' arc
+        if (model.isSeated()) {
+            var edges = _arcEdges(model, heading);
+            dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
+            for (var e = 0; e < edges.size(); e++) {
+                dc.drawLine(rx, ry, rx + MathUtil.sinDeg(edges[e]) * r, ry - MathUtil.cosDeg(edges[e]) * r);
+            }
+        }
         // Enemies
         var maxDist = Config.SPAWN_DIST + Config.SPAWN_DIST_JITTER;
         var zombies = model.zombies;
@@ -555,7 +597,7 @@ class GameRenderer extends WorldArt {
                 sub = _txtBoss;
                 subCol = Theme.BOSS_WARNING;
             } else if (model.wave == model.startWave) {
-                sub = compass.manual ? _txtManualHint : _txtTurnToAim;
+                sub = compass.manual ? _txtManualHint : (model.isSeated() ? _txtToiletHint : _txtTurnToAim);
             } else if (model.isCampaign()) {
                 if (_worldNameOf != model.world) {
                     _worldNameOf = model.world;

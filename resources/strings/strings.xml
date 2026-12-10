@@ -6,9 +6,12 @@
     <string id="TitleBottom">SHOOTER FPS</string>
     <string id="PressStart">Press START</string>
     <string id="TurnToAim">Turn around to aim</string>
+    <string id="ToiletHint">Zombies come from the front</string>
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survival</string>
+    <string id="Toilet">Toilet mode</string>
+    <string id="ToiletSub">Seated, 160°</string>
     <string id="Campaign" scope="glance">Adventure</string>
     <string id="NewCampaign">New adventure</string>
     <string id="Options">Options</string>

@@ -7,7 +7,7 @@ import Toybox.WatchUi;
 
 // Screenshot build: displays fixed scenes so that ci/screenshots.sh can capture them.
 // Scene 0 is plain magenta (used to locate the watch screen in the simulator window),
-// then one scene every SCENE_MS milliseconds: game attack intro title result town swamp lab story
+// then one scene every SCENE_MS milliseconds: game attack intro title result town swamp lab toilet story
 // (the names used by ci/screenshots.sh).
 class DemoApp extends Application.AppBase {
     function initialize() {
@@ -35,6 +35,7 @@ class DemoView extends WatchUi.View {
     private var _town as GameModel;
     private var _swamp as GameModel;
     private var _lab as GameModel;
+    private var _toilet as GameModel;
     private var _story as StoryView;
     private var _storyReady as Boolean = false;
 
@@ -55,6 +56,7 @@ class DemoView extends WatchUi.View {
         _town = _buildTownScene();
         _swamp = _buildSwampScene();
         _lab = _buildLabScene();
+        _toilet = _buildToiletScene();
         _story = new StoryView(Story.pagesForLevel(4), 1, method(:onStoryDone));
     }
 
@@ -99,6 +101,8 @@ class DemoView extends WatchUi.View {
             _renderer.draw(dc, _swamp, _compass);
         } else if (scene == 8) {
             _renderer.draw(dc, _lab, _compass);
+        } else if (scene == 9) {
+            _renderer.draw(dc, _toilet, _compass);
         } else {
             if (!_storyReady) {
                 // Lays the page out, then shows it whole.
@@ -271,6 +275,29 @@ class DemoView extends WatchUi.View {
         b2.stateTime = Config.DEATH_TIME * 0.35;
         m.zombies.add(b2);
         m.zombies.add(new Zombie(ZombieKind.SPITTER, 100.0, 9.0, 1.0));
+        return m;
+    }
+
+    // Toilet mode: the front is north, the player faces 50 deg. The right edge of the arc (80 deg) is on
+    // the compass strip, both edges on the radar; a zombie close on the left raises a threat arrow.
+    private function _buildToiletScene() as GameModel {
+        var m = new GameModel(Config.MODE_TOILET, 3);
+        m.state = Config.STATE_PLAYING;
+        m.zombies = [] as Array<Zombie>;
+        m.arcCenter = 0.0;
+        m.heading = 50.0;
+        m.time = 6.0;
+        m.score = 380;
+        m.hp = 5;
+        var a = new Zombie(ZombieKind.WALKER, 40.0, 6.0, 1.0);
+        a.animPhase = 0.8;
+        m.zombies.add(a);
+        var b = new Zombie(ZombieKind.RUNNER, 70.0, 11.0, 1.0);
+        b.animPhase = 2.2;
+        m.zombies.add(b);
+        m.zombies.add(new Zombie(ZombieKind.WALKER, 300.0, 14.0, 1.0));
+        m.zombies.add(new Zombie(ZombieKind.WALKER, 345.0, 5.0, 1.0));
+        m.reload = 0.0;
         return m;
     }
 
