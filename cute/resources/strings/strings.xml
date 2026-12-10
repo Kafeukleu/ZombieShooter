@@ -33,7 +33,7 @@
     <string id="LevelUpper">LEVEL</string>
     <string id="WaveCleared">So much love!</string>
     <string id="LevelCleared">Level cleared!</string>
-    <string id="BossIncoming">The giant cat is coming!</string>
+    <string id="BossIncoming">The big boss is coming!</string>
     <string id="NoCompass">No compass: manual mode</string>
     <string id="ManualHint">UP/DOWN to turn</string>
     <string id="ManualHintTouch">Drag to turn</string>

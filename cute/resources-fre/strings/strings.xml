@@ -33,7 +33,7 @@
     <string id="LevelUpper">NIVEAU</string>
     <string id="WaveCleared">Que d'amour !</string>
     <string id="LevelCleared">Niveau terminé !</string>
-    <string id="BossIncoming">Le chat géant arrive !</string>
+    <string id="BossIncoming">Le grand chef arrive !</string>
     <string id="NoCompass">Pas de boussole : mode manuel</string>
     <string id="ManualHint">HAUT/BAS pour tourner</string>
     <string id="ManualHintTouch">Glisse pour tourner</string>

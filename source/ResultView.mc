@@ -9,6 +9,7 @@ class ResultView extends WatchUi.View {
     private var _score as Number;
     private var _wave as Number;
     private var _kills as Number;
+    private var _scrap as Number;
     private var _best as Number;
     private var _newRecord as Boolean;
 
@@ -19,6 +20,7 @@ class ResultView extends WatchUi.View {
         _score = model.score;
         _wave = model.wave;
         _kills = model.kills;
+        _scrap = model.scrapEarned;
         _best = Prefs.bestScore(model.mode);
         _newRecord = newRecord;
     }
@@ -59,10 +61,22 @@ class ResultView extends WatchUi.View {
                 Nav.str(Rez.Strings.BestPrefix) + " " + _best.toString(), just);
         }
 
-        // Kills
+        // Kills, and the scrap earned in the adventure (on two lines when one is too narrow)
+        var kills = Nav.str(Rez.Strings.KillsPrefix) + " " + _kills.toString();
         dc.setColor(Theme.RESULT_KILLS, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 0.68, Graphics.FONT_XTINY,
-            Nav.str(Rez.Strings.KillsPrefix) + " " + _kills.toString(), just);
+        if (_campaign) {
+            var scrap = Nav.str(Rez.Strings.ScrapPrefix) + " +" + _scrap.toString();
+            var both = kills + "   " + scrap;
+            if (dc.getTextWidthInPixels(both, Graphics.FONT_XTINY) <= w * 0.84) {
+                dc.drawText(cx, h * 0.68, Graphics.FONT_XTINY, both, just);
+            } else {
+                dc.drawText(cx, h * 0.655, Graphics.FONT_XTINY, kills, just);
+                dc.setColor(Theme.SCRAP, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(cx, h * 0.715, Graphics.FONT_XTINY, scrap, just);
+            }
+        } else {
+            dc.drawText(cx, h * 0.68, Graphics.FONT_XTINY, kills, just);
+        }
 
         // Hints
         var replay = (_campaign && !_victory) ? Rez.Strings.Continue : Rez.Strings.Replay;

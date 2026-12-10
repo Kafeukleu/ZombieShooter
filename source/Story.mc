@@ -173,9 +173,10 @@ class StoryView extends WatchUi.View {
 
         _art.drawBackground(dc, _heading, _world);
 
-        // Dark panel
-        var px = w * 0.08;
-        var py = h * 0.13;
+        // Dark panel. Rectangular screens (Venu Sq) have bigger letters: the panel takes the whole screen.
+        var rect = System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_RECTANGLE;
+        var px = w * (rect ? 0.03 : 0.08);
+        var py = h * (rect ? 0.03 : 0.13);
         dc.setColor(Theme.STORY_PANEL, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(px, py, w - 2 * px, h - 2 * py, w * 0.08);
         dc.setColor(Theme.STORY_BORDER, Graphics.COLOR_TRANSPARENT);
@@ -184,18 +185,18 @@ class StoryView extends WatchUi.View {
 
         // Label and title
         dc.setColor(Theme.STORY_LABEL, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 0.205, Graphics.FONT_XTINY, page.label, just);
+        dc.drawText(cx, h * (rect ? 0.09 : 0.205), Graphics.FONT_XTINY, page.label, just);
         var titleFont = TextFit.font(dc, page.title, Graphics.FONT_SMALL, w * 0.74);
         dc.setColor(Theme.STORY_TITLE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, h * 0.29, titleFont, page.title, just);
+        dc.drawText(cx, h * (rect ? 0.17 : 0.29), titleFont, page.title, just);
 
         // Text, typed out: every line is placed where the whole page puts it, so nothing moves.
         var font = Graphics.FONT_XTINY;
         var lineH = dc.getFontHeight(font);
-        var top = h * 0.36;
-        var bottom = h * 0.80;
+        var top = h * (rect ? 0.235 : 0.36);
+        var bottom = h * (rect ? 0.88 : 0.80);
         if (_lines == null) {
-            _lines = _wrap(Story.str(page.text), font, w * 0.76, bottom - top);
+            _lines = TextFit.lines(Story.str(page.text), font, w * (rect ? 0.88 : 0.76), bottom - top);
             _total = 0;
             for (var i = 0; i < (_lines as Array<String>).size(); i++) {
                 _total += (_lines as Array<String>)[i].length();
@@ -216,7 +217,7 @@ class StoryView extends WatchUi.View {
 
         // Page dots, and a blinking arrow once the page is complete
         var n = _pages.size();
-        var dotY = h * 0.835;
+        var dotY = h * (rect ? 0.925 : 0.835);
         var r = w * 0.012 < 2.0 ? 2.0 : w * 0.012;
         var gap = r * 3.5;
         for (var d = 0; d < n; d++) {
@@ -228,21 +229,6 @@ class StoryView extends WatchUi.View {
             dc.setColor(Theme.STORY_TITLE, Graphics.COLOR_TRANSPARENT);
             dc.fillPolygon([[ax, dotY - r * 1.6], [ax + r * 2.2, dotY], [ax, dotY + r * 1.6]] as Array<Point2D>);
         }
-    }
-
-    // Splits the text in lines of at most maxW pixels (Graphics.fitTextToArea does the wrapping).
-    private function _wrap(text as String, font as Graphics.FontType, maxW as Float, maxH as Float) as Array<String> {
-        var fitted = Graphics.fitTextToArea(text, font, maxW.toNumber(), maxH.toNumber(), false);
-        var rest = fitted != null ? fitted : text;
-        var out = [] as Array<String>;
-        var idx = rest.find("\n");
-        while (idx != null) {
-            out.add(rest.substring(0, idx) as String);
-            rest = rest.substring(idx + 1, rest.length()) as String;
-            idx = rest.find("\n");
-        }
-        out.add(rest);
-        return out;
     }
 }
 

@@ -1,0 +1,4 @@
+# Screenshot build of Lick Attack!: the game sources with the cute art, a demo entry point, French strings.
+project.manifest = manifest.xml
+base.sourcePath = ../../source;../../cute/source;source
+base.resourcePath = ../../cute/resources/drawables;../../cute/resources-fre
