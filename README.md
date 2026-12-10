@@ -44,6 +44,11 @@ une seconde avant, puis la boule d'acide vole vers l'écran.
 
 ## Aventure
 
+![Venu 3 : la ville en ruine, le marais, le labo et une page d'histoire ; la plage, le pic enneigé, le pays des bonbons et une page d'histoire de Lick Attack!](docs/screenshots-adventure.png)
+
+*Monde 2 (rampants, caisse, gel prêt, message radio), monde 3 (cracheurs, rafale en cours, soin ramassé),
+monde 4 (Patient Zéro, gonflés, bouclier) et une page d'histoire, dans les deux jeux.*
+
 ### Mondes et histoire
 
 | Monde (niveaux) | Zombie Shooter FPS | Lick Attack! | Nouvel ennemi | Boss (niveau) |
