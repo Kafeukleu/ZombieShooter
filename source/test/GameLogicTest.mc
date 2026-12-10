@@ -187,27 +187,56 @@ function testSurvivalFormulas(logger as Logger) as Boolean {
 
 (:test)
 function testCampaignTable(logger as Logger) as Boolean {
+    Test.assertMessage(Config.CAMPAIGN_LEVELS == Config.LEVELS_PER_WORLD * Config.WORLDS, "worlds fill the adventure");
     for (var lvl = 1; lvl <= Config.CAMPAIGN_LEVELS; lvl++) {
         var row = WaveDirector.campaignLevel(lvl);
-        Test.assertMessage(row.size() == 7, "row has 7 columns");
-        Test.assertMessage(row[0] + row[1] + row[2] + row[3] > 0, "level has zombies");
-        Test.assertMessage(row[3] == (lvl == Config.CAMPAIGN_LEVELS ? 1 : 0), "boss only in the last level");
+        Test.assertMessage(row.size() == LevelCol.COUNT, "row has every column");
+        var n = 0;
+        for (var c = 0; c < WaveDirector.columnKinds().size(); c++) {
+            n += row[c];
+        }
+        Test.assertMessage(n > 0, "level has zombies");
+        var bossLevel = lvl % Config.LEVELS_PER_WORLD == 0;
+        Test.assertMessage((row[LevelCol.BOSS_HP] > 0) == bossLevel, "a boss closes each world");
+        var w = Adventure.worldOf(lvl);
+        Test.assertMessage((row[3] > 0) == (w >= 1), "crawlers from world 2");
+        Test.assertMessage((row[4] > 0) == (w >= 2), "spitters from world 3");
+        Test.assertMessage((row[5] > 0) == (w >= 3), "bloaters in world 4");
     }
 
     var d = new WaveDirector();
     d.setupCampaign(Config.CAMPAIGN_LEVELS);
     var last = -1;
+    var first = -1;
     var spawned = 0;
+    var crates = 0;
     for (var i = 0; i < 200 && !d.isDone(); i++) {
         var k = d.update(10.0, 0);
         if (k >= 0) {
+            if (first < 0) {
+                first = k;
+            }
             last = k;
             spawned += 1;
+        }
+        if (d.crateDue()) {
+            crates += 1;
         }
     }
     Test.assertMessage(d.isDone(), "every zombie spawned");
     Test.assertMessage(spawned == d.total, "spawn count matches");
+    Test.assertMessage(first == ZombieKind.WALKER, "the level opens with a walker");
     Test.assertMessage(last == ZombieKind.BOSS, "the boss comes last");
+    Test.assertMessage(d.bossHp == 14, "final boss health");
+    Test.assertMessage(crates == 1, "one scheduled crate");
+
+    d.setupCampaign(1);
+    var crate1 = false;
+    while (!d.isDone()) {
+        d.update(10.0, 0);
+        crate1 = crate1 || d.crateDue();
+    }
+    Test.assertMessage(!crate1, "no scheduled crate in level 1");
     return true;
 }
 
@@ -234,5 +263,326 @@ function testWaveFlowAndVictory(logger as Logger) as Boolean {
     c.update(0.01);
     Test.assertMessage(c.state == Config.STATE_VICTORY, "victory after the last level");
     Test.assertMessage((c.consumeEvents() & Config.EV_VICTORY) != 0, "victory event");
+    return true;
+}
+
+// ---- Adventure ----
+
+(:debug)
+function newAdventureModel(level as Number) as GameModel {
+    var m = newPlayingModel(Config.MODE_CAMPAIGN, level);
+    m.pickups = [] as Array<Pickup>;
+    return m;
+}
+
+(:test)
+function testWorldsAndUpgradeRules(logger as Logger) as Boolean {
+    Test.assertMessage(Adventure.worldOf(1) == 0 && Adventure.worldOf(3) == 0, "world 1");
+    Test.assertMessage(Adventure.worldOf(4) == 1 && Adventure.worldOf(9) == 2, "worlds 2 and 3");
+    Test.assertMessage(Adventure.worldOf(12) == 3 && Adventure.worldOf(40) == 3, "world 4, clamped");
+    Test.assertMessage(Adventure.isWorldStart(1) && Adventure.isWorldStart(4) && !Adventure.isWorldStart(5), "chapters");
+
+    for (var id = 0; id < Adventure.UPGRADES; id++) {
+        var max = Adventure.maxLevel(id);
+        var prev = 0;
+        for (var lv = 0; lv < max; lv++) {
+            Test.assertMessage(Adventure.cost(id, lv) > prev, "prices grow");
+            prev = Adventure.cost(id, lv);
+        }
+        Test.assertMessage(Adventure.cost(id, max) == 0, "nothing to buy at the maximum");
+    }
+    Test.assertMessage(Adventure.cheapest(Adventure.noUpgrades()) == 20, "cheapest upgrade");
+    Test.assertMessage(Adventure.cheapest([3, 3, 2, 2, 3] as Array<Number>) == 0, "all bought");
+    Test.assertMessage(Adventure.heavyEvery(0) == 0 && Adventure.heavyEvery(3) == 1, "heavy pattern");
+    Test.assertMessage(Adventure.spreadOffsets(2).size() == 4, "spread level 2: four side bolts");
+    for (var w = 0; w < Config.WORLDS; w++) {
+        for (var i = 0; i < 20; i++) {
+            var p = Adventure.randomPower(w);
+            Test.assertMessage(PickupKind.isPower(p) && p <= PickupKind.BOMB + w, "powers unlocked by world");
+        }
+    }
+    return true;
+}
+
+(:test)
+function testCrawlerIsSmall(logger as Logger) as Boolean {
+    var m = newAdventureModel(4);
+    var c = new Zombie(ZombieKind.CRAWLER, 5.0, 10.0, 1.0);
+    m.zombies.add(c);
+    var w = new Zombie(ZombieKind.WALKER, 185.0, 10.0, 1.0);
+    m.zombies.add(w);
+    Test.assertMessage(m.findTarget(180.0) == w, "a walker 5 degrees off is hit");
+    Test.assertMessage(m.findTarget(0.0) == null, "a crawler 5 degrees off is missed");
+    Test.assertMessage(m.findTarget(3.0) == c, "aiming at the crawler hits it");
+    return true;
+}
+
+(:test)
+function testSpitterAttacksFromRange(logger as Logger) as Boolean {
+    var m = newAdventureModel(7);
+    var s = new Zombie(ZombieKind.SPITTER, 30.0, Config.RANGED_DIST + 0.05, 1.0);
+    m.zombies.add(s);
+    m.updateZombies(0.1, true);
+    Test.assertMessage(s.state == ZState.ATTACK && approxEq(s.dist, Config.RANGED_DIST, 0.01), "stops at range");
+    Test.assertMessage(s.windup() == 0.0, "resting first");
+    m.updateZombies(Config.SPIT_FIRST_DELAY - Config.SPIT_WINDUP / 2.0, true);
+    Test.assertMessage(s.windup() > 0.4 && s.windup() < 0.6, "winding up");
+    Test.assertMessage(m.hp == Config.PLAYER_MAX_HP, "not hit yet");
+    m.updateZombies(Config.SPIT_WINDUP, true);
+    Test.assertMessage(m.hp == Config.PLAYER_MAX_HP - 1, "the spit lands");
+    Test.assertMessage(approxEq(s.dist, Config.RANGED_DIST, 0.01), "still at range");
+    return true;
+}
+
+(:test)
+function testBloaterBursts(logger as Logger) as Boolean {
+    // On contact: 2 damage, then it is gone.
+    var m = newAdventureModel(10);
+    var b = new Zombie(ZombieKind.BLOATER, 0.0, Config.ATTACK_DIST + 0.05, 1.0);
+    m.zombies.add(b);
+    m.consumeEvents();
+    m.updateZombies(0.1, true);
+    Test.assertMessage(m.hp == Config.PLAYER_MAX_HP - 2, "burst in the face");
+    Test.assertMessage(b.state == ZState.DYING && b.burst, "the bloater is gone");
+    Test.assertMessage((m.consumeEvents() & Config.EV_BURST) != 0, "burst event");
+    Test.assertMessage(m.kills == 0, "not a kill");
+
+    // Shot down: it hurts its neighbours, a chain through another bloater.
+    var k = newAdventureModel(10);
+    var b1 = new Zombie(ZombieKind.BLOATER, 100.0, 8.0, 1.0);
+    var near_ = new Zombie(ZombieKind.WALKER, 110.0, 9.0, 1.0);
+    var b2 = new Zombie(ZombieKind.BLOATER, 95.0, 7.0, 1.0);
+    var chained = new Zombie(ZombieKind.RUNNER, 77.0, 6.0, 1.0);   // too far from b1, close to b2
+    var far = new Zombie(ZombieKind.WALKER, 150.0, 8.0, 1.0);
+    b2.hp = 1;
+    k.zombies.add(b1);
+    k.zombies.add(near_);
+    k.zombies.add(b2);
+    k.zombies.add(chained);
+    k.zombies.add(far);
+    k.applyDamage(b1, 2);
+    Test.assertMessage(b1.state == ZState.DYING && b1.burst, "bloater down and bursting");
+    Test.assertMessage(near_.state == ZState.DYING, "the walker next to it is hit");
+    Test.assertMessage(b2.state == ZState.DYING && chained.state == ZState.DYING, "chain burst");
+    Test.assertMessage(far.isActive(), "a zombie further away is safe");
+    Test.assertMessage(k.kills == 4, "every one of them counts");
+    return true;
+}
+
+(:test)
+function testBossHealthFromTheLevel(logger as Logger) as Boolean {
+    var m = newAdventureModel(3);
+    var boss = m.spawn(ZombieKind.BOSS);
+    Test.assertMessage(boss.maxHp == 5 && boss.hp == 5, "world 1 boss");
+    Test.assertMessage(m.scrap == 0, "no scrap yet");
+    m.applyDamage(boss, 5);
+    Test.assertMessage(m.scrap == ZombieKind.scrap(ZombieKind.BOSS), "boss scrap");
+    Test.assertMessage(m.pickups.size() == 1 && PickupKind.isPower(m.pickups[0].kind), "a boss drops a power");
+    return true;
+}
+
+(:test)
+function testPickupCollectedByAShot(logger as Logger) as Boolean {
+    var m = newAdventureModel(2);
+    m.heading = 0.0;
+    m.hp = 3;
+    var z = new Zombie(ZombieKind.WALKER, 1.0, 12.0, 1.0);
+    m.zombies.add(z);
+    var heal = m.spawnPickup(PickupKind.HEAL, 0.0, 6.0);
+    Test.assertMessage(m.findPickup(0.0) == heal, "crate in the line of fire");
+    Test.assertMessage(m.shoot(), "fires");
+    Test.assertMessage(m.bolts[0].pickup == heal && z.pendingHits == 0, "the nearer crate takes the bolt");
+    m.consumeEvents();
+    m.updateBolts(1.0);
+    Test.assertMessage(m.hp == 4, "healed");
+    Test.assertMessage((m.consumeEvents() & Config.EV_PICKUP) != 0, "pickup event");
+    Test.assertMessage(heal.isCollected() && m.findPickup(0.0) == null, "collected once");
+
+    // Full health: the heal turns into scrap.
+    m.hp = m.maxHp;
+    var heal2 = m.spawnPickup(PickupKind.HEAL, 90.0, 6.0);
+    m.reload = 0.0;
+    m.heading = 90.0;
+    m.shoot();
+    m.updateBolts(1.0);
+    Test.assertMessage(heal2.isCollected() && m.scrap == Config.SCRAP_CRATE, "scrap instead of health");
+
+    // Powers go to the slot, the last one replaces the stored one.
+    m.spawnPickup(PickupKind.BOMB, 180.0, 6.0);
+    m.reload = 0.0;
+    m.heading = 180.0;
+    m.shoot();
+    m.updateBolts(1.0);
+    Test.assertMessage(m.power == PickupKind.BOMB, "power stored");
+    m.spawnPickup(PickupKind.FREEZE, 270.0, 6.0);
+    m.reload = 0.0;
+    m.heading = 270.0;
+    m.shoot();
+    m.updateBolts(1.0);
+    Test.assertMessage(m.power == PickupKind.FREEZE, "power replaced");
+
+    // Crates disappear after a while.
+    var old = m.spawnPickup(PickupKind.SCRAP, 45.0, 6.0);
+    m.updatePickups(Config.PICKUP_LIFE + 0.1);
+    Test.assertMessage(m.pickups.indexOf(old) < 0, "expired");
+    return true;
+}
+
+(:test)
+function testPowers(logger as Logger) as Boolean {
+    // Bomb: every enemy close enough takes BOMB_DAMAGE.
+    var m = newAdventureModel(1);
+    Test.assertMessage(!m.usePower(), "nothing in the slot");
+    var w = new Zombie(ZombieKind.WALKER, 10.0, 5.0, 1.0);
+    var brute = new Zombie(ZombieKind.BRUTE, 200.0, 7.0, 1.0);
+    var far = new Zombie(ZombieKind.WALKER, 90.0, 15.0, 1.0);
+    m.zombies.add(w);
+    m.zombies.add(brute);
+    m.zombies.add(far);
+    m.power = PickupKind.BOMB;
+    m.consumeEvents();
+    Test.assertMessage(m.usePower(), "bomb fired");
+    Test.assertMessage((m.consumeEvents() & Config.EV_POWER) != 0, "power event");
+    Test.assertMessage(m.power == PickupKind.NONE, "slot emptied");
+    Test.assertMessage(w.state == ZState.DYING && brute.state == ZState.DYING, "nearby enemies down");
+    Test.assertMessage(far.isActive(), "far enemy untouched");
+
+    // Freeze: no movement, no attack.
+    var f = newAdventureModel(4);
+    var walker = new Zombie(ZombieKind.WALKER, 0.0, 10.0, 1.0);
+    var biter = new Zombie(ZombieKind.WALKER, 90.0, Config.ATTACK_DIST + 0.01, 1.0);
+    f.zombies.add(walker);
+    f.zombies.add(biter);
+    f.updateZombies(0.05, true);
+    var d0 = walker.dist;
+    f.power = PickupKind.FREEZE;
+    f.usePower();
+    f.update(1.0);
+    f.update(1.0);
+    Test.assertMessage(approxEq(walker.dist, d0, 0.001), "frozen walker");
+    Test.assertMessage(f.hp == Config.PLAYER_MAX_HP, "frozen biter");
+    f.update(Config.FREEZE_TIME);
+    f.update(0.5);
+    Test.assertMessage(walker.dist < d0 - 1.0, "moves again");
+
+    // Shield: hits are blocked.
+    var s = newAdventureModel(1);
+    var att = new Zombie(ZombieKind.BRUTE, 0.0, Config.ATTACK_DIST + 0.01, 1.0);
+    s.zombies.add(att);
+    s.power = PickupKind.SHIELD;
+    s.usePower();
+    s.updateZombies(0.05, true);
+    s.consumeEvents();
+    s.updateZombies(Config.FIRST_ATTACK_DELAY + 0.01, true);
+    Test.assertMessage(s.hp == Config.PLAYER_MAX_HP, "shielded");
+    Test.assertMessage((s.consumeEvents() & Config.EV_BLOCKED) != 0, "blocked event");
+
+    // Rapid fire: shorter reload.
+    var r = newAdventureModel(1);
+    r.power = PickupKind.RAPID;
+    r.usePower();
+    r.shoot();
+    Test.assertMessage(approxEq(r.reload, Config.RELOAD_TIME * Config.RAPID_RELOAD_MUL, 0.01), "rapid reload");
+    Test.assertMessage(r.activePowerFraction() > 0.9, "rapid fire running");
+    return true;
+}
+
+(:test)
+function testUpgrades(logger as Logger) as Boolean {
+    var m = newAdventureModel(1);
+    m.applyUpgrades([2, 0, 0, 0, 2] as Array<Number>);
+    Test.assertMessage(m.maxHp == Config.PLAYER_MAX_HP + 2 && m.hp == m.maxHp, "armor");
+    m.shoot();
+    Test.assertMessage(approxEq(m.reload, Config.RELOAD_TIME - 0.2, 0.01), "quick reload");
+
+    // Heavy level 1: every third bolt deals 2 damage.
+    var h = newAdventureModel(1);
+    h.applyUpgrades([0, 1, 0, 0, 0] as Array<Number>);
+    Test.assertMessage(!h.nextShotHeavy(), "first bolt light");
+    h.shoot();
+    h.reload = 0.0;
+    h.shoot();
+    h.reload = 0.0;
+    Test.assertMessage(h.nextShotHeavy(), "third bolt heavy");
+    var brute = new Zombie(ZombieKind.BRUTE, 0.0, 6.0, 1.0);
+    h.zombies.add(brute);
+    h.bolts = [] as Array<Bolt>;
+    h.shoot();
+    h.updateBolts(1.0);
+    Test.assertMessage(brute.hp == 1, "two damage");
+
+    // Piercing level 1: the bolt also hits the zombie behind.
+    var p = newAdventureModel(1);
+    p.applyUpgrades([0, 0, 1, 0, 0] as Array<Number>);
+    var front = new Zombie(ZombieKind.WALKER, 0.0, 5.0, 1.0);
+    var back = new Zombie(ZombieKind.WALKER, 1.0, 9.0, 1.0);
+    var third = new Zombie(ZombieKind.WALKER, 0.5, 12.0, 1.0);
+    p.zombies.add(third);
+    p.zombies.add(back);
+    p.zombies.add(front);
+    p.shoot();
+    Test.assertMessage(p.bolts.size() == 2, "two bolts");
+    p.updateBolts(1.0);
+    Test.assertMessage(front.state == ZState.DYING && back.state == ZState.DYING, "front and back hit");
+    Test.assertMessage(third.isActive(), "pierces one only");
+
+    // Spread level 1: side bolts at +-10 degrees.
+    var s = newAdventureModel(1);
+    s.applyUpgrades([0, 0, 0, 1, 0] as Array<Number>);
+    var side = new Zombie(ZombieKind.WALKER, 10.0, 8.0, 1.0);
+    s.zombies.add(side);
+    s.consumeEvents();
+    s.shoot();
+    Test.assertMessage(s.bolts.size() == 3, "three bolts");
+    Test.assertMessage((s.consumeEvents() & Config.EV_MISS) == 0, "a side hit is not a miss");
+    s.updateBolts(1.0);
+    Test.assertMessage(side.state == ZState.DYING, "side zombie hit");
+    return true;
+}
+
+(:test)
+function testAdventureIntermission(logger as Logger) as Boolean {
+    var m = newAdventureModel(1);
+    while (!m.director.isDone()) {
+        m.director.update(10.0, 0);
+    }
+    m.spawnPickup(PickupKind.SCRAP, 50.0, 8.0);
+    m.update(0.01);
+    Test.assertMessage(m.state == Config.STATE_WAVE_CLEAR, "level cleared");
+    Test.assertMessage(m.scrap == Config.SCRAP_CRATE + m.lastScrapBonus, "last crate collected, level scrap");
+    m.update(Config.WAVE_CLEAR_TIME + 0.01);
+    Test.assertMessage(m.state == Config.STATE_INTERMISSION && m.wave == 1, "waits for the workshop");
+    m.update(5.0);
+    Test.assertMessage(m.state == Config.STATE_INTERMISSION, "still waiting");
+    m.applyUpgrades([0, 0, 0, 0, 1] as Array<Number>);
+    m.startNextLevel();
+    Test.assertMessage(m.wave == 2 && m.state == Config.STATE_WAVE_INTRO, "next level");
+    Test.assertMessage(m.maxHp == Config.PLAYER_MAX_HP + 1, "armor bought between levels");
+    Test.assertMessage(m.world == 0, "still world 1");
+
+    var w = newAdventureModel(4);
+    Test.assertMessage(w.world == 1, "level 4 is in world 2");
+    var surv = newPlayingModel(Config.MODE_SURVIVAL, 4);
+    Test.assertMessage(surv.world == 0, "survival keeps its world");
+    return true;
+}
+
+(:test)
+function testRadioLines(logger as Logger) as Boolean {
+    var m = new GameModel(Config.MODE_CAMPAIGN, 4);
+    m.update(Config.WAVE_INTRO_TIME + 0.01);
+    m.update(0.01);
+    Test.assertMessage(m.radio == Adventure.RADIO_LEVEL + 4, "the level's line");
+    m.spawn(ZombieKind.CRAWLER);
+    m.update(Config.RADIO_TIME + 0.01);
+    Test.assertMessage(m.radio == Adventure.RADIO_KIND + ZombieKind.CRAWLER, "then the new kind's line");
+    m.spawn(ZombieKind.CRAWLER);
+    m.update(Config.RADIO_TIME + 0.01);
+    Test.assertMessage(m.radio == -1 || m.radio != Adventure.RADIO_KIND + ZombieKind.CRAWLER, "announced once");
+
+    var s = new GameModel(Config.MODE_SURVIVAL, 4);
+    s.update(Config.WAVE_INTRO_TIME + 0.01);
+    s.update(0.01);
+    Test.assertMessage(s.radio == -1, "no radio in survival");
     return true;
 }

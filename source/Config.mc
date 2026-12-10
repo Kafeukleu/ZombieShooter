@@ -32,6 +32,31 @@ module Config {
     const FIRST_ATTACK_DELAY = 0.6;
     const DEATH_TIME = 0.45;
     const HIT_FLASH_TIME = 0.12;
+    const RANGED_DIST = 6.0;             // spitters stop there and attack from afar
+    const SPIT_FIRST_DELAY = 1.6;
+    const SPIT_INTERVAL = 2.5;
+    const SPIT_WINDUP = 1.0;             // visible wind-up before a spit lands
+    const SPIT_FLIGHT = 0.35;            // the last part of the wind-up: the blob flies at the player
+    const BURST_ANGLE_DEG = 20.0;        // a bloater bursting hurts the zombies this close to it...
+    const BURST_DIST = 2.5;              // ...and at most this far in front of or behind it
+
+    // Adventure: crates and powers
+    const PICKUP_LIFE = 9.0;
+    const PICKUP_BLINK = 2.0;            // blinks for the last seconds of its life
+    const PICKUP_MIN_DIST = 4.0;
+    const PICKUP_MAX_DIST = 12.0;
+    const PICKUP_HALF_WIDTH = 0.6;       // hit box half width (units)
+    const PICKUP_COLLECT_TIME = 0.5;     // the collected crate's animation
+    const PICKUP_MAX = 3;                // at most this many crates at once
+    const SCRAP_CRATE = 10;
+    const BOMB_DIST = 8.0;
+    const BOMB_DAMAGE = 3;
+    const BOMB_FLASH_TIME = 0.5;
+    const FREEZE_TIME = 4.0;
+    const RAPID_TIME = 6.0;
+    const RAPID_RELOAD_MUL = 0.35;
+    const SHIELD_TIME = 8.0;
+    const RADIO_TIME = 3.8;              // a radio line stays this long on screen
 
     // Compass
     const HEADING_SMOOTHING = 0.45;      // part of the new reading applied each sample (0..1)
@@ -44,7 +69,9 @@ module Config {
     const WAVE_CLEAR_TIME = 2.0;
     const RESULT_DELAY = 1.6;            // time on the game over overlay before the result screen
     const DAMAGE_FLASH_TIME = 0.35;
-    const CAMPAIGN_LEVELS = 10;
+    const CAMPAIGN_LEVELS = 12;
+    const LEVELS_PER_WORLD = 3;
+    const WORLDS = 4;
 
     // Screen
     const BACKLIGHT_MS = 1000;           // during a game, lights the screen again this often (ms)
@@ -59,6 +86,7 @@ module Config {
     const STATE_WAVE_CLEAR = 2;
     const STATE_GAME_OVER = 3;
     const STATE_VICTORY = 4;
+    const STATE_INTERMISSION = 5;        // adventure: between two levels (workshop, story)
 
     // Events raised by the model during one update (bit mask)
     const EV_SHOT = 1;
@@ -69,4 +97,8 @@ module Config {
     const EV_GAME_OVER = 32;
     const EV_VICTORY = 64;
     const EV_MISS = 128;
+    const EV_PICKUP = 256;               // a crate was collected
+    const EV_POWER = 512;                // a power was fired
+    const EV_BURST = 1024;               // a bloater burst
+    const EV_BLOCKED = 2048;             // the shield stopped a hit
 }

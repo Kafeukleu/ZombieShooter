@@ -1,61 +1,56 @@
 import Toybox.Lang;
 
-// Zombie kinds and their characteristics.
+// Zombie kinds and their characteristics, indexed by kind. CRAWLER, SPITTER and BLOATER come with the
+// adventure's worlds 2, 3 and 4 (the cute flavor draws them as a crab, a penguin and a fluffy sheep).
 module ZombieKind {
     const WALKER = 0;
     const RUNNER = 1;
     const BRUTE = 2;
-    const BOSS = 3;
+    const BOSS = 3;      // its health comes from the level (WaveDirector.bossHp)
+    const CRAWLER = 4;   // small and low: a narrow hit box
+    const SPITTER = 5;   // stops at Config.RANGED_DIST and attacks from there
+    const BLOATER = 6;   // bursts on contact, and when killed hurts the zombies around it
+    const COUNT = 7;
+
+    //                              walker runner brute boss crawler spitter bloater
+    const HP =                     [1,     1,     3,    8,   1,      2,      2];
+    const SPEED =                  [1.1,   2.2,   0.75, 0.6, 1.6,    1.0,    0.8];   // units/s, x wave factor
+    const SCALE =                  [1.0,   0.85,  1.3,  1.7, 0.6,    1.0,    1.25];  // visual and hit box size
+    const POINTS =                 [10,    20,    50,   250, 25,     40,     40];
+    const DAMAGE =                 [1,     1,     2,    2,   1,      1,      2];
+    const SCRAP =                  [1,     2,     5,    20,  2,      3,      3];     // adventure scrap per kill
 
     function hp(kind as Number) as Number {
-        if (kind == BRUTE) {
-            return 3;
-        } else if (kind == BOSS) {
-            return 8;
-        }
-        return 1;
+        return HP[kind];
     }
 
-    // Base speed in units per second (multiplied by the wave speed factor).
     function speed(kind as Number) as Float {
-        if (kind == RUNNER) {
-            return 2.2;
-        } else if (kind == BRUTE) {
-            return 0.75;
-        } else if (kind == BOSS) {
-            return 0.6;
-        }
-        return 1.1;
+        return SPEED[kind];
     }
 
-    // Visual and hit box size factor.
     function scale(kind as Number) as Float {
-        if (kind == RUNNER) {
-            return 0.85;
-        } else if (kind == BRUTE) {
-            return 1.3;
-        } else if (kind == BOSS) {
-            return 1.7;
-        }
-        return 1.0;
+        return SCALE[kind];
     }
 
     function points(kind as Number) as Number {
-        if (kind == RUNNER) {
-            return 20;
-        } else if (kind == BRUTE) {
-            return 50;
-        } else if (kind == BOSS) {
-            return 250;
-        }
-        return 10;
+        return POINTS[kind];
     }
 
     function damage(kind as Number) as Number {
-        if (kind == BRUTE || kind == BOSS) {
-            return 2;
-        }
-        return 1;
+        return DAMAGE[kind];
+    }
+
+    function scrap(kind as Number) as Number {
+        return SCRAP[kind];
+    }
+
+    // Distance where the zombie stops walking and starts attacking.
+    function attackDist(kind as Number) as Float {
+        return kind == SPITTER ? Config.RANGED_DIST : Config.ATTACK_DIST;
+    }
+
+    function burstsOnContact(kind as Number) as Boolean {
+        return kind == BLOATER;
     }
 }
 
@@ -79,7 +74,8 @@ class Zombie {
     var attackTimer as Float = 0.0;
     var animPhase as Float = 0.0;
     var hitFlash as Float = 0.0;
-    var pendingHits as Number = 0; // bolts in flight towards this zombie
+    var pendingHits as Number = 0; // damage of the bolts in flight towards this zombie
+    var burst as Boolean = false;  // dying by bursting (bloater) rather than falling
 
     function initialize(kind_ as Number, bearing_ as Float, dist_ as Float, speedMul as Float) {
         kind = kind_;
@@ -105,13 +101,29 @@ class Zombie {
         state = ZState.DYING;
         stateTime = 0.0;
     }
+
+    // Bosses: the health of the level's boss.
+    function setMaxHp(n as Number) as Void {
+        hp = n;
+        maxHp = n;
+    }
+
+    // Spitter attacking: 0 while resting, then from 0 to 1 during the wind-up before the spit lands.
+    function windup() as Float {
+        if (kind != ZombieKind.SPITTER || state != ZState.ATTACK || attackTimer > Config.SPIT_WINDUP) {
+            return 0.0;
+        }
+        return 1.0 - MathUtil.clampF(attackTimer / Config.SPIT_WINDUP, 0.0, 1.0);
+    }
 }
 
-// A crossbow bolt in flight.
+// A crossbow bolt in flight, towards a zombie, a crate, or nothing (a miss).
 class Bolt {
     var bearing as Float;          // direction of the shot
     var targetDist as Float;       // distance where it lands
     var target as Zombie or Null;
+    var pickup as Pickup or Null = null;
+    var damage as Number = 1;      // 2 for a heavy bolt
     var time as Float = 0.0;
     var flightTime as Float;
 
