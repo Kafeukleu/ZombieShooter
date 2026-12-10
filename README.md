@@ -20,6 +20,11 @@ français) : on envoie des cœurs à des animaux avant qu'ils viennent nous léc
 
 - **Survie** : vagues infinies, de plus en plus difficiles : plus de zombies, plus rapides, et des types
   plus coriaces. +1 PV à chaque vague. Le meilleur score et la meilleure vague sont enregistrés.
+- **Mode toilettes** : la Survie pour jouer assis. Les zombies n'arrivent que de face, sur un arc de
+  160° (±80°, `TOILET_HALF_ARC_DEG` dans `source/Config.mc`). Le devant, c'est la direction où tu regardes
+  quand la vague commence : il se recale à chaque vague, si tu as bougé. Les bords de l'arc sont des
+  traits orange sur le bandeau-boussole (rose dans Lick Attack!) et des traits gris sur le radar. Ce mode
+  a son propre record (score et vague), à côté de celui de la Survie.
 - **Aventure** : 12 niveaux définis à l'avance, en 4 mondes de 3 niveaux, avec un boss à la fin de chaque
   monde. Une histoire, des caisses à bonus, des pouvoirs et un atelier pour améliorer l'arbalète (voir
   [Aventure](#aventure)). +2 PV entre deux niveaux. La progression est enregistrée : « Aventure » reprend
@@ -143,7 +148,7 @@ bouton ou un geste du poignet rallume l'écran.
 ## Glance
 
 Dans la liste des glances (à côté du cadran), le jeu affiche le meilleur score de Survie et le niveau
-d'Aventure en cours. Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
+d'Aventure en cours (pas le record du mode toilettes). Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
 les libellés raccourcissent (« Survie », « Niveau 3/12 », « ZOMBIE SHOOTER »).
 
 Les montres dont le système est antérieur à Connect IQ 4 (Fenix 6, Forerunner 745 / 945, Venu,
@@ -239,7 +244,8 @@ le Connect IQ Store.
 
 Le workflow **Screenshots** (`.github/workflows/screenshots.yml`) lance une version de démonstration
 (`ci/demo`, une pour chaque jeu) dans le simulateur sur 5 montres. Il capture chaque scène (partie,
-attaque, intro, titre, fin, puis un niveau de chaque monde de l'Aventure et une page d'histoire) et
+attaque, intro, titre, fin, puis un niveau de chaque monde de l'Aventure, le mode toilettes et une page
+d'histoire) et
 vérifie que l'app ne plante pas. Il se lance à la main (« Run workflow ») ou pour tout commit dont le message contient `[screenshots]`.
 Les images se trouvent dans l'artefact **screenshots**.
 
@@ -283,7 +289,7 @@ applications.
 |--------------------------------|------|
 | `source/ZombieShooterApp.mc`   | point d'entrée |
 | `source/Config.mc`             | constantes de réglage |
-| `source/GameModel.mc`          | logique du jeu : vagues, tirs, dégâts, score, caisses, pouvoirs, ferraille. Sans affichage, testée |
+| `source/GameModel.mc`          | logique du jeu : vagues, tirs, dégâts, score, caisses, pouvoirs, ferraille, arc du mode toilettes. Sans affichage, testée |
 | `source/WaveDirector.mc`       | composition des vagues de Survie et table des 12 niveaux de l'Aventure |
 | `source/Zombie.mc`             | types de zombies, zombie, carreau d'arbalète |
 | `source/Pickup.mc`             | caisses et leur contenu |

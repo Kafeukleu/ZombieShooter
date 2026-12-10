@@ -2,7 +2,8 @@ import Toybox.Lang;
 
 // Pure game logic: no drawing, no sensors, no storage. Driven by GameView, tested by the unit tests.
 // The adventure (MODE_CAMPAIGN) adds worlds, crates, powers, scrap, weapon upgrades and radio lines;
-// Survival plays without them.
+// Survival plays without them. Toilet mode (MODE_TOILET) is Survival for a seated player: the zombies
+// only come from an arc in front of them.
 class GameModel {
     const KNOCKBACK = 0.6;
 
@@ -13,6 +14,7 @@ class GameModel {
 
     var heading as Float = 0.0;             // player direction (degrees), set by the view
     var aimAssist as Float = Config.AIM_ASSIST_DEG;   // extra hit cone (degrees), set by the view
+    var arcCenter as Float = 0.0;           // Toilet mode: the front, the heading when the wave started
 
     var hp as Number = Config.PLAYER_MAX_HP;
     var maxHp as Number = Config.PLAYER_MAX_HP;
@@ -74,6 +76,11 @@ class GameModel {
 
     function isCampaign() as Boolean {
         return mode == Config.MODE_CAMPAIGN;
+    }
+
+    // Toilet mode: the zombies only come from within Config.TOILET_HALF_ARC_DEG of arcCenter.
+    function isSeated() as Boolean {
+        return mode == Config.MODE_TOILET;
     }
 
     function isOver() as Boolean {
@@ -156,6 +163,9 @@ class GameModel {
             updateBolts(dt);
             updateZombies(dt, false);
             if (stateTime >= Config.WAVE_INTRO_TIME) {
+                // Toilet mode: the wave comes from where the player faces now. The last wave is over
+                // (no zombie left), so the arc can move if they shifted on the seat.
+                arcCenter = heading;
                 _setState(Config.STATE_PLAYING);
             }
         } else if (state == Config.STATE_PLAYING) {
@@ -418,7 +428,7 @@ class GameModel {
         var bearing = 0.0;
         if (!_firstSpawnDone) {
             // The very first zombie shows up in front of the player, within the manual mode cone.
-            bearing = heading + MathUtil.randRange(-8.0, 8.0);
+            bearing = (isSeated() ? arcCenter : heading) + MathUtil.randRange(-8.0, 8.0);
             _firstSpawnDone = true;
         } else {
             bearing = _pickBearing();
@@ -655,12 +665,21 @@ class GameModel {
         }
     }
 
+    // A random direction: all around, or on the front arc in Toilet mode.
+    private function _randomBearing() as Float {
+        if (isSeated()) {
+            var half = Config.TOILET_HALF_ARC_DEG;
+            return MathUtil.norm360(arcCenter + MathUtil.randRange(-half, half));
+        }
+        return MathUtil.randRange(0.0, 360.0);
+    }
+
     // Best of a few random directions: the one furthest from the zombies already there.
     private function _pickBearing() as Float {
-        var best = MathUtil.randRange(0.0, 360.0);
+        var best = _randomBearing();
         var bestGap = -1.0;
         for (var c = 0; c < 4; c++) {
-            var cand = MathUtil.randRange(0.0, 360.0);
+            var cand = _randomBearing();
             var gap = 360.0;
             for (var i = 0; i < zombies.size(); i++) {
                 if (!zombies[i].isActive()) {

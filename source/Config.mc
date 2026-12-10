@@ -58,6 +58,9 @@ module Config {
     const SHIELD_TIME = 8.0;
     const RADIO_TIME = 3.8;              // a radio line stays this long on screen
 
+    // Toilet mode: Survival for a seated player, the zombies only come from the front
+    const TOILET_HALF_ARC_DEG = 80.0;    // they spawn within +/- this of the front (160 deg in all)
+
     // Compass
     const HEADING_SMOOTHING = 0.45;      // part of the new reading applied each sample (0..1)
     const HEADING_POLL_EVERY = 1;        // read the compass every N frames
@@ -79,6 +82,7 @@ module Config {
     // Modes
     const MODE_SURVIVAL = 0;
     const MODE_CAMPAIGN = 1;
+    const MODE_TOILET = 2;               // Survival, seated: zombies on a front arc only
 
     // Game states
     const STATE_WAVE_INTRO = 0;

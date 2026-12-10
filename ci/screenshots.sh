@@ -26,7 +26,7 @@ sleep 8
 mkdir -p shots bin
 devices="${DEVICES:-fenix7 venu3 fr255s venusq2 fenix6pro}"
 flavors="${FLAVORS:-zombie cute}"
-scenes="game attack intro title result town swamp lab story"
+scenes="game attack intro title result town swamp lab toilet story"
 status=0
 
 capture() {

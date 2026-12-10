@@ -14,6 +14,7 @@ module Theme {
     const RELOAD = 0xFFAAFF;
     const RELOAD_READY = 0xFF0055;
     const DAMAGE = 0xFF55AA;            // a lick
+    const ARC_EDGE = 0xFF0055;          // Toilet mode: the edges of the animals' arc on the compass strip
 
     // Adventure HUD
     const PICKUP_DOT = 0xFFFF00;    // crates on the compass strip and the radar

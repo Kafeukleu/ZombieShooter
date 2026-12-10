@@ -6,9 +6,12 @@
     <string id="TitleBottom">SHOOTER FPS</string>
     <string id="PressStart">Appuie sur START</string>
     <string id="TurnToAim">Tourne-toi pour viser</string>
+    <string id="ToiletHint">Les zombies arrivent de face</string>
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survie</string>
+    <string id="Toilet">Mode toilettes</string>
+    <string id="ToiletSub">Assis, 160°</string>
     <string id="Campaign" scope="glance">Aventure</string>
     <string id="NewCampaign">Nouvelle aventure</string>
     <string id="Options">Options</string>

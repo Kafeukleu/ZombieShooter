@@ -13,6 +13,8 @@ module Prefs {
     const KEY_CAMPAIGN_LEVEL = "advLevel";
     const KEY_CAMPAIGN_BEST = "advBest";
     const KEY_CAMPAIGN_DONE = "advDone";
+    const KEY_TOILET_BEST = "toiletBest";  // Toilet mode: its own records
+    const KEY_TOILET_WAVE = "toiletWave";
     const KEY_SCRAP = "advScrap";
     const KEY_UPGRADES = "advUpg";
     const KEY_STORY = "advStory";          // last level whose story was told
@@ -215,12 +217,26 @@ module Prefs {
 
     // ---- Records ----
 
+    // Survival, the adventure and Toilet mode each keep their best score; Survival and Toilet mode their
+    // best wave.
     function bestScore(mode as Number) as Number {
-        return getNumber(mode == Config.MODE_CAMPAIGN ? KEY_CAMPAIGN_BEST : KEY_BEST_SCORE, 0);
+        return getNumber(bestKey(mode), 0);
     }
 
-    function bestWave() as Number {
-        return getNumber(KEY_BEST_WAVE, 0);
+    function bestWave(mode as Number) as Number {
+        return getNumber(waveKey(mode), 0);
+    }
+
+    // Storage keys of a mode's records (Config.MODE_*).
+    function bestKey(mode as Number) as String {
+        if (mode == Config.MODE_CAMPAIGN) {
+            return KEY_CAMPAIGN_BEST;
+        }
+        return mode == Config.MODE_TOILET ? KEY_TOILET_BEST : KEY_BEST_SCORE;
+    }
+
+    function waveKey(mode as Number) as String {
+        return mode == Config.MODE_TOILET ? KEY_TOILET_WAVE : KEY_BEST_WAVE;
     }
 
     // Saves the result of a finished game (by the game, never in the glance). Returns true for a new
@@ -228,13 +244,13 @@ module Prefs {
     (:typecheck(disableGlanceCheck))
     function recordResult(model as GameModel) as Boolean {
         var isRecord = false;
-        var key = model.isCampaign() ? KEY_CAMPAIGN_BEST : KEY_BEST_SCORE;
+        var key = bestKey(model.mode);
         if (model.score > getNumber(key, 0)) {
             setNumber(key, model.score);
             isRecord = model.score > 0;
         }
-        if (!model.isCampaign() && model.wave > bestWave()) {
-            setNumber(KEY_BEST_WAVE, model.wave);
+        if (!model.isCampaign() && model.wave > bestWave(model.mode)) {
+            setNumber(waveKey(model.mode), model.wave);
         }
         return isRecord;
     }

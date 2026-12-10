@@ -266,6 +266,53 @@ function testWaveFlowAndVictory(logger as Logger) as Boolean {
     return true;
 }
 
+// ---- Toilet mode ----
+
+(:test)
+function testToiletArcFollowsHeading(logger as Logger) as Boolean {
+    var m = new GameModel(Config.MODE_TOILET, 1);
+    Test.assertMessage(m.isSeated() && !m.isCampaign(), "seated survival");
+    m.heading = 120.0;
+    m.update(Config.WAVE_INTRO_TIME + 0.01);
+    Test.assertMessage(m.state == Config.STATE_PLAYING, "wave started");
+    Test.assertMessage(approxEq(m.arcCenter, 120.0, 0.01), "the front is where the player faces");
+    var survival = new GameModel(Config.MODE_SURVIVAL, 1);
+    Test.assertMessage(!survival.isSeated(), "survival is all around");
+    return true;
+}
+
+(:test)
+function testToiletSpawnsInFront(logger as Logger) as Boolean {
+    // The arc crosses north: 270 to 70 degrees.
+    var m = newPlayingModel(Config.MODE_TOILET, 1);
+    m.arcCenter = 350.0;
+    m.heading = 20.0;
+    var first = m.spawn(ZombieKind.WALKER);
+    Test.assertMessage(MathUtil.absF(MathUtil.wrapDeg(first.bearing - 350.0)) <= 8.01, "first one in the middle");
+    for (var i = 0; i < 40; i++) {
+        var z = m.spawn(ZombieKind.WALKER);
+        Test.assertMessage(MathUtil.absF(MathUtil.wrapDeg(z.bearing - 350.0)) <= Config.TOILET_HALF_ARC_DEG + 0.01,
+            "zombie " + i.toString() + " inside the arc");
+    }
+    return true;
+}
+
+(:test)
+function testToiletWaveFlow(logger as Logger) as Boolean {
+    // Survival rules: clearing wave 1 leads to wave 2 with one HP back.
+    var m = newPlayingModel(Config.MODE_TOILET, 1);
+    while (!m.director.isDone()) {
+        m.director.update(10.0, 0);
+    }
+    m.hp = 3;
+    m.update(0.01);
+    Test.assertMessage(m.state == Config.STATE_WAVE_CLEAR, "wave cleared");
+    m.update(Config.WAVE_CLEAR_TIME + 0.01);
+    Test.assertMessage(m.wave == 2 && m.state == Config.STATE_WAVE_INTRO, "next wave");
+    Test.assertMessage(m.hp == 4, "one HP back");
+    return true;
+}
+
 // ---- Adventure ----
 
 (:debug)

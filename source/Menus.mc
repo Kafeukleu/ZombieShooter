@@ -26,6 +26,11 @@ module Nav {
         startGame(Config.MODE_SURVIVAL, 1);
     }
 
+    // Survival for a seated player: the zombies only come from the front.
+    function startToilet() as Void {
+        startGame(Config.MODE_TOILET, 1);
+    }
+
     // Continues the adventure from the saved level (level 1 after a victory), through the workshop and
     // the story when there is something to buy or to tell.
     function startCampaign() as Void {
@@ -43,14 +48,12 @@ module Nav {
     function buildMainMenu() as WatchUi.Menu2 {
         var menu = new WatchUi.Menu2({:title => str(Rez.Strings.AppName)});
 
-        // Survival, with the best score and wave
-        var survivalSub = null as String or Null;
-        var best = Prefs.bestScore(Config.MODE_SURVIVAL);
-        if (best > 0) {
-            survivalSub = str(Rez.Strings.BestPrefix) + " " + best.toString() + " - "
-                + str(Rez.Strings.WavePrefix) + " " + Prefs.bestWave().toString();
-        }
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Survival), survivalSub, :survival, null));
+        // Survival and Toilet mode, with their best score and wave
+        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Survival), recordText(Config.MODE_SURVIVAL),
+            :survival, null));
+        var toiletSub = recordText(Config.MODE_TOILET);
+        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Toilet),
+            toiletSub != null ? toiletSub : str(Rez.Strings.ToiletSub), :toilet, null));
 
         // Adventure, with the progress, its workshop and a fresh start
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), Prefs.campaignProgressText(), :campaign, null));
@@ -62,6 +65,16 @@ module Nav {
 
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Options), null, :options, null));
         return menu;
+    }
+
+    // "Best: 1240 - Wave 7" for Survival or Toilet mode, null before the first score.
+    function recordText(mode as Number) as String or Null {
+        var best = Prefs.bestScore(mode);
+        if (best <= 0) {
+            return null;
+        }
+        return str(Rez.Strings.BestPrefix) + " " + best.toString() + " - "
+            + str(Rez.Strings.WavePrefix) + " " + Prefs.bestWave(mode).toString();
     }
 
     function buildOptionsMenu() as WatchUi.Menu2 {
@@ -95,6 +108,8 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
         var id = item.getId();
         if (id == :survival) {
             Nav.startSurvival();
+        } else if (id == :toilet) {
+            Nav.startToilet();
         } else if (id == :campaign) {
             Nav.startCampaign();
         } else if (id == :workshop) {
