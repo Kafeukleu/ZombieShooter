@@ -10,8 +10,8 @@
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survie</string>
-    <string id="Campaign" scope="glance">Campagne</string>
-    <string id="NewCampaign">Nouvelle campagne</string>
+    <string id="Campaign" scope="glance">Aventure</string>
+    <string id="NewCampaign">Nouvelle aventure</string>
     <string id="Options">Options</string>
     <string id="BestPrefix">Record :</string>
     <string id="LevelPrefix" scope="glance">Niveau</string>
@@ -50,4 +50,17 @@
     <string id="Replay">START : rejouer</string>
     <string id="Continue">START : réessayer</string>
     <string id="BackToMenu">RETOUR : menu</string>
+
+    <!-- Aventure : atelier -->
+    <string id="Workshop">Confiserie</string>
+    <string id="ScrapPrefix">Bonbons :</string>
+    <string id="ContinueLabel">Continuer</string>
+    <string id="Done">Terminé</string>
+    <string id="MaxLevel">MAX</string>
+    <string id="UpgReload">Baguette rapide</string>
+    <string id="UpgHeavy">Gros cœurs</string>
+    <string id="UpgPierce">Cœurs perçants</string>
+    <string id="UpgSpread">Éventail de cœurs</string>
+    <string id="UpgArmor">Manteau câlin</string>
+    <string id="ConfirmNewCampaign">Recommencer ? Les bonbons et les améliorations seront perdus.</string>
 </strings>

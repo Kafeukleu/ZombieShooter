@@ -44,7 +44,7 @@ class WorldArt extends RenderBase {
     // World
     // ------------------------------------------------------------------
 
-    function drawBackground(dc as Dc, heading as Float) as Void {
+    function drawBackground(dc as Dc, heading as Float, world as Number) as Void {
         setup(dc);
         var hz = _horizon;
 

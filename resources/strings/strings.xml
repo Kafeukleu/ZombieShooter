@@ -9,8 +9,8 @@
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survival</string>
-    <string id="Campaign" scope="glance">Campaign</string>
-    <string id="NewCampaign">New campaign</string>
+    <string id="Campaign" scope="glance">Adventure</string>
+    <string id="NewCampaign">New adventure</string>
     <string id="Options">Options</string>
     <string id="BestPrefix">Best:</string>
     <string id="LevelPrefix" scope="glance">Level</string>
@@ -49,4 +49,17 @@
     <string id="Replay">START: play again</string>
     <string id="Continue">START: retry level</string>
     <string id="BackToMenu">BACK: menu</string>
+
+    <!-- Adventure: workshop -->
+    <string id="Workshop">Workshop</string>
+    <string id="ScrapPrefix">Scrap:</string>
+    <string id="ContinueLabel">Continue</string>
+    <string id="Done">Done</string>
+    <string id="MaxLevel">MAX</string>
+    <string id="UpgReload">Quick reload</string>
+    <string id="UpgHeavy">Heavy bolts</string>
+    <string id="UpgPierce">Piercing bolts</string>
+    <string id="UpgSpread">Spread shot</string>
+    <string id="UpgArmor">Armor</string>
+    <string id="ConfirmNewCampaign">Start over? Scrap and upgrades will be lost.</string>
 </strings>

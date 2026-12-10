@@ -35,6 +35,13 @@ module Theme {
     const RESULT_GAME_OVER = 0xFF0000;
     const RESULT_KILLS = 0x55AA55;
 
+    // Story screen
+    const STORY_PANEL = 0x000000;
+    const STORY_BORDER = 0x555555;
+    const STORY_LABEL = 0xAAAAAA;
+    const STORY_TITLE = 0x55FF00;
+    const STORY_TEXT = 0xFFFFFF;
+
     // Glance
     const GLANCE_TITLE = 0x55FF00;
 }

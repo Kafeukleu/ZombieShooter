@@ -2,15 +2,20 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-// Persistent records, campaign progress and options (Application.Storage).
+// Persistent records, adventure progress and options (Application.Storage).
 // Also read by the glance, hence (:glance).
+// The adventure (12 levels with a story, scrap and upgrades) replaced a 10-level campaign that was saved
+// under "campaign*" keys: it starts again from the prologue with its own "adv*" keys.
 (:glance)
 module Prefs {
     const KEY_BEST_SCORE = "bestScore";
     const KEY_BEST_WAVE = "bestWave";
-    const KEY_CAMPAIGN_LEVEL = "campaignLevel";
-    const KEY_CAMPAIGN_BEST = "campaignBest";
-    const KEY_CAMPAIGN_DONE = "campaignDone";
+    const KEY_CAMPAIGN_LEVEL = "advLevel";
+    const KEY_CAMPAIGN_BEST = "advBest";
+    const KEY_CAMPAIGN_DONE = "advDone";
+    const KEY_SCRAP = "advScrap";
+    const KEY_UPGRADES = "advUpg";
+    const KEY_STORY = "advStory";          // last level whose story was told
     const KEY_MANUAL = "manualControl";
     const KEY_VIBRATION = "vibration";
     const KEY_SOUND = "sound";
@@ -91,13 +96,70 @@ module Prefs {
         }
     }
 
+    // The adventure is won: the next one starts from the prologue, without scrap or upgrades.
     function onCampaignWon() as Void {
         setBool(KEY_CAMPAIGN_DONE, true);
-        setNumber(KEY_CAMPAIGN_LEVEL, 1);
+        resetCampaign();
     }
 
     function resetCampaign() as Void {
         setNumber(KEY_CAMPAIGN_LEVEL, 1);
+        setNumber(KEY_SCRAP, 0);
+        setNumber(KEY_STORY, 0);
+        Application.Storage.deleteValue(KEY_UPGRADES);
+    }
+
+    // True once the adventure has gone somewhere: "New adventure" and the workshop are offered.
+    function hasCampaignProgress() as Boolean {
+        if (campaignLevel() > 1 || scrap() > 0) {
+            return true;
+        }
+        var up = upgrades();
+        for (var i = 0; i < up.size(); i++) {
+            if (up[i] > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ---- Adventure scrap, upgrades and story ----
+
+    function scrap() as Number {
+        return getNumber(KEY_SCRAP, 0);
+    }
+
+    function setScrap(n as Number) as Void {
+        setNumber(KEY_SCRAP, n < 0 ? 0 : n);
+    }
+
+    // Level of each weapon upgrade (Adventure.UP_*).
+    function upgrades() as Array<Number> {
+        var out = [0, 0, 0, 0, 0] as Array<Number>;
+        var v = Application.Storage.getValue(KEY_UPGRADES);
+        if (v instanceof Array) {
+            var a = v as Array;
+            for (var i = 0; i < out.size() && i < a.size(); i++) {
+                if (a[i] instanceof Number) {
+                    out[i] = a[i] as Number;
+                }
+            }
+        }
+        return out;
+    }
+
+    function setUpgrades(levels as Array<Number>) as Void {
+        Application.Storage.setValue(KEY_UPGRADES, levels as Array<Application.Storage.ValueType>);
+    }
+
+    function storyTold() as Number {
+        return getNumber(KEY_STORY, 0);
+    }
+
+    function setStoryTold(level as Number) as Void {
+        if (level > storyTold()) {
+            setNumber(KEY_STORY, level);
+        }
     }
 
     // ---- Records ----

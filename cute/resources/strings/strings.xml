@@ -10,8 +10,8 @@
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survival</string>
-    <string id="Campaign" scope="glance">Campaign</string>
-    <string id="NewCampaign">New campaign</string>
+    <string id="Campaign" scope="glance">Adventure</string>
+    <string id="NewCampaign">New adventure</string>
     <string id="Options">Options</string>
     <string id="BestPrefix">Best:</string>
     <string id="LevelPrefix" scope="glance">Level</string>
@@ -50,4 +50,17 @@
     <string id="Replay">START: play again</string>
     <string id="Continue">START: retry level</string>
     <string id="BackToMenu">BACK: menu</string>
+
+    <!-- Adventure: workshop -->
+    <string id="Workshop">Candy shop</string>
+    <string id="ScrapPrefix">Candies:</string>
+    <string id="ContinueLabel">Continue</string>
+    <string id="Done">Done</string>
+    <string id="MaxLevel">MAX</string>
+    <string id="UpgReload">Quick wand</string>
+    <string id="UpgHeavy">Big hearts</string>
+    <string id="UpgPierce">Piercing hearts</string>
+    <string id="UpgSpread">Heart fan</string>
+    <string id="UpgArmor">Cuddle coat</string>
+    <string id="ConfirmNewCampaign">Start over? Candies and upgrades will be lost.</string>
 </strings>

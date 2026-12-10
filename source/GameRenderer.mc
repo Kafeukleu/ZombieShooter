@@ -47,7 +47,7 @@ class GameRenderer extends WorldArt {
             dc.setAntiAlias(true);
         }
         var heading = model.heading;
-        drawBackground(dc, heading);
+        drawBackground(dc, heading, model.world);
         _drawEnemies(dc, model, heading);
         drawShots(dc, model, heading);
         _drawCrosshair(dc, model);

@@ -9,8 +9,8 @@
 
     <!-- Menus -->
     <string id="Survival" scope="glance">Survie</string>
-    <string id="Campaign" scope="glance">Campagne</string>
-    <string id="NewCampaign">Nouvelle campagne</string>
+    <string id="Campaign" scope="glance">Aventure</string>
+    <string id="NewCampaign">Nouvelle aventure</string>
     <string id="Options">Options</string>
     <string id="BestPrefix">Record :</string>
     <string id="LevelPrefix" scope="glance">Niveau</string>
@@ -49,4 +49,17 @@
     <string id="Replay">START : rejouer</string>
     <string id="Continue">START : réessayer</string>
     <string id="BackToMenu">RETOUR : menu</string>
+
+    <!-- Aventure : atelier -->
+    <string id="Workshop">Atelier</string>
+    <string id="ScrapPrefix">Ferraille :</string>
+    <string id="ContinueLabel">Continuer</string>
+    <string id="Done">Terminé</string>
+    <string id="MaxLevel">MAX</string>
+    <string id="UpgReload">Recharge rapide</string>
+    <string id="UpgHeavy">Carreaux lourds</string>
+    <string id="UpgPierce">Carreaux perçants</string>
+    <string id="UpgSpread">Tir en éventail</string>
+    <string id="UpgArmor">Armure</string>
+    <string id="ConfirmNewCampaign">Recommencer ? La ferraille et les améliorations seront perdues.</string>
 </strings>

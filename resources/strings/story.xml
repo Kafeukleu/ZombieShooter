@@ -1,0 +1,57 @@
+<strings>
+    <!-- Zombie Shooter FPS: the adventure's story (Story.mc). The same ids in every game and language. -->
+
+    <!-- Labels and names -->
+    <string id="PrologueLabel">PROLOGUE</string>
+    <string id="ChapterLabel">CHAPTER</string>
+    <string id="EpilogueLabel">EPILOGUE</string>
+    <string id="PrologueTitle">Nightfall</string>
+    <string id="EpilogueTitle">Dawn</string>
+    <string id="World1">The graveyard</string>
+    <string id="World2">The ruined town</string>
+    <string id="World3">The swamp</string>
+    <string id="World4">The lab</string>
+
+    <!-- Story pages: the prologue, one page before each level, the epilogue -->
+    <string id="StoryPrologue1">The old graveyard woke up tonight. The dead are walking, and they are hungry.</string>
+    <string id="StoryPrologue2">Your radio crackles: "Survivor, this is Dr. Vale. Reach my lab on the hill. I have a cure."</string>
+    <string id="StoryL1">Grab your crossbow and turn around: they come from every side. Shoot them before they bite.</string>
+    <string id="StoryL2">The gate is close. Shoot the crates you see: scrap, bandages and better toys.</string>
+    <string id="StoryL3">Something big is digging its way out of a grave. The Gravedigger blocks the gate.</string>
+    <string id="StoryL4">The town burned weeks ago. Between the wrecks, the dead crawl. Spend your scrap on your crossbow.</string>
+    <string id="StoryL5">Vale: "Keep moving. The pharmacy has cold packs to freeze them, if you find any."</string>
+    <string id="StoryL6">The Butcher rules the market square. He is slow, but he never stops.</string>
+    <string id="StoryL7">The road sinks into the swamp. In the fog, the dead spit acid from afar. Shoot them first.</string>
+    <string id="StoryL8">Vale sounds strange tonight. "Hurry. I need... I mean, you need the cure."</string>
+    <string id="StoryL9">Something huge rises from the black water: the Swamp King.</string>
+    <string id="StoryL10">The lab at last. Bloated dead roam the halls: if they reach you, they burst.</string>
+    <string id="StoryL11">Vale's notes lie on a desk. She made the virus herself. Is there a cure at all?</string>
+    <string id="StoryL12">In the last room, Patient Zero is waiting. The safe behind it holds the cure.</string>
+    <string id="StoryEpilogue1">Patient Zero falls. In the safe, a single vial: the real cure.</string>
+    <string id="StoryEpilogue2">You walk out of the lab as the sun rises. The night is over. For now.</string>
+
+    <!-- Radio lines in game (at most about 40 characters: two lines on the smallest screens) -->
+    <string id="RadioL1">Vale: Can you hear me? Stay alive!</string>
+    <string id="RadioL2">Vale: The gate is close. Go!</string>
+    <string id="RadioL3">Vale: The ground is shaking...</string>
+    <string id="RadioL4">Vale: Watch your feet in town.</string>
+    <string id="RadioL5">Vale: Look for supplies.</string>
+    <string id="RadioL6">Vale: I hear a cleaver. Get ready.</string>
+    <string id="RadioL7">Vale: Fog. Trust your radar.</string>
+    <string id="RadioL8">Vale: Hurry. I can't wait long.</string>
+    <string id="RadioL9">Vale: The water... it's moving.</string>
+    <string id="RadioL10">Vale: You're in. Stay sharp.</string>
+    <string id="RadioL11">Vale: Don't read my notes!</string>
+    <string id="RadioL12">Vale: My first patient. Sorry.</string>
+    <string id="RadioCrate">A crate! Shoot it to open it.</string>
+    <string id="RadioPowerButtons">Power ready: press UP or DOWN</string>
+    <string id="RadioPowerMenu">Power ready: hold UP (MENU)</string>
+    <string id="RadioPowerTouch">Power ready: hold the screen</string>
+    <string id="RadioCrawler">Crawlers! Small: aim well.</string>
+    <string id="RadioSpitter">Spitters! Shoot them first.</string>
+    <string id="RadioBloater">Bloaters! Keep them away.</string>
+    <string id="RadioBoss1">The Gravedigger!</string>
+    <string id="RadioBoss2">The Butcher!</string>
+    <string id="RadioBoss3">The Swamp King!</string>
+    <string id="RadioBoss4">Patient Zero!</string>
+</strings>
