@@ -15,6 +15,19 @@ module Theme {
     const RELOAD_READY = 0xFF0055;
     const DAMAGE = 0xFF55AA;            // a lick
 
+    // Adventure HUD
+    const PICKUP_DOT = 0xFFFF00;    // crates on the compass strip and the radar
+    const RAPID = 0xFFFF00;         // reload gauge while the rapid power runs
+    const BADGE_BG = 0x550055;      // power slot
+    const BADGE_RING = 0xFF55AA;
+    const BADGE_READY = 0xFFFF00;   // blinking with the ring: a power is ready
+    const BADGE_EMPTY = 0xFFAAFF;
+    const BADGE_ACTIVE = 0xFFFF00;  // remaining time of the running power
+    const SCRAP = 0xFFFF00;
+    const BOMB = 0xFF55AA;
+    const SHIELD = 0x55FFFF;
+    const RADIO = 0xFFFFFF;
+
     // Overlays
     const INTRO_TITLE = 0xFFFF00;
     const BOSS_WARNING = 0xFF55AA;
@@ -35,6 +48,13 @@ module Theme {
     const RESULT_VICTORY = 0xFF55AA;
     const RESULT_GAME_OVER = 0x55AAFF;
     const RESULT_KILLS = 0xFF55AA;
+
+    // Story screen
+    const STORY_PANEL = 0x550055;
+    const STORY_BORDER = 0xFF55AA;
+    const STORY_LABEL = 0xFFAAFF;
+    const STORY_TITLE = 0xFFFF00;
+    const STORY_TEXT = 0xFFFFFF;
 
     // Glance
     const GLANCE_TITLE = 0xFF55AA;

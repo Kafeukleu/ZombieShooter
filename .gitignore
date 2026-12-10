@@ -16,3 +16,6 @@ gen/
 # Store tooling output (tools/store/make_store.py, make_art.py)
 tools/out/
 __pycache__/
+
+# Screenshots captured by ci/screenshots.sh
+shots/

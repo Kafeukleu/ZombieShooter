@@ -1,0 +1,57 @@
+<strings>
+    <!-- Attaque de bisous ! : l'histoire de l'aventure (../../../source/Story.mc). Les mêmes identifiants dans chaque jeu et chaque langue. -->
+
+    <!-- Libellés et noms -->
+    <string id="PrologueLabel">PROLOGUE</string>
+    <string id="ChapterLabel">CHAPITRE</string>
+    <string id="EpilogueLabel">ÉPILOGUE</string>
+    <string id="PrologueTitle">La fièvre câline</string>
+    <string id="EpilogueTitle">La sieste</string>
+    <string id="World1">La prairie</string>
+    <string id="World2">La plage</string>
+    <string id="World3">Le pic enneigé</string>
+    <string id="World4">Le pays des bonbons</string>
+
+    <!-- Pages de l'histoire : le prologue, une page avant chaque niveau, l'épilogue -->
+    <string id="StoryPrologue1">Oh non ! Les animaux de la vallée ont la fièvre câline. Ils veulent tous te lécher !</string>
+    <string id="StoryPrologue2">Mamie Chouette hulule : « Va au Château des bonbons. Le Roi Chat a tout commencé ! »</string>
+    <string id="StoryL1">Agite ta baguette et tourne-toi : envoie-leur des cœurs avant qu'ils ne te bavent dessus !</string>
+    <string id="StoryL2">Des cadeaux flottent dans les airs. Envoie-leur un cœur : bonbons et surprises dedans.</string>
+    <string id="StoryL3">Un énorme matou fait la sieste sur le chemin. Gros Matou veut le plus gros bisou.</string>
+    <string id="StoryL4">La plage ! Des crabes courent sur le sable. Échange tes bonbons contre une meilleure baguette.</string>
+    <string id="StoryL5">Mamie Chouette : « Les glaces peuvent les geler un instant, si tu en trouves. »</string>
+    <string id="StoryL6">Le Roi Crabe garde le ponton. Pince, pince !</string>
+    <string id="StoryL7">Sur le pic enneigé, des pingouins lancent des boules de neige de loin. Câline-les d'abord !</string>
+    <string id="StoryL8">Mamie Chouette : « Brrr ! Avance, le château est tout proche. »</string>
+    <string id="StoryL9">Un géant tout doux piétine la neige : le Chat Yéti !</string>
+    <string id="StoryL10">Le pays des bonbons, enfin. Des moutons tout doux rebondissent : s'ils t'atteignent, pouf !</string>
+    <string id="StoryL11">Ça sent le sucre partout. Le château du Roi Chat est fait de cupcakes.</string>
+    <string id="StoryL12">Sur son trône en bonbon, le Roi Chat ronronne. Il veut un câlin. Un gros.</string>
+    <string id="StoryEpilogue1">Le Roi Chat fond en un gros ronron. La fièvre câline est finie !</string>
+    <string id="StoryEpilogue2">Tout le monde se roule en boule dans l'herbe sucrée. C'est l'heure de la sieste.</string>
+
+    <!-- Messages radio en jeu (40 caractères environ au plus : deux lignes sur les plus petits écrans) -->
+    <string id="RadioL1">Chouette : Tu m'entends ? Courage !</string>
+    <string id="RadioL2">Chouette : Des cadeaux ? Attrape-les !</string>
+    <string id="RadioL3">Chouette : J'entends un gros ronron...</string>
+    <string id="RadioL4">Chouette : Attention aux crabes.</string>
+    <string id="RadioL5">Chouette : Cherche des friandises.</string>
+    <string id="RadioL6">Chouette : Pince, pince ! Le voilà.</string>
+    <string id="RadioL7">Chouette : Boules de neige ! Le radar !</string>
+    <string id="RadioL8">Chouette : Brrr... Continue !</string>
+    <string id="RadioL9">Chouette : Un géant tout doux arrive.</string>
+    <string id="RadioL10">Chouette : Ça sent le bonbon ! Prudence.</string>
+    <string id="RadioL11">Chouette : On y est presque.</string>
+    <string id="RadioL12">Chouette : Le roi ! Fais-lui un câlin !</string>
+    <string id="RadioCrate">Un cadeau ! Envoie-lui un cœur.</string>
+    <string id="RadioPowerButtons">Pouvoir prêt : HAUT ou BAS</string>
+    <string id="RadioPowerMenu">Pouvoir prêt : maintiens HAUT (MENU)</string>
+    <string id="RadioPowerTouch">Pouvoir prêt : appui long sur l'écran</string>
+    <string id="RadioCrawler">Des crabes ! Petits : vise bien.</string>
+    <string id="RadioSpitter">Des pingouins ! Câline-les d'abord.</string>
+    <string id="RadioBloater">Des moutons ! Garde-les à distance.</string>
+    <string id="RadioBoss1">Gros Matou !</string>
+    <string id="RadioBoss2">Le Roi Crabe !</string>
+    <string id="RadioBoss3">Le Chat Yéti !</string>
+    <string id="RadioBoss4">Le Roi Chat !</string>
+</strings>

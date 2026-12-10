@@ -20,21 +20,96 @@ français) : on envoie des cœurs à des animaux avant qu'ils viennent nous léc
 
 - **Survie** : vagues infinies, de plus en plus difficiles : plus de zombies, plus rapides, et des types
   plus coriaces. +1 PV à chaque vague. Le meilleur score et la meilleure vague sont enregistrés.
-- **Campagne** : 10 niveaux définis à l'avance, avec un boss au niveau 10. +2 PV entre deux niveaux. La
-  progression est enregistrée : « Campagne » reprend au dernier niveau atteint, « Nouvelle campagne »
-  repart du niveau 1.
+- **Aventure** : 12 niveaux définis à l'avance, en 4 mondes de 3 niveaux, avec un boss à la fin de chaque
+  monde. Une histoire, des caisses à bonus, des pouvoirs et un atelier pour améliorer l'arbalète (voir
+  [Aventure](#aventure)). +2 PV entre deux niveaux. La progression est enregistrée : « Aventure » reprend
+  au dernier niveau atteint, « Nouvelle aventure » repart du prologue (la ferraille et les améliorations
+  sont perdues). Le meilleur score et la meilleure vague de Survie ne sont pas touchés par l'Aventure.
 
 ## Zombies
 
-| Type    | PV | Vitesse | Dégâts | Points |
-|---------|----|---------|--------|--------|
-| Rôdeur  | 1  | lente   | 1      | 10     |
-| Coureur | 1  | ×2      | 1      | 20     |
-| Brute   | 3  | lente   | 2      | 50     |
-| Boss    | 8  | lente   | 2      | 250    |
+| Type     | PV | Vitesse | Dégâts | Points | Particularité |
+|----------|----|---------|--------|--------|---------------|
+| Rôdeur   | 1  | lente   | 1      | 10     | |
+| Coureur  | 1  | ×2      | 1      | 20     | |
+| Brute    | 3  | lente   | 2      | 50     | |
+| Boss     | 8  | lente   | 2      | 250    | 5 / 7 / 9 / 14 PV dans l'Aventure, selon le monde |
+| Rampant  | 1  | rapide  | 1      | 25     | Aventure, dès le monde 2 : petit, plus dur à viser |
+| Cracheur | 2  | moyenne | 1      | 40     | Aventure, dès le monde 3 : s'arrête à distance et crache de l'acide toutes les 2,5 s |
+| Gonflé   | 2  | lente   | 2      | 40     | Aventure, monde 4 : éclate au contact ; abattu, il éclabousse les zombies voisins |
 
 Une Brute ou un Boss touché recule un peu. Les touches consécutives font monter le combo jusqu'à ×3 ; un
-tir raté ou un coup reçu le remet à ×1.
+tir raté ou un coup reçu le remet à ×1. Le crachat d'un Cracheur se voit venir : sa gorge s'allume vert
+une seconde avant, puis la boule d'acide vole vers l'écran.
+
+## Aventure
+
+![Venu 3 : la ville en ruine, le marais, le labo et une page d'histoire ; la plage, le pic enneigé, le pays des bonbons et une page d'histoire de Lick Attack!](docs/screenshots-adventure.png)
+
+*Monde 2 (rampants, caisse, gel prêt, message radio), monde 3 (cracheurs, rafale en cours, soin ramassé),
+monde 4 (Patient Zéro, gonflés, bouclier) et une page d'histoire, dans les deux jeux.*
+
+### Mondes et histoire
+
+| Monde (niveaux) | Zombie Shooter FPS | Lick Attack! | Nouvel ennemi | Boss (niveau) |
+|-----------------|--------------------|--------------|---------------|---------------|
+| 1 (1-3)   | le cimetière, la nuit | la prairie | — | le Fossoyeur / Gros Matou (3) |
+| 2 (4-6)   | la ville en ruine : ciel rouge, braises, immeubles éventrés, voitures brûlées | la plage : la mer, palmiers, parasols, châteaux de sable | Rampant / crabe | le Boucher / le Roi Crabe (6) |
+| 3 (7-9)   | le marais : brume verte, lucioles, saules, flaques | le pic enneigé : montagnes, neige qui tombe, sapins, bonshommes de neige | Cracheur / pingouin (boules de neige) | le Roi du marais / le Chat Yéti (9) |
+| 4 (10-12) | le labo : clôture, fûts toxiques, projecteurs, gyrophare | le pays des bonbons : ciel rose, sucettes, sucres d'orge, château-cupcake | Gonflé / mouton tout doux | le Patient Zéro / le Roi Chat (12) |
+
+Les ennemis changent aussi de tenue d'un monde à l'autre (vêtements des zombies ; lunettes de soleil,
+écharpe ou nœud pour les animaux).
+
+L'histoire se raconte en pages de texte qui s'écrivent lettre à lettre sur le décor du monde : un prologue
+avant le niveau 1, un chapitre au début de chaque monde, une page avant chaque niveau, un épilogue après
+la victoire. START ou un tap affiche la page entière puis la suivante, RETOUR passe l'histoire. Une page
+n'est racontée qu'une fois : rejouer un niveau perdu ne la remontre pas. Pendant la partie, des messages
+radio s'affichent sous le numéro de niveau (début de niveau, nouvel ennemi, boss, première caisse,
+premier pouvoir).
+
+Zombie Shooter FPS : la nuit tombe sur le vieux cimetière et les morts se lèvent. À la radio, le
+Dr Vale te guide jusqu'au labo de la colline, où un remède attend… Lick Attack! : les animaux de la vallée
+ont attrapé la fièvre des câlins ; Mamie Chouette t'envoie au château des bonbons, où tout a commencé.
+
+### Caisses et pouvoirs
+
+Des caisses (des cadeaux sous un ballon cœur dans Lick Attack!) apparaissent dans le décor : un ennemi
+abattu en laisse parfois une (une Brute souvent, un boss toujours), et chaque niveau en prévoit une à
+partir du niveau 2. On tire dessus pour l'ouvrir ; elle disparaît au bout de 9 s (elle clignote les 2
+dernières). Elles sont aussi des points jaunes sur le bandeau-boussole et le radar. L'icône sur la caisse
+montre ce qu'elle contient :
+
+| Contenu | Effet |
+|---------|-------|
+| Soin (croix / cœur) | +1 PV (de la ferraille si la vie est pleine) |
+| Ferraille (engrenage / bonbon) | +10 ferraille |
+| Bombe (bombe / explosion de cœurs) | pouvoir : 3 dégâts à tous les ennemis à moins de 8 unités |
+| Gel (flocon / glace à l'eau) | pouvoir : les ennemis s'arrêtent 4 s |
+| Rafale (éclair) | pouvoir : recharge presque 3 fois plus rapide pendant 6 s |
+| Bouclier (bouclier / bulle) | pouvoir : aucun dégât pendant 8 s |
+
+Les pouvoirs arrivent avec l'histoire : la bombe dans le monde 1, puis le gel, la rafale et le bouclier.
+Un pouvoir ramassé attend dans l'emplacement en haut à gauche (il clignote) jusqu'à ce qu'on le déclenche ;
+en ramasser un autre le remplace. Un pouvoir en cours s'affiche par un arc autour de l'emplacement.
+
+### Ferraille et atelier
+
+Chaque ennemi abattu rapporte de la ferraille (des bonbons dans Lick Attack!) : 1 pour un Rôdeur, 2 pour un
+Coureur ou un Rampant, 3 pour un Cracheur ou un Gonflé, 5 pour une Brute, 20 pour un boss, plus 5 + les PV
+restants à la fin du niveau. Elle est gardée même si la partie est perdue. Le compteur est en haut à
+droite.
+
+L'**atelier** (la **confiserie**) s'ouvre entre deux niveaux quand on peut acheter quelque chose, et
+depuis le menu principal pendant une aventure. Les améliorations se voient sur l'arme :
+
+| Amélioration | Niveaux | Effet |
+|--------------|---------|-------|
+| Recharge rapide (baguette rapide) | 3 | recharge 0,7 → 0,6 / 0,5 / 0,4 s ; une manivelle (un ruban) sur l'arme |
+| Carreaux lourds (gros cœurs) | 3 | un tir sur 3 / sur 2 / chaque tir fait 2 dégâts ; le prochain carreau lourd a une pointe rouge |
+| Carreaux perçants (cœurs perçants) | 2 | le tir touche aussi 1 / 2 ennemis derrière le premier |
+| Tir en éventail (éventail de cœurs) | 2 | 2 tirs de plus à ±10°, puis 2 de plus à ±20° |
+| Armure (manteau câlin) | 3 | +1 PV maximum par niveau |
 
 ## Commandes
 
@@ -42,8 +117,9 @@ tir raté ou un coup reçu le remet à ×1.
 |---------------------------|-------------------------|--------------------------|
 | Viser                     | tourner sur soi-même    | tourner sur soi-même     |
 | Tirer                     | START / ENTER           | tap                      |
-| Pause                     | RETOUR (ou MENU)        | bouton retour            |
+| Pause                     | RETOUR (ou MENU hors Aventure) | bouton retour     |
 | Tourner (mode manuel)     | HAUT / BAS (±20°)       | faire glisser le paysage |
+| Pouvoir (Aventure)        | HAUT / BAS ; en mode manuel, MENU (maintenir HAUT) | appui long sur l'écran |
 
 ### Écran de jeu
 
@@ -55,6 +131,9 @@ tir raté ou un coup reçu le remet à ×1.
   quand il est proche.
 - **Flèches rouges** sur les côtés : un zombie dangereux hors du champ de vision. Tourne-toi du côté de
   la flèche.
+- **Aventure** : de part et d'autre du numéro de niveau, l'emplacement du pouvoir et la ferraille ; en
+  dessous, les messages radio. Un anneau bleu autour de l'écran : le bouclier est actif ; des ennemis
+  bleutés : ils sont gelés.
 
 L'écran reste éclairé pendant toute la partie, même sans toucher la montre : le jeu rallume le
 rétroéclairage chaque seconde (`BACKLIGHT_MS`). Sur les écrans AMOLED, la montre refuse au bout d'environ
@@ -64,8 +143,8 @@ bouton ou un geste du poignet rallume l'écran.
 ## Glance
 
 Dans la liste des glances (à côté du cadran), le jeu affiche le meilleur score de Survie et le niveau
-de Campagne en cours. Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
-les libellés raccourcissent (« Survie », « Niveau 3/10 », « ZOMBIE SHOOTER »).
+d'Aventure en cours. Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
+les libellés raccourcissent (« Survie », « Niveau 3/12 », « ZOMBIE SHOOTER »).
 
 Les montres dont le système est antérieur à Connect IQ 4 (Fenix 6, Forerunner 745 / 945, Venu,
 Vivoactive 4) n'ont pas de glance pour les applications : le jeu s'y lance seulement depuis la liste des
@@ -103,14 +182,19 @@ Une léchouille retire un point de vie (bord rose autour de l'écran).
 | Chaton      | Rôdeur           | 1     | lente   | 1          |
 | Chiot       | Coureur          | 1     | ×2      | 1          |
 | Ourson      | Brute            | 3     | lente   | 2          |
-| Chat géant  | Boss (niveau 10) | 8     | lente   | 2          |
+| Gros chat   | Boss             | 8     | lente   | 2          |
+| Crabe       | Rampant          | 1     | rapide  | 1          |
+| Pingouin    | Cracheur (boules de neige) | 2 | moyenne | 1  |
+| Mouton      | Gonflé (explose en nuage de laine) | 2 | lente | 2 |
 
-Au-dessus de l'ourson et du chat géant, une rangée de petits cœurs se remplit à chaque cœur reçu.
+Dans l'Aventure, le boss de chaque monde change : Gros Matou, le Roi Crabe, le Chat Yéti et le Roi Chat.
+Au-dessus des animaux coriaces, une rangée de petits cœurs se remplit à chaque cœur reçu.
 
 C'est une application à part : son propre identifiant, son nom, son icône, sa fiche du store
 ([cute/store/listing.md](cute/store/listing.md)) et ses records. Elle est construite à partir du même code
-(`source/`). Seuls le dessin du monde, des ennemis et de l'arme (`cute/source/WorldArt.mc`), les couleurs de
-l'interface (`cute/source/Theme.mc`), les textes et l'icône changent. Sur les écrans AMOLED, la prairie claire
+(`source/`). Seuls le dessin des mondes (`cute/source/Scenery.mc`), des ennemis, des cadeaux et de l'arme
+(`cute/source/WorldArt.mc`), les couleurs de l'interface (`cute/source/Theme.mc`), les textes, l'histoire et
+l'icône changent. Sur les écrans AMOLED, la prairie claire
 consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MIP (Forerunner 255…), rien ne change.
 
 ## Montres prises en charge
@@ -137,8 +221,9 @@ Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer l
 le Connect IQ Store.
 
 Le workflow **Screenshots** (`.github/workflows/screenshots.yml`) lance une version de démonstration
-(`ci/demo`) dans le simulateur sur 5 montres. Il capture chaque scène et vérifie que l'app ne plante
-pas. Il se lance à la main (« Run workflow ») ou pour tout commit dont le message contient `[screenshots]`.
+(`ci/demo`, une pour chaque jeu) dans le simulateur sur 5 montres. Il capture chaque scène (partie,
+attaque, intro, titre, fin, puis un niveau de chaque monde de l'Aventure et une page d'histoire) et
+vérifie que l'app ne plante pas. Il se lance à la main (« Run workflow ») ou pour tout commit dont le message contient `[screenshots]`.
 Les images se trouvent dans l'artefact **screenshots**.
 
 ### En local
@@ -181,19 +266,25 @@ applications.
 |--------------------------------|------|
 | `source/ZombieShooterApp.mc`   | point d'entrée |
 | `source/Config.mc`             | constantes de réglage |
-| `source/GameModel.mc`          | logique du jeu : vagues, tirs, dégâts, score. Sans affichage, testée |
-| `source/WaveDirector.mc`       | composition des vagues de Survie et table des 10 niveaux de Campagne |
+| `source/GameModel.mc`          | logique du jeu : vagues, tirs, dégâts, score, caisses, pouvoirs, ferraille. Sans affichage, testée |
+| `source/WaveDirector.mc`       | composition des vagues de Survie et table des 12 niveaux de l'Aventure |
 | `source/Zombie.mc`             | types de zombies, zombie, carreau d'arbalète |
+| `source/Pickup.mc`             | caisses et leur contenu |
+| `source/Adventure.mc`          | règles de l'Aventure : mondes, améliorations et leurs prix, butin, messages radio |
+| `source/Story.mc`              | textes de l'histoire par niveau, messages radio, écran d'histoire |
+| `source/Workshop.mc`           | atelier, et enchaînement atelier → histoire → niveau |
 | `source/HeadingProvider.mc`    | boussole, lissage, mode manuel |
 | `source/RenderBase.mc`         | mise en page et projection, communes aux deux jeux |
-| `source/GameRenderer.mc`       | interface (boussole, PV, radar, score, messages), commune aux deux jeux |
-| `source-zombie/WorldArt.mc`    | dessin vectoriel de Zombie Shooter FPS : décor, zombies, arbalète |
+| `source/GameRenderer.mc`       | interface (boussole, PV, radar, score, pouvoir, radio, messages), commune aux deux jeux |
+| `source-zombie/Scenery.mc`     | les 4 mondes de Zombie Shooter FPS, en dessin vectoriel |
+| `source-zombie/WorldArt.mc`    | dessin vectoriel des zombies, des caisses, des icônes de pouvoir et de l'arbalète |
 | `source-zombie/Theme.mc`       | couleurs de l'interface, de l'écran titre, de fin et de la glance |
-| `cute/`                        | Lick Attack! : manifest, jungle, `source/WorldArt.mc` et `source/Theme.mc` (prairie, animaux, baguette), textes, icône, fiche du store |
+| `cute/`                        | Lick Attack! : manifest, jungle, `source/Scenery.mc`, `source/WorldArt.mc` et `source/Theme.mc` (mondes, animaux, baguette), textes, histoire, icône, fiche du store |
+| `resources*/strings/story.xml` | textes de l'histoire et messages radio (un fichier par jeu et par langue, mêmes identifiants) |
 | `source/GameView.mc`           | boucle de jeu, vibrations et sons, entrées |
 | `source/Menus.mc`              | menus principal, options et pause, navigation |
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
-| `source/GlanceView.mc`         | glance : record de Survie et niveau de Campagne |
+| `source/GlanceView.mc`         | glance : record de Survie et niveau d'Aventure |
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |
 | `source/test/GameLogicTest.mc` | tests unitaires (Run No Evil) |
 | `ci/`                          | scripts de la CI : compilation, annotations, captures d'écran |

@@ -1,0 +1,57 @@
+<strings>
+    <!-- Zombie Shooter FPS : l'histoire de l'aventure (Story.mc). Les mêmes identifiants dans chaque jeu et chaque langue. -->
+
+    <!-- Libellés et noms -->
+    <string id="PrologueLabel">PROLOGUE</string>
+    <string id="ChapterLabel">CHAPITRE</string>
+    <string id="EpilogueLabel">ÉPILOGUE</string>
+    <string id="PrologueTitle">La nuit tombe</string>
+    <string id="EpilogueTitle">L'aube</string>
+    <string id="World1">Le cimetière</string>
+    <string id="World2">La ville en ruine</string>
+    <string id="World3">Le marais</string>
+    <string id="World4">Le labo</string>
+
+    <!-- Pages de l'histoire : le prologue, une page avant chaque niveau, l'épilogue -->
+    <string id="StoryPrologue1">Le vieux cimetière s'est réveillé cette nuit. Les morts marchent, et ils ont faim.</string>
+    <string id="StoryPrologue2">Ta radio grésille : « Survivant, ici le Dr Vale. Rejoins mon labo sur la colline. J'ai un remède. »</string>
+    <string id="StoryL1">Prends ton arbalète et tourne-toi : ils arrivent de partout. Tire avant qu'ils ne mordent.</string>
+    <string id="StoryL2">La grille est proche. Tire sur les caisses : ferraille, bandages et nouveaux jouets.</string>
+    <string id="StoryL3">Quelque chose de gros sort d'une tombe. Le Fossoyeur bloque la grille.</string>
+    <string id="StoryL4">La ville a brûlé. Entre les épaves, les morts rampent. Améliore ton arbalète avec la ferraille.</string>
+    <string id="StoryL5">Vale : « Avance. La pharmacie a des packs de froid pour les geler, si tu en trouves. »</string>
+    <string id="StoryL6">Le Boucher règne sur la place du marché. Il est lent, mais il ne s'arrête jamais.</string>
+    <string id="StoryL7">La route s'enfonce dans le marais. Dans la brume, des morts crachent de l'acide. Tire-les d'abord.</string>
+    <string id="StoryL8">La voix de Vale est étrange. « Vite. J'ai besoin... Tu as besoin du remède. »</string>
+    <string id="StoryL9">Une chose énorme sort de l'eau noire : le Roi du marais.</string>
+    <string id="StoryL10">Le labo, enfin. Des morts gonflés errent dans les couloirs : s'ils t'atteignent, ils éclatent.</string>
+    <string id="StoryL11">Les notes de Vale traînent sur un bureau. C'est elle qui a créé le virus. Le remède existe-t-il ?</string>
+    <string id="StoryL12">Dans la dernière salle, le Patient Zéro attend. Le coffre derrière lui garde le remède.</string>
+    <string id="StoryEpilogue1">Le Patient Zéro tombe. Dans le coffre, une seule fiole : le vrai remède.</string>
+    <string id="StoryEpilogue2">Tu sors du labo au lever du soleil. La nuit est finie. Pour l'instant.</string>
+
+    <!-- Messages radio en jeu (40 caractères environ au plus : deux lignes sur les plus petits écrans) -->
+    <string id="RadioL1">Vale : Tu m'entends ? Reste en vie !</string>
+    <string id="RadioL2">Vale : La grille est proche. Fonce !</string>
+    <string id="RadioL3">Vale : Le sol tremble...</string>
+    <string id="RadioL4">Vale : Attention où tu marches.</string>
+    <string id="RadioL5">Vale : Cherche des provisions.</string>
+    <string id="RadioL6">Vale : J'entends un hachoir...</string>
+    <string id="RadioL7">Vale : Brume. Fie-toi au radar.</string>
+    <string id="RadioL8">Vale : Vite. Je ne peux plus attendre.</string>
+    <string id="RadioL9">Vale : L'eau... elle bouge.</string>
+    <string id="RadioL10">Vale : Tu es entré. Sois prudent.</string>
+    <string id="RadioL11">Vale : Ne lis pas mes notes !</string>
+    <string id="RadioL12">Vale : Mon premier patient. Pardon.</string>
+    <string id="RadioCrate">Une caisse ! Tire dessus pour l'ouvrir.</string>
+    <string id="RadioPowerButtons">Pouvoir prêt : HAUT ou BAS</string>
+    <string id="RadioPowerMenu">Pouvoir prêt : maintiens HAUT (MENU)</string>
+    <string id="RadioPowerTouch">Pouvoir prêt : appui long sur l'écran</string>
+    <string id="RadioCrawler">Des rampants ! Petits : vise bien.</string>
+    <string id="RadioSpitter">Des cracheurs ! Abats-les d'abord.</string>
+    <string id="RadioBloater">Des gonflés ! Garde-les à distance.</string>
+    <string id="RadioBoss1">Le Fossoyeur !</string>
+    <string id="RadioBoss2">Le Boucher !</string>
+    <string id="RadioBoss3">Le Roi du marais !</string>
+    <string id="RadioBoss4">Le Patient Zéro !</string>
+</strings>

@@ -1,0 +1,57 @@
+<strings>
+    <!-- Lick Attack!: the adventure's story (../../../source/Story.mc). The same ids in every game and language. -->
+
+    <!-- Labels and names -->
+    <string id="PrologueLabel">PROLOGUE</string>
+    <string id="ChapterLabel">CHAPTER</string>
+    <string id="EpilogueLabel">EPILOGUE</string>
+    <string id="PrologueTitle">Cuddle fever</string>
+    <string id="EpilogueTitle">Nap time</string>
+    <string id="World1">The meadow</string>
+    <string id="World2">The beach</string>
+    <string id="World3">The snowy peak</string>
+    <string id="World4">Candy land</string>
+
+    <!-- Story pages: the prologue, one page before each level, the epilogue -->
+    <string id="StoryPrologue1">Oh no! The animals of the valley caught the cuddle fever. They all want to lick you!</string>
+    <string id="StoryPrologue2">Granny Owl hoots: "Dear, go to the Candy Castle. The Cat King started it all!"</string>
+    <string id="StoryL1">Wave your heart wand and turn around: love them before they slobber all over you!</string>
+    <string id="StoryL2">Gift boxes float in the air. Send them a heart: candies and surprises inside.</string>
+    <string id="StoryL3">A huge tomcat naps on the path. Big Tomcat wants the biggest lick of all.</string>
+    <string id="StoryL4">The beach! Crabs scuttle on the sand. Trade your candies for a better wand.</string>
+    <string id="StoryL5">Granny Owl: "Ice lollies can freeze them for a moment, if you find any."</string>
+    <string id="StoryL6">The King Crab guards the pier. Pinch, pinch!</string>
+    <string id="StoryL7">Up on the snowy peak, penguins throw snowballs from afar. Love them first!</string>
+    <string id="StoryL8">Granny Owl: "Brrr! Keep moving, dear, the castle is close."</string>
+    <string id="StoryL9">A fluffy giant stomps in the snow: the Yeti Cat!</string>
+    <string id="StoryL10">Candy land at last. Fluffy sheep bounce around: if they reach you, poof!</string>
+    <string id="StoryL11">Sweet smells everywhere. The Cat King's castle is made of cupcakes.</string>
+    <string id="StoryL12">On his candy throne, the Cat King purrs. He wants a cuddle. A big one.</string>
+    <string id="StoryEpilogue1">The Cat King melts into a big purr. The cuddle fever is over!</string>
+    <string id="StoryEpilogue2">Everyone curls up in the warm candy grass. Time for a nap.</string>
+
+    <!-- Radio lines in game (at most about 40 characters: two lines on the smallest screens) -->
+    <string id="RadioL1">Owl: Can you hear me? Be brave!</string>
+    <string id="RadioL2">Owl: Gifts in the sky? Grab them!</string>
+    <string id="RadioL3">Owl: I hear a big purr...</string>
+    <string id="RadioL4">Owl: Mind the crabs, dear.</string>
+    <string id="RadioL5">Owl: Look for treats around.</string>
+    <string id="RadioL6">Owl: Pinch, pinch! Here he comes.</string>
+    <string id="RadioL7">Owl: Snowballs! Use your radar.</string>
+    <string id="RadioL8">Owl: Brrr... Keep going!</string>
+    <string id="RadioL9">Owl: Something fluffy is coming.</string>
+    <string id="RadioL10">Owl: Smells like candy! Careful.</string>
+    <string id="RadioL11">Owl: Almost there, dear.</string>
+    <string id="RadioL12">Owl: The king! Hug him hard!</string>
+    <string id="RadioCrate">A gift! Send it a heart.</string>
+    <string id="RadioPowerButtons">Power ready: press UP or DOWN</string>
+    <string id="RadioPowerMenu">Power ready: hold UP (MENU)</string>
+    <string id="RadioPowerTouch">Power ready: hold the screen</string>
+    <string id="RadioCrawler">Crabs! Small: aim well.</string>
+    <string id="RadioSpitter">Penguins! Love them first.</string>
+    <string id="RadioBloater">Fluffy sheep! Keep them away.</string>
+    <string id="RadioBoss1">Big Tomcat!</string>
+    <string id="RadioBoss2">The King Crab!</string>
+    <string id="RadioBoss3">The Yeti Cat!</string>
+    <string id="RadioBoss4">The Cat King!</string>
+</strings>

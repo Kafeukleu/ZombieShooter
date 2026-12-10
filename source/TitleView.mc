@@ -31,7 +31,7 @@ class TitleView extends WatchUi.View {
 
         // Zombies: facing 70°, a grave, a tree and a house around the zombie, and the moon (120°) out of
         // view, where it would sit behind "SHOOTER FPS". Each flavor picks its own heading (Theme).
-        _renderer.drawBackground(dc, Theme.TITLE_HEADING);
+        _renderer.drawBackground(dc, Theme.TITLE_HEADING, 0);
         _renderer.drawZombieFigure(dc, w * 0.5, h * 0.84, h * 0.42, _zombie);
 
         _renderer.drawOutlined(dc, w / 2, h * 0.17, Graphics.FONT_LARGE, _top, Theme.TITLE_TOP, just);

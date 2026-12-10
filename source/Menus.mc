@@ -1,10 +1,20 @@
 import Toybox.Lang;
+import Toybox.Timer;
 import Toybox.WatchUi;
 
 // Screen navigation and menus.
 module Nav {
+    var _later as Timer.Timer or Null = null;
+
     function str(id as ResourceId) as String {
         return WatchUi.loadResource(id) as String;
+    }
+
+    // Calls `callback` a moment later, once the current screen (a confirmation) has closed.
+    function later(callback as Method() as Void) as Void {
+        var t = new Timer.Timer();
+        t.start(callback, 150, false);
+        _later = t;
     }
 
     function startGame(mode as Number, wave as Number) as Void {
@@ -16,9 +26,10 @@ module Nav {
         startGame(Config.MODE_SURVIVAL, 1);
     }
 
-    // Continues the campaign from the saved level (level 1 after a victory).
+    // Continues the adventure from the saved level (level 1 after a victory), through the workshop and
+    // the story when there is something to buy or to tell.
     function startCampaign() as Void {
-        startGame(Config.MODE_CAMPAIGN, Prefs.campaignLevel());
+        new AdventureFlow(FlowMode.START, Prefs.campaignLevel(), null).start();
     }
 
     function pushMainMenu() as Void {
@@ -41,9 +52,11 @@ module Nav {
         }
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Survival), survivalSub, :survival, null));
 
-        // Campaign, with the progress
+        // Adventure, with the progress, its workshop and a fresh start
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), Prefs.campaignProgressText(), :campaign, null));
-        if (Prefs.campaignLevel() > 1) {
+        if (Prefs.hasCampaignProgress()) {
+            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Workshop),
+                str(Rez.Strings.ScrapPrefix) + " " + Prefs.scrap().toString(), :workshop, null));
             menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.NewCampaign), null, :newCampaign, null));
         }
 
@@ -80,12 +93,34 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
             Nav.startSurvival();
         } else if (id == :campaign) {
             Nav.startCampaign();
+        } else if (id == :workshop) {
+            new AdventureFlow(FlowMode.SHOP, Prefs.campaignLevel(), null).start();
         } else if (id == :newCampaign) {
-            Prefs.resetCampaign();
-            Nav.startCampaign();
+            // Scrap and upgrades are lost: ask first.
+            WatchUi.pushView(new WatchUi.Confirmation(Nav.str(Rez.Strings.ConfirmNewCampaign)),
+                new NewCampaignConfirmDelegate(), WatchUi.SLIDE_IMMEDIATE);
         } else if (id == :options) {
             WatchUi.pushView(Nav.buildOptionsMenu(), new OptionsDelegate(), WatchUi.SLIDE_LEFT);
         }
+    }
+}
+
+class NewCampaignConfirmDelegate extends WatchUi.ConfirmationDelegate {
+    function initialize() {
+        ConfirmationDelegate.initialize();
+    }
+
+    function onResponse(response as WatchUi.Confirm) as Boolean {
+        if (response == WatchUi.CONFIRM_YES) {
+            Prefs.resetCampaign();
+            // The confirmation closes after this call: start once it is gone.
+            Nav.later(method(:begin));
+        }
+        return true;
+    }
+
+    function begin() as Void {
+        Nav.startCampaign();
     }
 }
 

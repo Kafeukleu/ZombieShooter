@@ -22,10 +22,15 @@ class GameView extends WatchUi.View {
     private var _sound as Boolean;
     private var _lastLightMs as Number = 0;
     private var _lightRefused as Boolean = false;
+    private var _flowRunning as Boolean = false;    // adventure: workshop / story between two levels
 
     function initialize(mode as Number, startWave as Number) {
         View.initialize();
         model = new GameModel(mode, startWave);
+        if (model.isCampaign()) {
+            model.scrap = Prefs.scrap();
+            model.applyUpgrades(Prefs.upgrades());
+        }
         compass = new HeadingProvider(Prefs.manualControl());
         _renderer = new GameRenderer();
         _timer = new Timer.Timer();
@@ -74,13 +79,41 @@ class GameView extends WatchUi.View {
             _showResult();
             return;
         }
+        if (model.state == Config.STATE_INTERMISSION && !_flowRunning) {
+            _startIntermission();
+            return;
+        }
         WatchUi.requestUpdate();
+    }
+
+    // Called by the AdventureFlow once the workshop and the story are done: the next level starts with
+    // what was bought.
+    function onFlowDone() as Void {
+        _flowRunning = false;
+        model.scrap = Prefs.scrap();
+        model.applyUpgrades(Prefs.upgrades());
+        model.startNextLevel();
+    }
+
+    // Shows the epilogue's end: the result screen.
+    function showResultScreen() as Void {
+        WatchUi.switchToView(new ResultView(model, _newRecord), new ResultDelegate(model.mode), WatchUi.SLIDE_UP);
     }
 
     // ---- Called by GameDelegate ----
 
     function shoot() as Void {
         model.shoot();
+    }
+
+    // Fires the power waiting in the slot (adventure). Returns false when there is none.
+    function usePower() as Boolean {
+        if (model.usePower()) {
+            _handleEvents(model.consumeEvents());
+            WatchUi.requestUpdate();
+            return true;
+        }
+        return false;
     }
 
     // True when the buttons and the touch screen turn the view (manual mode, game running).
@@ -111,6 +144,11 @@ class GameView extends WatchUi.View {
         if (!_recorded) {
             _recorded = true;
             _newRecord = Prefs.recordResult(model);
+            // The scrap earned is kept, even after a game over (not after a victory: the next adventure
+            // starts from scratch).
+            if (model.isCampaign() && model.state != Config.STATE_VICTORY) {
+                Prefs.setScrap(model.scrap);
+            }
         }
     }
 
@@ -144,7 +182,20 @@ class GameView extends WatchUi.View {
         _resultShown = true;
         _stopLoop();
         recordIfNeeded();
-        WatchUi.switchToView(new ResultView(model, _newRecord), new ResultDelegate(model.mode), WatchUi.SLIDE_UP);
+        if (model.isCampaign() && model.state == Config.STATE_VICTORY) {
+            // The adventure is won: the epilogue first.
+            var story = new StoryView(Story.epilogue(), Config.WORLDS - 1, method(:showResultScreen));
+            WatchUi.switchToView(story, new StoryDelegate(story), WatchUi.SLIDE_UP);
+            return;
+        }
+        showResultScreen();
+    }
+
+    // Level cleared and its overlay shown: save, then the workshop and the next level's story.
+    private function _startIntermission() as Void {
+        _flowRunning = true;
+        Prefs.setScrap(model.scrap);
+        new AdventureFlow(FlowMode.RESUME, model.wave + 1, self).start();
     }
 
     private function _handleEvents(ev as Number) as Void {
@@ -154,6 +205,7 @@ class GameView extends WatchUi.View {
         // Progress and records
         if ((ev & Config.EV_WAVE_CLEAR) != 0 && model.isCampaign() && (ev & Config.EV_VICTORY) == 0) {
             Prefs.onCampaignLevelCleared(model.wave);
+            Prefs.setScrap(model.scrap);
         }
         if ((ev & Config.EV_VICTORY) != 0) {
             Prefs.onCampaignWon();
@@ -173,9 +225,20 @@ class GameView extends WatchUi.View {
         } else if ((ev & Config.EV_DAMAGE) != 0) {
             _vibrate(100, 300);
             _tone(Attention.TONE_ALERT_LO);
+        } else if ((ev & Config.EV_POWER) != 0) {
+            _vibrate(100, 250);
+            _tone(Attention.TONE_START);
         } else if ((ev & Config.EV_WAVE_CLEAR) != 0) {
             _vibrate(50, 200);
             _tone(Attention.TONE_SUCCESS);
+        } else if ((ev & Config.EV_BURST) != 0) {
+            _vibrate(80, 200);
+            _tone(Attention.TONE_ALERT_HI);
+        } else if ((ev & Config.EV_PICKUP) != 0) {
+            _vibrate(40, 150);
+            _tone(Attention.TONE_LOUD_BEEP);
+        } else if ((ev & Config.EV_BLOCKED) != 0) {
+            _vibrate(30, 80);
         } else if ((ev & Config.EV_KILL) != 0) {
             _vibrate(60, 80);
             _tone(Attention.TONE_KEY);
@@ -231,14 +294,19 @@ class GameDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // DOWN: turn right (manual mode)
+    // DOWN: turn right in manual mode, else fire the power (adventure).
     function onNextPage() as Boolean {
-        return _view.turn(Config.MANUAL_STEP_DEG);
+        return _view.turn(Config.MANUAL_STEP_DEG) || _view.usePower();
     }
 
-    // UP: turn left (manual mode)
+    // UP: turn left in manual mode, else fire the power (adventure).
     function onPreviousPage() as Boolean {
-        return _view.turn(-Config.MANUAL_STEP_DEG);
+        return _view.turn(-Config.MANUAL_STEP_DEG) || _view.usePower();
+    }
+
+    // Long press on touch screens: fire the power (adventure).
+    function onHold(clickEvent as WatchUi.ClickEvent) as Boolean {
+        return _view.usePower();
     }
 
     // Touch screens, manual mode: the landscape follows the finger (drag left = turn right).
@@ -278,8 +346,13 @@ class GameDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
+    // MENU (hold UP): fires the power in the adventure, where UP and DOWN may be turning; pause in Survival.
     function onMenu() as Boolean {
-        _view.pause();
+        if (_view.model.isCampaign()) {
+            _view.usePower();
+        } else {
+            _view.pause();
+        }
         return true;
     }
 }

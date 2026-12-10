@@ -13,6 +13,22 @@ module TextFit {
         }
         return f;
     }
+
+    // `text` broken into lines at most maxW pixels wide (Graphics.fitTextToArea: words are not cut;
+    // what does not fit in maxH is cut short with an ellipsis).
+    function lines(text as String, font as Graphics.FontType, maxW as Numeric, maxH as Numeric) as Array<String> {
+        var fitted = Graphics.fitTextToArea(text, font, maxW.toNumber(), maxH.toNumber(), true);
+        var rest = fitted != null ? fitted : text;
+        var out = [] as Array<String>;
+        var idx = rest.find("\n");
+        while (idx != null) {
+            out.add(rest.substring(0, idx) as String);
+            rest = rest.substring(idx + 1, rest.length()) as String;
+            idx = rest.find("\n");
+        }
+        out.add(rest);
+        return out;
+    }
 }
 
 // Layout, projection and text helpers shared by every flavor of the game. The flavor's WorldArt
@@ -38,6 +54,8 @@ class RenderBase {
     protected var _horizon as Float = 0.0;
     protected var _pxPerDeg as Float = 1.0;
     protected var _round as Boolean = true;
+    protected var _world as Number = 0;      // adventure world being drawn (set by drawBackground)
+    protected var _frozen as Boolean = false; // enemies frozen by the FREEZE power
 
     function initialize() {
     }

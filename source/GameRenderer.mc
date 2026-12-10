@@ -21,6 +21,12 @@ class GameRenderer extends WorldArt {
     private var _txtTurnToAim as String;
     private var _txtGameOver as String;
     private var _txtVictory as String;
+    // Adventure
+    private var _worldNameOf as Number = -1;
+    private var _txtWorld as String = "";
+    private var _radioId as Number = -1;
+    private var _radioLines as Array<String> = [] as Array<String>;
+    private var _labelHalfW as Float = 0.0;     // half width of the level label, for the slots beside it
 
     function initialize() {
         WorldArt.initialize();
@@ -47,8 +53,10 @@ class GameRenderer extends WorldArt {
             dc.setAntiAlias(true);
         }
         var heading = model.heading;
-        drawBackground(dc, heading);
+        drawBackground(dc, heading, model.world);
+        _frozen = model.freezeTime > 0.0;
         _drawEnemies(dc, model, heading);
+        _drawSpits(dc, model, heading);
         drawShots(dc, model, heading);
         _drawCrosshair(dc, model);
         drawWeapon(dc, model);
@@ -57,8 +65,14 @@ class GameRenderer extends WorldArt {
         _drawReloadArc(dc, model);
         _drawRadar(dc, model, heading);
         _drawScore(dc, model);
+        if (model.isCampaign()) {
+            _drawPowerBadge(dc, model);
+            _drawScrap(dc, model);
+        }
         _drawThreatArrows(dc, model, heading);
+        _drawPowerEffects(dc, model);
         _drawDamage(dc, model);
+        _drawRadio(dc, model, compass);
         _drawOverlay(dc, model, compass);
     }
 
@@ -66,10 +80,17 @@ class GameRenderer extends WorldArt {
     // Enemies
     // ------------------------------------------------------------------
 
+    // Enemies and crates, from the farthest to the nearest.
     private function _drawEnemies(dc as Dc, model as GameModel, heading as Float) as Void {
         var list = _sortedFarToNear(model.zombies);
+        var crates = _cratesFarToNear(model.pickups);
+        var c = 0;
         for (var i = 0; i < list.size(); i++) {
             var z = list[i];
+            while (c < crates.size() && crates[c].dist >= z.dist) {
+                _drawCrate(dc, crates[c], heading, model.time);
+                c += 1;
+            }
             if (z.state == ZState.DEAD) {
                 continue;
             }
@@ -81,6 +102,59 @@ class GameRenderer extends WorldArt {
                 continue;
             }
             drawZombieFigure(dc, x, groundY(z.dist), h, z);
+        }
+        while (c < crates.size()) {
+            _drawCrate(dc, crates[c], heading, model.time);
+            c += 1;
+        }
+    }
+
+    private function _drawCrate(dc as Dc, p as Pickup, heading as Float, time as Float) as Void {
+        var rel = MathUtil.wrapDeg(p.bearing - heading);
+        var x = projectX(rel);
+        var h = bodyHeight(p.dist, 1.0);
+        if (x + h * 0.4 < 0.0 || x - h * 0.4 > _w) {
+            return;
+        }
+        drawPickup(dc, x, groundY(p.dist), h, p, time);
+    }
+
+    private function _cratesFarToNear(src as Array<Pickup>) as Array<Pickup> {
+        var out = [] as Array<Pickup>;
+        for (var i = 0; i < src.size(); i++) {
+            var p = src[i];
+            var j = out.size();
+            out.add(p);
+            while (j > 0 && out[j - 1].dist < p.dist) {
+                out[j] = out[j - 1];
+                j -= 1;
+            }
+            out[j] = p;
+        }
+        return out;
+    }
+
+    // Spitters' blobs flying from their mouth at the player, at the end of their wind-up.
+    private function _drawSpits(dc as Dc, model as GameModel, heading as Float) as Void {
+        if (_frozen) {
+            return;
+        }
+        var start = 1.0 - Config.SPIT_FLIGHT / Config.SPIT_WINDUP;
+        var zombies = model.zombies;
+        for (var i = 0; i < zombies.size(); i++) {
+            var z = zombies[i];
+            var wu = z.windup();
+            if (wu <= start) {
+                continue;
+            }
+            var p = (wu - start) / (1.0 - start);
+            var h = bodyHeight(z.dist, ZombieKind.scale(z.kind));
+            var x0 = projectX(MathUtil.wrapDeg(z.bearing - heading));
+            var y0 = groundY(z.dist) - h * 0.85;
+            var x1 = _cx + (x0 - _cx) * 0.3;
+            var y1 = _h * 0.62;
+            var size = MathUtil.lerp(h * 0.05 + 1.0, _s * 0.09, p * p);
+            drawSpit(dc, MathUtil.lerp(x0, x1, p), MathUtil.lerp(y0, y1, p) - MathUtil.sinDeg(p * 180.0) * _h * 0.06, size);
         }
     }
 
@@ -108,7 +182,7 @@ class GameRenderer extends WorldArt {
             return;   // keeps the wave / level messages readable
         }
         var ay = _horizon - _h * 0.03;
-        var onTarget = model.findTarget(model.heading) != null;
+        var onTarget = model.findTarget(model.heading) != null || model.findPickup(model.heading) != null;
         var col = onTarget ? Theme.CROSSHAIR_ON_TARGET : Theme.CROSSHAIR;
         var g = 4.0 * _u;
         var l = 7.0 * _u;
@@ -172,6 +246,17 @@ class GameRenderer extends WorldArt {
             }
         }
 
+        // Crates on the strip
+        var crates = model.pickups;
+        dc.setColor(Theme.PICKUP_DOT, Graphics.COLOR_TRANSPARENT);
+        for (var c = 0; c < crates.size(); c++) {
+            var rel = MathUtil.wrapDeg(crates[c].bearing - heading);
+            if (!crates[c].isCollected() && MathUtil.absF(rel) <= STRIP_HALF_DEG) {
+                var px = _cx + rel * pxPerDeg;
+                dc.fillRectangle(px - 1.5 * _u, zy - 1.5 * _u, 3.0 * _u + 1.0, 3.0 * _u + 1.0);
+            }
+        }
+
         // Center pointer
         dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
         var py = y - 9.0 * _u;
@@ -180,6 +265,7 @@ class GameRenderer extends WorldArt {
         // Wave / level label
         var waveLabel = (model.isCampaign() ? _txtLevel : _txtWave) + " " + model.wave.toString();
         _stripText(dc, _cx, _h * 0.205, waveLabel, Theme.WAVE_LABEL);
+        _labelHalfW = dc.getTextWidthInPixels(waveLabel, Graphics.FONT_XTINY) / 2.0;
     }
 
     private function _arcRadius() as Float {
@@ -219,7 +305,8 @@ class GameRenderer extends WorldArt {
         dc.drawArc(_cx, _cy, r, Graphics.ARC_COUNTER_CLOCKWISE, 320, 40);
         if (frac > 0.02) {
             var end = MathUtil.norm360(320.0 + 80.0 * frac);
-            dc.setColor(frac >= 1.0 ? Theme.RELOAD_READY : Theme.RELOAD, Graphics.COLOR_TRANSPARENT);
+            var col = model.rapidTime > 0.0 ? Theme.RAPID : Theme.RELOAD;
+            dc.setColor(frac >= 1.0 ? Theme.RELOAD_READY : col, Graphics.COLOR_TRANSPARENT);
             dc.drawArc(_cx, _cy, r, Graphics.ARC_COUNTER_CLOCKWISE, 320, end);
         }
     }
@@ -255,6 +342,19 @@ class GameRenderer extends WorldArt {
             dc.setColor(z.dist < Config.DANGER_DIST ? COL_RED : COL_ORANGE, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(rx + MathUtil.sinDeg(rel) * rr, ry - MathUtil.cosDeg(rel) * rr, dot < 1.5 ? 1.5 : dot);
         }
+        // Crates
+        var crates = model.pickups;
+        dc.setColor(Theme.PICKUP_DOT, Graphics.COLOR_TRANSPARENT);
+        for (var c = 0; c < crates.size(); c++) {
+            var p = crates[c];
+            if (p.isCollected()) {
+                continue;
+            }
+            var rel = MathUtil.wrapDeg(p.bearing - heading);
+            var rr = r * MathUtil.clampF(p.dist / maxDist, 0.0, 1.0);
+            var d = 1.5 * _u + 0.5;
+            dc.fillRectangle(rx + MathUtil.sinDeg(rel) * rr - d, ry - MathUtil.cosDeg(rel) * rr - d, d * 2.0, d * 2.0);
+        }
         // Player
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(rx, ry, 1.5 * _u < 1.0 ? 1.0 : 1.5 * _u);
@@ -269,6 +369,110 @@ class GameRenderer extends WorldArt {
         if (mul > 1) {
             drawOutlined(dc, x, y + dc.getFontHeight(Graphics.FONT_TINY) * 0.8, Graphics.FONT_XTINY,
                 "x" + mul.toString(), COL_YELLOW, just);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Adventure HUD
+    // ------------------------------------------------------------------
+
+    // The power slot, left of the level label: the stored power blinks, ready to be fired; a running
+    // power shows its remaining time as an arc around the slot.
+    private function _drawPowerBadge(dc as Dc, model as GameModel) as Void {
+        var r = _s * 0.052;
+        var bx = _cx - _labelHalfW - 8.0 * _u - r;
+        if (bx > _w * 0.25) {
+            bx = _w * 0.25;
+        }
+        var by = _h * 0.215;
+        var stored = model.power != PickupKind.NONE;
+        dc.setColor(Theme.BADGE_BG, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(bx, by, r);
+        dc.setPenWidth(_pen(1.5));
+        if (stored) {
+            var blink = ((model.time * 3.0).toNumber() % 2) == 0;
+            dc.setColor(blink ? Theme.BADGE_READY : Theme.BADGE_RING, Graphics.COLOR_TRANSPARENT);
+            dc.drawCircle(bx, by, r);
+            drawPowerIcon(dc, bx, by, r * 0.62, model.power);
+        } else {
+            dc.setColor(Theme.BADGE_EMPTY, Graphics.COLOR_TRANSPARENT);
+            dc.drawCircle(bx, by, r);
+        }
+        var frac = model.activePowerFraction();
+        if (frac > 0.0) {
+            if (!stored) {
+                drawPowerIcon(dc, bx, by, r * 0.62, model.lastPower);
+            }
+            dc.setColor(Theme.BADGE_ACTIVE, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(_pen(2.5));
+            var end = MathUtil.norm360(90.0 - 359.0 * frac);
+            dc.drawArc(bx, by, r + 3.0 * _u, Graphics.ARC_CLOCKWISE, 90, end);
+        }
+    }
+
+    // The player's scrap (candies), right of the level label.
+    private function _drawScrap(dc as Dc, model as GameModel) as Void {
+        var font = Graphics.FONT_XTINY;
+        var text = model.scrap.toString();
+        var ir = _s * 0.026;
+        var gap = 3.0 * _u;
+        var tw = dc.getTextWidthInPixels(text, font);
+        var x0 = _w * 0.75 - (ir * 2.0 + gap + tw) / 2.0;
+        if (x0 < _cx + _labelHalfW + 8.0 * _u) {
+            x0 = _cx + _labelHalfW + 8.0 * _u;
+        }
+        var y = _h * 0.215;
+        drawPowerIcon(dc, x0 + ir, y, ir, PickupKind.SCRAP);
+        drawOutlined(dc, x0 + ir * 2.0 + gap, y, font, text, model.pickupFlash > 0.0 ? COL_WHITE : Theme.SCRAP,
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // Bomb blast, shield ring.
+    private function _drawPowerEffects(dc as Dc, model as GameModel) as Void {
+        if (model.bombFlash > 0.0) {
+            var k = 1.0 - model.bombFlash / Config.BOMB_FLASH_TIME;
+            dc.setColor(Theme.BOMB, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(_penPx(_s * 0.07 * (1.0 - k) + 2.0));
+            dc.drawCircle(_cx, _horizon, _s * (0.1 + 0.6 * k));
+            if (k < 0.3) {
+                dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(_cx, _horizon, _s * 0.25 * (1.0 - k / 0.3));
+            }
+        }
+        var st = model.shieldTime;
+        if (st > 0.0 && (st > 2.0 || ((st * 6.0).toNumber() % 2) == 0)) {
+            var pen = _pen(3.0);
+            dc.setColor(Theme.SHIELD, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(pen);
+            if (_round) {
+                dc.drawCircle(_cx, _cy, _s / 2.0 - pen / 2.0 - _arcPen() - 2.0 * _u);
+            } else {
+                dc.drawRectangle(pen / 2 + _arcPen(), pen / 2 + _arcPen(), _w - pen - 2 * _arcPen(), _h - pen - 2 * _arcPen());
+            }
+        }
+    }
+
+    // The radio line, typed out under the level label.
+    private function _drawRadio(dc as Dc, model as GameModel, compass as HeadingProvider) as Void {
+        if (model.radio < 0 || model.state != Config.STATE_PLAYING) {
+            return;
+        }
+        var font = Graphics.FONT_XTINY;
+        var lineH = dc.getFontHeight(font);
+        if (model.radio != _radioId) {
+            _radioId = model.radio;
+            var text = Story.radioText(_radioId, compass.manual);
+            _radioLines = text != null ? TextFit.lines(text, font, _w * 0.8, lineH * 2.7) : [] as Array<String>;
+        }
+        var left = (model.radioTime * 32.0).toNumber();
+        var y = _h * 0.345 - _radioLines.size() * lineH / 2.0;
+        for (var i = 0; i < _radioLines.size() && left > 0; i++) {
+            var line = _radioLines[i];
+            var part = left >= line.length() ? line : line.substring(0, left) as String;
+            drawOutlined(dc, _cx - dc.getTextWidthInPixels(line, font) / 2.0, y, font, part, Theme.RADIO,
+                Graphics.TEXT_JUSTIFY_LEFT);
+            left -= line.length();
+            y += lineH;
         }
     }
 
@@ -352,6 +556,13 @@ class GameRenderer extends WorldArt {
                 subCol = Theme.BOSS_WARNING;
             } else if (model.wave == model.startWave) {
                 sub = compass.manual ? _txtManualHint : _txtTurnToAim;
+            } else if (model.isCampaign()) {
+                if (_worldNameOf != model.world) {
+                    _worldNameOf = model.world;
+                    _txtWorld = Story.worldName(model.world);
+                }
+                sub = _txtWorld;
+                subCol = Theme.WAVE_LABEL;
             }
             if (sub != null) {
                 drawOutlined(dc, _cx, subY, subFont, sub, subCol, just);
