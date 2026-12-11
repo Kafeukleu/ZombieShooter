@@ -2,3 +2,19 @@
 # The cute flavor, Lick Attack!, is built from cute/monkey.jungle.
 project.manifest = manifest.xml
 base.sourcePath = source;source-zombie
+
+# Drag events arrived with Connect IQ 3.3. On the watches with a 3.1 or 3.2 firmware, leave out
+# GameDelegate.onDrag (:drag): a horizontal swipe turns the view instead. Same list in cute/monkey.jungle.
+d2air.excludeAnnotations = drag
+d2delta.excludeAnnotations = drag
+d2deltapx.excludeAnnotations = drag
+d2deltas.excludeAnnotations = drag
+descentmk1.excludeAnnotations = drag
+fenix5plus.excludeAnnotations = drag
+fenix5splus.excludeAnnotations = drag
+fenix5x.excludeAnnotations = drag
+fenix5xplus.excludeAnnotations = drag
+fr645m.excludeAnnotations = drag
+venud.excludeAnnotations = drag
+vivoactive3m.excludeAnnotations = drag
+vivoactive3mlte.excludeAnnotations = drag

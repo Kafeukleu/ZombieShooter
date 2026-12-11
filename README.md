@@ -155,9 +155,11 @@ Dans la liste des glances (à côté du cadran), le jeu affiche le meilleur scor
 d'Aventure en cours (pas le record du mode toilettes). Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
 les libellés raccourcissent (« Survie », « Niveau 3/12 », « ZOMBIE SHOOTER »).
 
-Les montres dont le système est antérieur à Connect IQ 4 (Fenix 6, Forerunner 745 / 945, Venu,
-Vivoactive 4) n'ont pas de glance pour les applications : le jeu s'y lance seulement depuis la liste des
-applications. Dans le simulateur, **Settings → Glance Launch Mode** choisit entre le glance et le jeu.
+Les montres dont le système est antérieur à Connect IQ 4 (fēnix 5X / 5 Plus / 6, Forerunner 245 Music /
+645 Music / 745 / 945, Venu, Venu Sq Music, vívoactive 3 Music / 4, D2 Air / Delta, Descent Mk1 / Mk2,
+MARQ de première génération, Legacy Hero / Saga) n'ont pas de glance pour les applications : le jeu s'y
+lance seulement depuis la liste des applications. Dans le simulateur, **Settings → Glance Launch Mode**
+choisit entre le glance et le jeu.
 
 ## Avis sur le store
 
@@ -184,7 +186,12 @@ mode dans **Options → Contrôle manuel**. Le simulateur, lui, donne un cap fix
 activer cette option pour pouvoir tourner.
 
 En mode manuel, la visée est plus tolérante (`MANUAL_AIM_ASSIST_DEG`, 10°) : avec des pas de 20°, une des
-positions vise toujours le zombie. Sur écran tactile, le paysage suit le doigt.
+positions vise toujours le zombie. Sur écran tactile, le paysage suit le doigt. Le glisser est
+arrivé avec Connect IQ 3.3 : sur les montres dont un firmware est resté en 3.1 ou 3.2 (écrans tactiles :
+D2 Air, Venu Mercedes-Benz, vívoactive 3 Music / Music LTE), un balayage vers la gauche ou la droite
+tourne la vue de 20°. `GameDelegate.onDrag` porte l'annotation `(:drag)`, que les lignes de ces montres
+dans `monkey.jungle` et `cute/monkey.jungle` écartent (leur liste y est complète, avec celles sans écran
+tactile).
 
 La fréquence de mise à jour du cap dépend du modèle de montre. Les réglages sont dans `source/Config.mc` :
 
@@ -225,10 +232,32 @@ consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MI
 
 ## Montres prises en charge
 
-Fenix 6 Pro, Fenix 7 / 7 Pro, Fenix 8, Fenix E, Epix 2 / Pro, Forerunner 165, 255, 265, 745, 945,
-955, 965, Venu 2 / 2 Plus / 3 / Sq 2, Vivoactive 4 / 5. La liste exacte est dans `manifest.xml`. Les
-montres à écran monochrome (Instinct…) ne sont pas prises en charge. Sur les montres sans boussole, le
-jeu passe en mode manuel.
+Les montres à écran couleur dont le système est en Connect IQ 3.1 ou plus (`minApiLevel`) et qui laissent
+au moins 512 Ko de mémoire aux applications, soit 110 produits du SDK :
+
+- **Forerunner** : 70, 165, 170, 245 Music, 255, 265, 570, 645 Music, 745, 945 / LTE, 955, 965, 970 ;
+- **Venu, vívoactive** : Venu, Venu Mercedes-Benz, Venu 2 / 2 Plus / 2S, 3 / 3S, 4, Sq Music, Sq 2, X1 ;
+  vívoactive 3 Music / Music LTE, 4 / 4S, 5, 6 ;
+- **fēnix, epix, Enduro** : fēnix 5X, 5 Plus / 5S Plus / 5X Plus, 6 Pro, 7 / 7 Pro, 8, 9, E ; epix 2 /
+  Pro ; Enduro 3, 4 ;
+- **Instinct 3 AMOLED** ;
+- **Descent, Approach, D2, MARQ** : Descent Mk1, Mk2, Mk3, G2 ; Approach S50, S70, S72 ; D2 Delta /
+  Delta S / Delta PX, Air, Air X10, Mach 1, Mach 2 ; MARQ des trois générations ;
+- **Legacy Hero, Legacy Saga** : Captain Marvel, First Avenger, Darth Vader, Rey.
+
+La liste exacte est dans `manifest.xml`, la même que dans `cute/manifest.xml`. Sur les montres sans
+boussole, le jeu passe en mode manuel. Ne sont pas prises en charge :
+
+- les écrans monochromes (Instinct 2, Instinct 3 Solar, Instinct E, Descent G1…) ;
+- l'Instinct Crossover AMOLED : ses aiguilles physiques se rangent à l'horizontale au milieu de l'écran,
+  sur le réticule et l'horizon ;
+- les montres qui ne laissent que 128 Ko aux applications (fēnix 6 / 6S sans « Pro », Forerunner 245 et
+  645 sans « Music », Forerunner 55, Venu Sq, vívoactive 3, Enduro) : le jeu y démarre, mais occupe déjà
+  environ 100 Ko à la première vague (mesuré dans le simulateur du fēnix 6), trop près de la limite pour
+  les vagues chargées et l'Aventure ;
+- les montres restées en Connect IQ 3.0 ou avant (Approach S62, D2 Charlie, Forerunner 230 / 235…) :
+  il leur manque `Graphics.fitTextToArea`, qui met en page les textes ;
+- les compteurs vélo Edge et les GPS de randonnée.
 
 ## Compiler et installer
 
@@ -240,7 +269,8 @@ montres et le simulateur. Il :
 
 1. compile un `.prg` pour chaque montre du manifest, ainsi que le paquet `.iq`, pour les deux jeux, dans
    deux tâches en parallèle ;
-2. lance les tests unitaires (`source/test/`) dans le simulateur ;
+2. lance les tests unitaires (`source/test/`) dans le simulateur, sur une fēnix 7 et sur une fēnix 5X (le
+   plus ancien système pris en charge, Connect IQ 3.1) ;
 3. publie les fichiers dans les artefacts **ZombieShooterFPS** et **LickAttack** de l'exécution.
 
 Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour

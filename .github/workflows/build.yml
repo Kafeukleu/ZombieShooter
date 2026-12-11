@@ -59,20 +59,25 @@ jobs:
           if-no-files-found: error
 
   test:
-    name: Unit tests in the simulator
+    # A recent watch, and the oldest system supported (fēnix 5X, Connect IQ 3.1: no drag events, no glance).
+    name: Unit tests in the simulator (${{ matrix.device }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [fenix7, fenix5x]
     steps:
       - uses: actions/checkout@v5
 
       - name: Pull the Connect IQ SDK image
         run: docker pull "$CIQ_IMAGE"
 
-      - name: Run the unit tests (fenix7)
+      - name: Run the unit tests (${{ matrix.device }})
         run: |
           set -o pipefail
-          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app "$CIQ_IMAGE" fenix7 2>&1 | tee test.log
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app "$CIQ_IMAGE" ${{ matrix.device }} 2>&1 | tee test.log
 
       - name: Report test results
         if: always()
-        run: bash ci/annotate.sh test.log "Unit tests"
+        run: bash ci/annotate.sh test.log "Unit tests (${{ matrix.device }})"
