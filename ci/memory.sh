@@ -12,8 +12,10 @@ set -u
 cd /app
 
 BALLAST_KB="${BALLAST_KB:-12}"
+# The 128 KB watches of manifest.xml: keep this list in step with it.
 devices="${DEVICES:-fenix6 fenix6s enduro fr245 venusq}"
-# Lick Attack! needs more memory than these watches give (less than 8 KB to spare): zombie only by default.
+# Lick Attack! needs more memory than these watches give (less than 8 KB to spare) and leaves them out of
+# cute/manifest.xml: zombie only by default.
 flavors="${FLAVORS:-zombie}"
 
 openssl genrsa -out /tmp/key.pem 4096 2> /dev/null

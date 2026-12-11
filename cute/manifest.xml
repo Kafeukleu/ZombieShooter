@@ -102,6 +102,8 @@
             <iq:product id="vivoactive4s"/>
             <iq:product id="vivoactive5"/>
             <iq:product id="vivoactive6"/>
+        <!-- Not the 128 KB watches that Zombie Shooter FPS adds (enduro, fenix6, fenix6s, fr245, venusq):
+             this game's larger art leaves too little memory there (ci/memory.sh with FLAVORS=cute). -->
         <!-- Held back: the fēnix 5 hardware generation (2017-2018), older than any watch supported before and
              untested on a real watch (the simulator checks memory, not speed). They build and run in the
              simulator: to add one, list it here (fenix5x, d2delta, d2deltapx, d2deltas, descentmk1 and

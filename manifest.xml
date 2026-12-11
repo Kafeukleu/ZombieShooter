@@ -17,13 +17,16 @@
             <iq:product id="descentmk2s"/>
             <iq:product id="descentmk343mm"/>
             <iq:product id="descentmk351mm"/>
+            <iq:product id="enduro"/>
             <iq:product id="enduro3"/>
             <iq:product id="enduro4"/>
             <iq:product id="epix2"/>
             <iq:product id="epix2pro42mm"/>
             <iq:product id="epix2pro47mm"/>
             <iq:product id="epix2pro51mm"/>
+            <iq:product id="fenix6"/>
             <iq:product id="fenix6pro"/>
+            <iq:product id="fenix6s"/>
             <iq:product id="fenix6spro"/>
             <iq:product id="fenix6xpro"/>
             <iq:product id="fenix7"/>
@@ -51,6 +54,7 @@
             <iq:product id="fr165m"/>
             <iq:product id="fr170"/>
             <iq:product id="fr170m"/>
+            <iq:product id="fr245"/>
             <iq:product id="fr245m"/>
             <iq:product id="fr255"/>
             <iq:product id="fr255m"/>
@@ -93,6 +97,7 @@
             <iq:product id="venu441mm"/>
             <iq:product id="venu445mm"/>
             <iq:product id="venud"/>
+            <iq:product id="venusq"/>
             <iq:product id="venusq2"/>
             <iq:product id="venusq2m"/>
             <iq:product id="venusqm"/>
@@ -101,11 +106,18 @@
             <iq:product id="vivoactive4s"/>
             <iq:product id="vivoactive5"/>
             <iq:product id="vivoactive6"/>
+        <!-- enduro, fenix6, fenix6s, fr245 and venusq have 128 KB for the app (124 KB usable in the
+             simulator): this game uses up to about 104 KB there (release build, wave 20), checked in CI by
+             ci/memory.sh. Lick Attack! needs about 11 KB more and leaves them out (cute/manifest.xml). -->
         <!-- Held back: the fēnix 5 hardware generation (2017-2018), older than any watch supported before and
              untested on a real watch (the simulator checks memory, not speed). They build and run in the
              simulator: to add one, list it here (fenix5x, d2delta, d2deltapx, d2deltas, descentmk1 and
              vivoactive3mlte also need minApiLevel="3.1.0"): fenix5plus, fenix5splus, fenix5xplus, fenix5x,
-             d2delta, d2deltapx, d2deltas, descentmk1, fr645m, vivoactive3m, vivoactive3mlte. -->
+             d2delta, d2deltapx, d2deltas, descentmk1, fr645m, vivoactive3m, vivoactive3mlte. The 128 KB
+             watches of that generation pass the memory check (ci/memory.sh) but are held back too:
+             fenix5, fenix5s, fenixchronos, fr645, fr935 (Connect IQ 3.1: minApiLevel="3.1.0" and a
+             drag line in the jungles, as in ci/memory/memory.jungle); not vivoactive3, which also has a
+             3.0 firmware (no fitTextToArea). Not the Forerunner 55 either: its display has 16 colours. -->
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="Sensor"/>

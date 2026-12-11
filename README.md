@@ -155,8 +155,9 @@ Dans la liste des glances (à côté du cadran), le jeu affiche le meilleur scor
 d'Aventure en cours (pas le record du mode toilettes). Ajoute-le depuis les réglages des glances de la montre. Sur les montres étroites,
 les libellés raccourcissent (« Survie », « Niveau 3/12 », « ZOMBIE SHOOTER »).
 
-Les montres dont le système est antérieur à Connect IQ 4 (fēnix 6, Forerunner 245 Music / 745 / 945,
-Venu, Venu Sq Music, vívoactive 4, D2 Air, Descent Mk2, MARQ de première génération, Legacy Hero / Saga) n'ont pas de glance pour les applications : le jeu s'y
+Les montres dont le système est antérieur à Connect IQ 4 (fēnix 6, Enduro de première génération,
+Forerunner 245 / 745 / 945, Venu, Venu Sq / Sq Music, vívoactive 4, D2 Air, Descent Mk2, MARQ de première
+génération, Legacy Hero / Saga) n'ont pas de glance pour les applications : le jeu s'y
 lance seulement depuis la liste des applications. Dans le simulateur, **Settings → Glance Launch Mode**
 choisit entre le glance et le jeu.
 
@@ -231,31 +232,40 @@ consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MI
 ## Montres prises en charge
 
 Les montres à écran couleur sorties depuis 2019, dont le système est en Connect IQ 3.2 ou plus
-(`minApiLevel`) et qui laissent au moins 512 Ko de mémoire aux applications, soit 99 produits du SDK :
+(`minApiLevel`), soit 104 produits du SDK pour Zombie Shooter FPS :
 
-- **Forerunner** : 70, 165, 170, 245 Music, 255, 265, 570, 745, 945 / LTE, 955, 965, 970 ;
-- **Venu, vívoactive** : Venu, Venu Mercedes-Benz, Venu 2 / 2 Plus / 2S, 3 / 3S, 4, Sq Music, Sq 2, X1 ;
-  vívoactive 4 / 4S, 5, 6 ;
-- **fēnix, epix, Enduro** : fēnix 6 Pro, 7 / 7 Pro, 8, 9, E ; epix 2 / Pro ; Enduro 3, 4 ;
+- **Forerunner** : 70, 165, 170, 245 / 245 Music, 255, 265, 570, 745, 945 / LTE, 955, 965, 970 ;
+- **Venu, vívoactive** : Venu, Venu Mercedes-Benz, Venu 2 / 2 Plus / 2S, 3 / 3S, 4, Sq / Sq Music, Sq 2,
+  X1 ; vívoactive 4 / 4S, 5, 6 ;
+- **fēnix, epix, Enduro** : fēnix 6 / 6S / 6 Pro, 7 / 7 Pro, 8, 9, E ; epix 2 / Pro ; Enduro, Enduro 3, 4 ;
 - **Instinct 3 AMOLED** ;
 - **Descent, Approach, D2, MARQ** : Descent Mk2, Mk3, G2 ; Approach S50, S70, S72 ; D2 Air, Air X10,
   Mach 1, Mach 2 ; MARQ des trois générations ;
 - **Legacy Hero, Legacy Saga** : Captain Marvel, First Avenger, Darth Vader, Rey.
 
-La liste exacte est dans `manifest.xml`, la même que dans `cute/manifest.xml`. Sur les montres sans
-boussole, le jeu passe en mode manuel. Ne sont pas prises en charge :
+La liste exacte est dans `manifest.xml`. Sur les montres sans boussole, le jeu passe en mode manuel.
+
+Cinq de ces montres ne laissent que 128 Ko de mémoire aux applications : fēnix 6 et 6S sans « Pro »,
+Enduro de première génération, Forerunner 245 sans « Music » et Venu Sq sans « Music » (les autres en
+laissent au moins 512). Le simulateur y donne 124 Ko au jeu, et Zombie Shooter FPS en occupe au plus
+104 environ (vague 20 de Survie, version release comme celle du store) : il passe encore avec 16 Ko tenus
+de côté sur la fēnix 6. Le contrôle de mémoire de la CI (`ci/memory.sh`) rejoue sur les cinq montres les
+moments les plus lourds du jeu en gardant 12 Ko de côté, et échoue si la mémoire manque.
+Lick Attack!, dont les décors sont plus lourds, occupe 11 Ko de plus et n'y garde pas 8 Ko de marge :
+`cute/manifest.xml` reprend la même liste sans ces cinq montres, soit 99 produits. Les `.prg` de la CI,
+compilés sans `-r`, occupent environ 8 Ko de plus que la version du store.
+
+Ne sont pas prises en charge :
 
 - les écrans monochromes (Instinct 2, Instinct 3 Solar, Instinct E, Descent G1…) ;
 - l'Instinct Crossover AMOLED : ses aiguilles physiques se rangent à l'horizontale au milieu de l'écran,
   sur le réticule et l'horizon ;
-- les montres qui ne laissent que 128 Ko aux applications (fēnix 6 / 6S sans « Pro », Forerunner 245 et
-  645 sans « Music », Forerunner 55, Venu Sq, vívoactive 3, Enduro) : le jeu y démarre, mais occupe déjà
-  environ 100 Ko à la première vague (mesuré dans le simulateur du fēnix 6), trop près de la limite pour
-  les vagues chargées et l'Aventure ;
-- la génération de la fēnix 5 (2017-2018 : fēnix 5X / 5 Plus, Forerunner 645 Music, vívoactive 3 Music,
-  D2 Delta, Descent Mk1) : le jeu s'y compile et tourne dans le simulateur, mais le simulateur ne dit pas
-  s'il reste fluide sur ce matériel plus ancien. Elles attendent un essai sur une vraie montre ; la liste
-  est en commentaire dans `manifest.xml` ;
+- la génération de la fēnix 5 (2017-2018 : fēnix 5 / 5S / 5X / 5 Plus, fēnix Chronos, Forerunner 645 /
+  645 Music, 935, vívoactive 3 / 3 Music, D2 Delta, Descent Mk1) : le jeu s'y compile et tourne dans le
+  simulateur, y compris en mémoire sur celles qui n'ont que 128 Ko, mais le simulateur ne dit pas s'il
+  reste fluide sur ce matériel plus ancien. Elles attendent un essai sur une vraie montre ; la liste est
+  en commentaire dans `manifest.xml` ;
+- la Forerunner 55 : son écran n'affiche que 16 couleurs ;
 - les montres restées en Connect IQ 3.0 ou avant (Approach S62, D2 Charlie, Forerunner 230 / 235…) :
   il leur manque `Graphics.fitTextToArea`, qui met en page les textes ;
 - les compteurs vélo Edge et les GPS de randonnée.
@@ -272,7 +282,10 @@ montres et le simulateur. Il :
    deux tâches en parallèle ;
 2. lance les tests unitaires (`source/test/`) dans le simulateur, sur une fēnix 7 et sur une D2 Air (le
    plus ancien système pris en charge, Connect IQ 3.2) ;
-3. publie les fichiers dans les artefacts **ZombieShooterFPS** et **LickAttack** de l'exécution.
+3. contrôle la mémoire sur les cinq montres à 128 Ko (`ci/memory.sh`, voir « Montres prises en
+   charge ») : un pilote automatique (`ci/memory`) y joue les vagues 20 de Survie et du mode toilettes,
+   des niveaux d'Aventure, l'histoire, l'atelier, la pause et l'écran de fin, avec 12 Ko tenus de côté ;
+4. publie les fichiers dans les artefacts **ZombieShooterFPS** et **LickAttack** de l'exécution.
 
 Ces fichiers sont signés avec une clé jetable : ils suffisent pour installer le jeu à la main, pas pour
 le Connect IQ Store.
