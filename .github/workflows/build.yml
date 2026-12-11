@@ -59,14 +59,14 @@ jobs:
           if-no-files-found: error
 
   test:
-    # A recent watch, and the oldest system supported (fēnix 5X, Connect IQ 3.1: no drag events, no glance).
+    # A recent watch, and the oldest system supported (D2 Air, Connect IQ 3.2: no drag events, no glance).
     name: Unit tests in the simulator (${{ matrix.device }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        device: [fenix7, fenix5x]
+        device: [fenix7, d2air]
     steps:
       - uses: actions/checkout@v5
 
@@ -81,3 +81,25 @@ jobs:
       - name: Report test results
         if: always()
         run: bash ci/annotate.sh test.log "Unit tests (${{ matrix.device }})"
+
+  memory:
+    # The watches that give apps only 128 KB (fēnix 6, Forerunner 245, Venu Sq...): the game's heaviest
+    # moments must still run with 12 KB held back (ci/memory.sh). Zombie Shooter FPS only: Lick Attack! needs
+    # more memory and is not on these watches.
+    name: Memory check on the 128 KB watches
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pull the Connect IQ SDK image
+        run: docker pull "$CIQ_IMAGE"
+
+      - name: Play the heaviest moments with 12 KB held back
+        run: |
+          set -o pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/app" -w /app --entrypoint /bin/bash "$CIQ_IMAGE" /app/ci/memory.sh 2>&1 | tee memory.log
+
+      - name: Report
+        if: always()
+        run: bash ci/annotate.sh memory.log "Memory check"

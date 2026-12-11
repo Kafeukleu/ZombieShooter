@@ -1,0 +1,12 @@
+# Memory check build of Lick Attack! (ci/memory.sh): same as memory.jungle with the cute art and strings.
+project.manifest = manifest.xml
+base.sourcePath = ../../source;../../cute/source;source;gen
+base.resourcePath = ../../cute/resources/drawables;../../cute/resources-fre
+
+# No drag events before Connect IQ 3.3 (see ../../monkey.jungle).
+fenix5.excludeAnnotations = drag
+fenix5s.excludeAnnotations = drag
+fenixchronos.excludeAnnotations = drag
+fr645.excludeAnnotations = drag
+fr935.excludeAnnotations = drag
+vivoactive3.excludeAnnotations = drag

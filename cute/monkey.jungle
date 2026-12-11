@@ -4,7 +4,9 @@ project.manifest = manifest.xml
 base.sourcePath = ../source;source
 
 # Drag events arrived with Connect IQ 3.3. On the watches with a 3.1 or 3.2 firmware, leave out
-# GameDelegate.onDrag (:drag): a horizontal swipe turns the view instead. Same list in ../monkey.jungle.
+# GameDelegate.onDrag (:drag): a horizontal swipe turns the view instead. The fēnix 5 generation watches
+# below are held back in the manifest; their lines stay ready for when they are added.
+# Same list in ../monkey.jungle.
 d2air.excludeAnnotations = drag
 d2delta.excludeAnnotations = drag
 d2deltapx.excludeAnnotations = drag
