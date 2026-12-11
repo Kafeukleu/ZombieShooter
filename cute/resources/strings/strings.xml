@@ -67,5 +67,5 @@
     <string id="UpgPierce">Piercing hearts</string>
     <string id="UpgSpread">Heart fan</string>
     <string id="UpgArmor">Cuddle coat</string>
-    <string id="ConfirmNewCampaign">Start over? Candies and upgrades will be lost.</string>
+    <string id="ConfirmNewCampaign">Lose candies and upgrades?</string>
 </strings>

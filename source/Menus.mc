@@ -38,11 +38,13 @@ module Nav {
     }
 
     function pushMainMenu() as Void {
-        WatchUi.pushView(buildMainMenu(), new MainMenuDelegate(), WatchUi.SLIDE_UP);
+        var menu = buildMainMenu();
+        WatchUi.pushView(menu, new MainMenuDelegate(menu), WatchUi.SLIDE_UP);
     }
 
     function switchToMainMenu() as Void {
-        WatchUi.switchToView(buildMainMenu(), new MainMenuDelegate(), WatchUi.SLIDE_DOWN);
+        var menu = buildMainMenu();
+        WatchUi.switchToView(menu, new MainMenuDelegate(menu), WatchUi.SLIDE_DOWN);
     }
 
     function buildMainMenu() as WatchUi.Menu2 {
@@ -58,8 +60,7 @@ module Nav {
         // Adventure, with the progress, its workshop and a fresh start
         menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), Prefs.campaignProgressText(), :campaign, null));
         if (Prefs.hasCampaignProgress()) {
-            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Workshop),
-                str(Rez.Strings.ScrapPrefix) + " " + Prefs.scrap().toString(), :workshop, null));
+            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Workshop), Workshop.title(), :workshop, null));
             menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.NewCampaign), null, :newCampaign, null));
         }
 
@@ -100,8 +101,21 @@ module Nav {
 }
 
 class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
-    function initialize() {
+    private var _menu as WatchUi.Menu2;
+
+    function initialize(menu as WatchUi.Menu2) {
         Menu2InputDelegate.initialize();
+        _menu = menu;
+    }
+
+    // Back from the workshop: the scrap under "Workshop" changes with what was bought.
+    function onShopClosed() as Void {
+        var index = _menu.findItemById(:workshop);
+        var item = index >= 0 ? _menu.getItem(index) : null;
+        if (item != null) {
+            item.setSubLabel(Workshop.title());
+            _menu.updateItem(item, index);
+        }
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
@@ -113,7 +127,9 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :campaign) {
             Nav.startCampaign();
         } else if (id == :workshop) {
-            new AdventureFlow(FlowMode.SHOP, Prefs.campaignLevel(), null).start();
+            var flow = new AdventureFlow(FlowMode.SHOP, Prefs.campaignLevel(), null);
+            flow.onShopClosed = method(:onShopClosed);
+            flow.start();
         } else if (id == :newCampaign) {
             // Scrap and upgrades are lost: ask first.
             WatchUi.pushView(new WatchUi.Confirmation(Nav.str(Rez.Strings.ConfirmNewCampaign)),

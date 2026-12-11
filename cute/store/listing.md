@@ -30,23 +30,26 @@ The view follows you all the way round. The compass strip at the top shows where
 WATCH YOUR BACK
 The radar shows every animal around you, and red arrows on the edges of the screen warn you when one gets close out of sight. Turn the way the arrow points, or you get licked.
 
-FOUR KINDS OF ANIMALS
+SEVEN KINDS OF ANIMALS
 - Kittens: slow, one heart.
 - Puppies: twice as fast.
 - Bear cubs: three hearts, and they lick twice as hard.
-- The giant cat: eight hearts.
-A row of little hearts above the bear cubs and the giant cat fills up as you send them love.
+- In the Adventure: crabs (small and quick), penguins (they throw snowballs from afar), fluffy sheep (poof! when they reach you; won over, they spread the love around them), and a big boss at the end of each world: Big Tomcat, the King Crab, the Yeti Cat and the Cat King.
+A row of little hearts above the tougher animals fills up as you send them love.
 
 THREE WAYS TO PLAY
 - Survival: endless waves, with more animals, faster and harder to win over each time. Your best score and best wave are saved.
 - Toilet mode: Survival for when you are sitting down. The animals only come from the front, on 160°. It keeps its own record.
-- Campaign: 10 levels, with the giant cat at the end. Your progress is saved: carry on from the last level you reached.
+- Adventure: 12 levels in 4 worlds (the meadow, the beach, the snowy peak, Candy land), a big boss at the end of each, and a story told between levels with Granny Owl. Your progress is saved: carry on from the last level you reached.
+
+GIFTS, POWERS AND THE CANDY SHOP
+In the Adventure, send a heart to the gift boxes floating in the air: health, candies, or a power kept for the right moment (a burst of love all around you, an ice lolly that freezes everyone, rapid hearts, a shield). Every animal won over leaves candies: trade them at the candy shop for a quick wand, big or piercing hearts, a heart fan or a cuddle coat.
 
 COMBOS
 Heart after heart without missing or getting licked, your score goes up to 3x.
 
 AT A GLANCE
-Add the game to your glances to see your best Survival score and the Campaign level you are at.
+Add the game to your glances to see your best Survival score and the Adventure level you are at.
 
 NO COMPASS? NO PROBLEM
 Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual control. Watches without a compass switch to it by themselves.
@@ -54,7 +57,8 @@ Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual 
 CONTROLS
 - Aim: turn around
 - Send a heart: START, or tap the screen
-- Pause: BACK (or MENU)
+- Power (Adventure): UP or DOWN, hold UP with manual control, or a long press on touch screens
+- Pause: BACK (or MENU outside the Adventure)
 - Manual control: UP / DOWN, or drag the landscape
 
 The screen stays lit while you play. AMOLED watches turn it off after about a minute to protect the screen: press a button or raise your wrist to light it again.
@@ -76,23 +80,26 @@ La vue te suit sur tout le tour. Le bandeau-boussole en haut indique où tu rega
 SURVEILLE TES ARRIÈRES
 Le radar montre tous les animaux autour de toi, et des flèches rouges sur les bords de l'écran t'avertissent quand l'un d'eux approche hors de ta vue. Tourne-toi du côté de la flèche, sinon tu te fais lécher.
 
-QUATRE SORTES D'ANIMAUX
+SEPT SORTES D'ANIMAUX
 - Les chatons : lents, un cœur.
 - Les chiots : deux fois plus rapides.
 - Les oursons : trois cœurs, et ils lèchent deux fois plus fort.
-- Le chat géant : huit cœurs.
-Une rangée de petits cœurs au-dessus des oursons et du chat géant se remplit à chaque cœur reçu.
+- Dans l'Aventure : les crabes (petits et rapides), les pingouins (ils lancent des boules de neige de loin), les moutons tout doux (pouf ! s'ils t'atteignent ; conquis, ils partagent l'amour autour d'eux), et un grand chef à la fin de chaque monde : Gros Matou, le Roi Crabe, le Chat Yéti et le Roi Chat.
+Une rangée de petits cœurs au-dessus des animaux les plus coriaces se remplit à chaque cœur reçu.
 
 TROIS FAÇONS DE JOUER
 - Survie : des vagues sans fin, avec plus d'animaux, plus rapides et plus durs à conquérir à chaque fois. Ton meilleur score et ta meilleure vague sont enregistrés.
 - Mode toilettes : la Survie quand tu es assis. Les animaux n'arrivent que de face, sur 160°. Il a son propre record.
-- Campagne : 10 niveaux, avec le chat géant à la fin. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+- Aventure : 12 niveaux en 4 mondes (la prairie, la plage, le pic enneigé, le pays des bonbons), un grand chef à la fin de chacun et une histoire racontée entre les niveaux avec Mamie Chouette. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+
+CADEAUX, POUVOIRS ET CONFISERIE
+Dans l'Aventure, envoie un cœur aux cadeaux qui flottent dans les airs : de la vie, des bonbons, ou un pouvoir gardé pour le bon moment (une vague d'amour tout autour de toi, une glace qui gèle tout le monde, des cœurs en rafale, un bouclier). Chaque animal conquis laisse des bonbons : échange-les à la confiserie contre une baguette rapide, des gros cœurs ou des cœurs perçants, un éventail de cœurs ou un manteau câlin.
 
 COMBOS
 Cœur après cœur, sans rater ni te faire lécher, ton score monte jusqu'à x3.
 
 EN UN COUP D'ŒIL
-Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau de Campagne où tu en es.
+Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau d'Aventure où tu en es.
 
 PAS DE BOUSSOLE ? PAS DE PROBLÈME
 Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : Options > Contrôle manuel. Les montres sans boussole y passent toutes seules.
@@ -100,7 +107,8 @@ Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : O
 COMMANDES
 - Viser : tourne-toi
 - Envoyer un cœur : START, ou touche l'écran
-- Pause : RETOUR (ou MENU)
+- Pouvoir (Aventure) : HAUT ou BAS, HAUT maintenu en contrôle manuel, ou un appui long sur les écrans tactiles
+- Pause : RETOUR (ou MENU hors de l'Aventure)
 - Contrôle manuel : HAUT / BAS, ou fais glisser le paysage
 
 L'écran reste allumé pendant la partie. Les montres AMOLED l'éteignent au bout d'environ une minute pour le protéger : appuie sur un bouton ou lève le poignet pour le rallumer.
@@ -116,15 +124,17 @@ First release:
 
 > Version 1.0, the first release:
 > - turn around for real to aim, with the watch's compass;
-> - Survival (endless waves) and Campaign (10 levels and the giant cat);
-> - kittens, puppies, bear cubs and a giant cat, combos up to x3, radar and danger arrows;
+> - Survival (endless waves), Toilet mode (seated, the animals come from the front) and an Adventure (12 levels in 4 worlds, 4 big bosses and a story);
+> - seven kinds of animals, gift boxes, powers and a candy shop to upgrade your wand;
+> - combos up to x3, radar and danger arrows;
 > - your records in a glance;
 > - manual control for watches without a compass.
 
 > Version 1.0, la première :
 > - tourne-toi pour de vrai pour viser, avec la boussole de la montre ;
-> - Survie (vagues sans fin) et Campagne (10 niveaux et le chat géant) ;
-> - chatons, chiots, oursons et un chat géant, combos jusqu'à x3, radar et flèches de danger ;
+> - Survie (vagues sans fin), mode toilettes (assis, les animaux arrivent de face) et une Aventure (12 niveaux en 4 mondes, 4 grands chefs et une histoire) ;
+> - sept sortes d'animaux, des cadeaux, des pouvoirs et une confiserie pour améliorer ta baguette ;
+> - combos jusqu'à x3, radar et flèches de danger ;
 > - tes records dans une glance ;
 > - contrôle manuel pour les montres sans boussole.
 

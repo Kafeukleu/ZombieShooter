@@ -27,23 +27,26 @@ The view follows you all the way round. The compass strip at the top shows where
 WATCH YOUR BACK
 The radar shows every zombie around you, and red arrows on the edges of the screen warn you when one gets close out of sight. Turn the way the arrow points, or it bites.
 
-FOUR KINDS OF ZOMBIES
+SEVEN KINDS OF ZOMBIES
 - Walkers: slow, one bolt.
 - Runners: twice as fast.
 - Brutes: three bolts, and they hit twice as hard.
-- The boss: eight bolts.
+- In the Adventure: crawlers (small and quick), spitters (they spit acid from afar), bloaters (they burst when they reach you; shot, they hurt the zombies around them), and a boss at the end of each world.
 Brutes and bosses stagger back when a bolt hits them.
 
 THREE WAYS TO PLAY
 - Survival: endless waves, more zombies, faster and tougher each time. Your best score and best wave are saved.
 - Toilet mode: Survival for when you are sitting down. The zombies only come from the front, on 160°. It keeps its own record.
-- Campaign: 10 levels, with a boss at the end. Your progress is saved: carry on from the last level you reached.
+- Adventure: 12 levels in 4 worlds (the graveyard, the ruined town, the swamp, the lab), a boss at the end of each, and a story told between levels. Your progress is saved: carry on from the last level you reached.
+
+CRATES, POWERS AND THE WORKSHOP
+In the Adventure, shoot the crates to open them: health, scrap, or a power kept for the right moment (bomb, freeze, rapid fire, shield). Every zombie leaves scrap: spend it in the workshop on a faster reload, heavy or piercing bolts, a spread shot or armor.
 
 COMBOS
 Hit after hit without missing or getting hurt, your score goes up to 3x.
 
 AT A GLANCE
-Add the game to your glances to see your best Survival score and the Campaign level you are at.
+Add the game to your glances to see your best Survival score and the Adventure level you are at.
 
 NO COMPASS? NO PROBLEM
 Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual control. Watches without a compass switch to it by themselves.
@@ -51,7 +54,8 @@ Turn with UP and DOWN, or drag the landscape on touch screens: Options > Manual 
 CONTROLS
 - Aim: turn around
 - Shoot: START, or tap the screen
-- Pause: BACK (or MENU)
+- Power (Adventure): UP or DOWN, hold UP with manual control, or a long press on touch screens
+- Pause: BACK (or MENU outside the Adventure)
 - Manual control: UP / DOWN, or drag the landscape
 
 The screen stays lit while you play. AMOLED watches turn it off after about a minute to protect the screen: press a button or raise your wrist to light it again.
@@ -73,23 +77,26 @@ La vue te suit sur tout le tour. Le bandeau-boussole en haut indique où tu rega
 SURVEILLE TES ARRIÈRES
 Le radar montre tous les zombies autour de toi, et des flèches rouges sur les bords de l'écran t'avertissent quand l'un d'eux approche hors de ta vue. Tourne-toi du côté de la flèche, sinon il mord.
 
-QUATRE SORTES DE ZOMBIES
+SEPT SORTES DE ZOMBIES
 - Les rôdeurs : lents, un carreau.
 - Les coureurs : deux fois plus rapides.
 - Les brutes : trois carreaux, et elles frappent deux fois plus fort.
-- Le boss : huit carreaux.
-Les brutes et le boss reculent sous l'impact.
+- Dans l'Aventure : les rampants (petits et rapides), les cracheurs (ils crachent de l'acide de loin), les gonflés (ils éclatent à ton contact ; abattus, ils blessent les zombies autour), et un boss à la fin de chaque monde.
+Les brutes et les boss reculent sous l'impact.
 
 TROIS FAÇONS DE JOUER
 - Survie : des vagues sans fin, avec plus de zombies, plus rapides et plus coriaces à chaque fois. Ton meilleur score et ta meilleure vague sont enregistrés.
 - Mode toilettes : la Survie quand tu es assis. Les zombies n'arrivent que de face, sur 160°. Il a son propre record.
-- Campagne : 10 niveaux, avec un boss à la fin. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+- Aventure : 12 niveaux en 4 mondes (le cimetière, la ville en ruine, le marais, le labo), un boss à la fin de chacun et une histoire racontée entre les niveaux. Ta progression est enregistrée : tu reprends au dernier niveau atteint.
+
+CAISSES, POUVOIRS ET ATELIER
+Dans l'Aventure, tire sur les caisses pour les ouvrir : du soin, de la ferraille, ou un pouvoir gardé pour le bon moment (bombe, gel, rafale, bouclier). Chaque zombie laisse de la ferraille : dépense-la à l'atelier pour une recharge plus rapide, des carreaux lourds ou perçants, un tir en éventail ou une armure.
 
 COMBOS
 Touche après touche, sans rater ni être blessé, ton score monte jusqu'à x3.
 
 EN UN COUP D'ŒIL
-Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau de Campagne où tu en es.
+Ajoute le jeu à tes glances pour voir ton record de Survie et le niveau d'Aventure où tu en es.
 
 PAS DE BOUSSOLE ? PAS DE PROBLÈME
 Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : Options > Contrôle manuel. Les montres sans boussole y passent toutes seules.
@@ -97,7 +104,8 @@ Tourne avec HAUT et BAS, ou fais glisser le paysage sur les écrans tactiles : O
 COMMANDES
 - Viser : tourne-toi
 - Tirer : START, ou touche l'écran
-- Pause : RETOUR (ou MENU)
+- Pouvoir (Aventure) : HAUT ou BAS, HAUT maintenu en contrôle manuel, ou un appui long sur les écrans tactiles
+- Pause : RETOUR (ou MENU hors de l'Aventure)
 - Contrôle manuel : HAUT / BAS, ou fais glisser le paysage
 
 L'écran reste allumé pendant la partie. Les montres AMOLED l'éteignent au bout d'environ une minute pour le protéger : appuie sur un bouton ou lève le poignet pour le rallumer.
@@ -113,15 +121,17 @@ First release:
 
 > Version 1.0, the first release:
 > - turn around for real to aim, with the watch's compass;
-> - Survival (endless waves) and Campaign (10 levels and a boss);
-> - four kinds of zombies, combos up to x3, radar and danger arrows;
+> - Survival (endless waves), Toilet mode (seated, the zombies come from the front) and an Adventure (12 levels in 4 worlds, 4 bosses and a story);
+> - seven kinds of zombies, crates, powers and a workshop to upgrade your crossbow;
+> - combos up to x3, radar and danger arrows;
 > - your records in a glance;
 > - manual control for watches without a compass.
 
 > Version 1.0, la première :
 > - tourne-toi pour de vrai pour viser, avec la boussole de la montre ;
-> - Survie (vagues sans fin) et Campagne (10 niveaux et un boss) ;
-> - quatre sortes de zombies, combos jusqu'à x3, radar et flèches de danger ;
+> - Survie (vagues sans fin), mode toilettes (assis, les zombies arrivent de face) et une Aventure (12 niveaux en 4 mondes, 4 boss et une histoire) ;
+> - sept sortes de zombies, des caisses, des pouvoirs et un atelier pour améliorer ton arbalète ;
+> - combos jusqu'à x3, radar et flèches de danger ;
 > - tes records dans une glance ;
 > - contrôle manuel pour les montres sans boussole.
 

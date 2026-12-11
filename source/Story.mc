@@ -97,6 +97,8 @@ module Story {
 
 // Story screen: the world turning slowly behind a dark panel, the page typed out letter by letter.
 // START / tap: show the whole page, then the next one. BACK: skip the story. Calls `done` at the end.
+// A page too long for the screen (small screens, big fonts, long translations) is not cut: it goes on
+// on the next screen, with the same page dot.
 class StoryView extends WatchUi.View {
     const TICK_MS = 50;
     const CHARS_PER_S = 38.0;
@@ -108,8 +110,9 @@ class StoryView extends WatchUi.View {
     private var _timer as Timer.Timer;
     private var _page as Number = 0;
     private var _chars as Float = 0.0;
-    private var _total as Number = 0;          // characters of the page
-    private var _lines as Array<String> or Null = null;
+    private var _total as Number = 0;          // characters on the screen
+    private var _screens as Array<Array<String>> or Null = null;   // the page's lines, one array per screen
+    private var _screen as Number = 0;
     private var _heading as Float = 0.0;
     private var _finished as Boolean = false;
 
@@ -139,13 +142,17 @@ class StoryView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
-    // START: the whole page at once, then the next page.
+    // START: the whole screen at once, then the rest of the page, then the next page.
     function advance() as Void {
-        if (_lines != null && _chars < _total) {
+        var screens = _screens;
+        if (screens != null && _chars < _total) {
             _chars = _total.toFloat();
+        } else if (screens != null && _screen + 1 < screens.size()) {
+            _screen += 1;
+            _startScreen(screens[_screen]);
         } else if (_page + 1 < _pages.size()) {
             _page += 1;
-            _lines = null;
+            _screens = null;
             _chars = 0.0;
         } else {
             finish();
@@ -158,6 +165,34 @@ class StoryView extends WatchUi.View {
             _finished = true;
             _timer.stop();
             _done.invoke();
+        }
+    }
+
+    // A page's lines cut into as few screens of at most `perScreen` lines as possible, shared out evenly
+    // (6 lines, 5 a screen: 3 + 3, not 5 + 1). One screen at least.
+    static function splitScreens(lines as Array<String>, perScreen as Number) as Array<Array<String>> {
+        var n = lines.size();
+        var per = perScreen < 1 ? 1 : perScreen;
+        var count = (n + per - 1) / per;
+        if (count < 1) {
+            return [[""] as Array<String>] as Array<Array<String>>;
+        }
+        var out = [] as Array<Array<String>>;
+        var start = 0;
+        for (var k = 0; k < count; k++) {
+            var size = n / count + (k < n % count ? 1 : 0);
+            out.add(lines.slice(start, start + size) as Array<String>);
+            start += size;
+        }
+        return out;
+    }
+
+    // Types out a new screen of text.
+    private function _startScreen(lines as Array<String>) as Void {
+        _chars = 0.0;
+        _total = 0;
+        for (var i = 0; i < lines.size(); i++) {
+            _total += lines[i].length();
         }
     }
 
@@ -186,23 +221,24 @@ class StoryView extends WatchUi.View {
         // Label and title
         dc.setColor(Theme.STORY_LABEL, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * (rect ? 0.09 : 0.205), Graphics.FONT_XTINY, page.label, just);
-        var titleFont = TextFit.font(dc, page.title, Graphics.FONT_SMALL, w * 0.74);
+        var titleFont = TextFit.font(dc, page.title, Graphics.FONT_SMALL, w * (rect ? 0.88 : 0.74));
         dc.setColor(Theme.STORY_TITLE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * (rect ? 0.17 : 0.29), titleFont, page.title, just);
 
-        // Text, typed out: every line is placed where the whole page puts it, so nothing moves.
+        // Text, typed out: every line is placed where the whole screen puts it, so nothing moves.
         var font = Graphics.FONT_XTINY;
         var lineH = dc.getFontHeight(font);
         var top = h * (rect ? 0.235 : 0.36);
         var bottom = h * (rect ? 0.88 : 0.80);
-        if (_lines == null) {
-            _lines = TextFit.lines(Story.str(page.text), font, w * (rect ? 0.88 : 0.76), bottom - top);
-            _total = 0;
-            for (var i = 0; i < (_lines as Array<String>).size(); i++) {
-                _total += (_lines as Array<String>)[i].length();
-            }
+        var screens = _screens;
+        if (screens == null) {
+            screens = StoryView.splitScreens(TextFit.lines(Story.str(page.text), font, w * (rect ? 0.88 : 0.76),
+                lineH * 50), ((bottom - top) / lineH).toNumber());
+            _screens = screens;
+            _screen = 0;
+            _startScreen(screens[0]);
         }
-        var lines = _lines as Array<String>;
+        var lines = (screens as Array<Array<String>>)[_screen];
         var y = (top + bottom) / 2.0 - lines.size() * lineH / 2.0;
         var left = _chars.toNumber();
         dc.setColor(Theme.STORY_TEXT, Graphics.COLOR_TRANSPARENT);
@@ -215,7 +251,7 @@ class StoryView extends WatchUi.View {
             y += lineH;
         }
 
-        // Page dots, and a blinking arrow once the page is complete
+        // Page dots, and a blinking arrow once the screen is complete
         var n = _pages.size();
         var dotY = h * (rect ? 0.925 : 0.835);
         var r = w * 0.012 < 2.0 ? 2.0 : w * 0.012;

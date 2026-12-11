@@ -66,5 +66,5 @@
     <string id="UpgPierce">Carreaux perçants</string>
     <string id="UpgSpread">Tir en éventail</string>
     <string id="UpgArmor">Armure</string>
-    <string id="ConfirmNewCampaign">Recommencer ? La ferraille et les améliorations seront perdues.</string>
+    <string id="ConfirmNewCampaign">Repartir de zéro ?</string>
 </strings>

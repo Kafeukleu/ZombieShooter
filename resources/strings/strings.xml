@@ -66,5 +66,5 @@
     <string id="UpgPierce">Piercing bolts</string>
     <string id="UpgSpread">Spread shot</string>
     <string id="UpgArmor">Armor</string>
-    <string id="ConfirmNewCampaign">Start over? Scrap and upgrades will be lost.</string>
+    <string id="ConfirmNewCampaign">Lose scrap and upgrades?</string>
 </strings>

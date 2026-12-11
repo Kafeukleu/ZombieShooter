@@ -69,6 +69,8 @@ Les ennemis changent aussi de tenue d'un monde à l'autre (vêtements des zombie
 L'histoire se raconte en pages de texte qui s'écrivent lettre à lettre sur le décor du monde : un prologue
 avant le niveau 1, un chapitre au début de chaque monde, une page avant chaque niveau, un épilogue après
 la victoire. START ou un tap affiche la page entière puis la suivante, RETOUR passe l'histoire. Une page
+trop longue pour l'écran (petits écrans, grandes polices du Venu Sq) n'est pas coupée : elle continue sur
+un deuxième écran, partagée en parts égales (`StoryView.splitScreens`). Une page
 n'est racontée qu'une fois : rejouer un niveau perdu ne la remontre pas. Pendant la partie, des messages
 radio s'affichent sous le numéro de niveau (début de niveau, nouvel ennemi, boss, première caisse,
 premier pouvoir).
@@ -105,8 +107,10 @@ Coureur ou un Rampant, 3 pour un Cracheur ou un Gonflé, 5 pour une Brute, 20 po
 restants à la fin du niveau. Elle est gardée même si la partie est perdue. Le compteur est en haut à
 droite.
 
-L'**atelier** (la **confiserie**) s'ouvre entre deux niveaux quand on peut acheter quelque chose, et
-depuis le menu principal pendant une aventure. Les améliorations se voient sur l'arme :
+L'**atelier** (la **confiserie**) s'ouvre avant un niveau quand on peut acheter quelque chose, et
+depuis le menu principal pendant une aventure. Entre deux niveaux, RETOUR y fait continuer l'aventure ;
+avant un niveau lancé depuis le menu ou l'écran de fin, RETOUR ramène au menu sans jouer. Les
+améliorations se voient sur l'arme :
 
 | Amélioration | Niveaux | Effet |
 |--------------|---------|-------|

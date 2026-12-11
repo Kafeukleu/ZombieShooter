@@ -658,3 +658,20 @@ function testReviewRule(logger as Logger) as Boolean {
     Test.assertMessage(!Review.shouldAsk(true, 20, 10, first, 0, last, last + 10 * day), "after a refusal");
     return true;
 }
+
+// A story page too long for the screen goes on on the next screens, nothing is cut.
+(:test)
+function testStoryPageSplitIntoScreens(logger as Logger) as Boolean {
+    var lines = ["a", "b", "c", "d", "e", "f", "g"] as Array<String>;
+    var s = StoryView.splitScreens(lines, 3);
+    Test.assertMessage(s.size() == 3 && s[0].size() == 3 && s[1].size() == 2 && s[2].size() == 2,
+        "7 lines, 3 a screen: shared out 3 + 2 + 2");
+    Test.assertMessage(s[0][0].equals("a") && s[1][0].equals("d") && s[2][0].equals("f") && s[2][1].equals("g"),
+        "in order, nothing lost");
+    var six = StoryView.splitScreens(lines.slice(0, 6) as Array<String>, 5);
+    Test.assertMessage(six.size() == 2 && six[0].size() == 3 && six[1].size() == 3, "6 lines, 5 a screen: 3 + 3");
+    Test.assertMessage(StoryView.splitScreens(lines, 7).size() == 1, "fits on one screen");
+    Test.assertMessage(StoryView.splitScreens(lines, 0).size() == 7, "at least one line a screen");
+    Test.assertMessage(StoryView.splitScreens([] as Array<String>, 4).size() == 1, "an empty page still shows");
+    return true;
+}

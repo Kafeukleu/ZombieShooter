@@ -14,6 +14,7 @@ module FlowMode {
 class AdventureFlow {
     var mode as Number;
     var level as Number;                // the level about to be played
+    var onShopClosed as Method() as Void or Null = null;   // SHOP: called back on the menu (new scrap count)
     private var _game as GameView or Null;
     private var _step as Number = 0;    // 0: workshop next, 1: story next, 2: the level
     private var _onTop as Boolean = false;
@@ -59,6 +60,16 @@ class AdventureFlow {
         _finish();
     }
 
+    // BACK in the workshop. Before a level started from the menu or the result screen: back to the menu,
+    // nothing is played. Between two levels (the game waits underneath) and in the workshop alone: done.
+    function back() as Void {
+        if (mode == FlowMode.START) {
+            Nav.switchToMainMenu();
+        } else {
+            next();
+        }
+    }
+
     private function _show(view as WatchUi.Views, delegate as WatchUi.InputDelegates) as Void {
         if (_game != null && !_onTop) {
             WatchUi.pushView(view, delegate, WatchUi.SLIDE_UP);
@@ -71,6 +82,10 @@ class AdventureFlow {
     private function _finish() as Void {
         if (mode == FlowMode.SHOP) {
             WatchUi.popView(WatchUi.SLIDE_RIGHT);
+            var callback = onShopClosed;
+            if (callback != null) {
+                callback.invoke();
+            }
         } else if (_game != null) {
             (_game as GameView).onFlowDone();
             if (_onTop) {
@@ -138,7 +153,7 @@ class WorkshopDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onBack() as Void {
-        _flow.next();
+        _flow.back();
     }
 
     private function _buy(item as WatchUi.MenuItem, id as Number) as Void {

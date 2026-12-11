@@ -31,8 +31,8 @@
     <string id="StoryEpilogue2">Tout le monde se roule en boule dans l'herbe sucrée. C'est l'heure de la sieste.</string>
 
     <!-- Messages radio en jeu (40 caractères environ au plus : deux lignes sur les plus petits écrans) -->
-    <string id="RadioL1">Chouette : Tu m'entends ? Courage !</string>
-    <string id="RadioL2">Chouette : Des cadeaux ? Attrape-les !</string>
+    <string id="RadioL1">Chouette : Allô ? Courage !</string>
+    <string id="RadioL2">Chouette : Attrape les cadeaux !</string>
     <string id="RadioL3">Chouette : J'entends un gros ronron...</string>
     <string id="RadioL4">Chouette : Attention aux crabes.</string>
     <string id="RadioL5">Chouette : Cherche des friandises.</string>
@@ -49,7 +49,7 @@
     <string id="RadioPowerTouch">Pouvoir prêt : appui long sur l'écran</string>
     <string id="RadioCrawler">Des crabes ! Petits : vise bien.</string>
     <string id="RadioSpitter">Des pingouins ! Câline-les d'abord.</string>
-    <string id="RadioBloater">Des moutons ! Garde-les à distance.</string>
+    <string id="RadioBloater">Des moutons ! Tiens-les loin.</string>
     <string id="RadioBoss1">Gros Matou !</string>
     <string id="RadioBoss2">Le Roi Crabe !</string>
     <string id="RadioBoss3">Le Chat Yéti !</string>
