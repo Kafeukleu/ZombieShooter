@@ -1,0 +1,13 @@
+# Memory check build (ci/memory.sh): the game sources plus the autopilot and the ballast (gen/Ballast.mc,
+# written by the script), French strings (the longest).
+project.manifest = manifest.xml
+base.sourcePath = ../../source;../../source-zombie;source;gen
+base.resourcePath = ../../resources/drawables;../../resources-fre
+
+# No drag events before Connect IQ 3.3 (see ../../monkey.jungle).
+fenix5.excludeAnnotations = drag
+fenix5s.excludeAnnotations = drag
+fenixchronos.excludeAnnotations = drag
+fr645.excludeAnnotations = drag
+fr935.excludeAnnotations = drag
+vivoactive3.excludeAnnotations = drag

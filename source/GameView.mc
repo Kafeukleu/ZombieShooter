@@ -272,14 +272,17 @@ class GameView extends WatchUi.View {
 // Inputs during the game.
 class GameDelegate extends WatchUi.BehaviorDelegate {
     private var _view as GameView;
-    private var _dragX as Number or Null = null;
+    (:drag) private var _dragX as Number or Null = null;
+    (:drag) private var _degPerPx as Float = 0.0;     // set on the first drag
     private var _lastDragMs as Number = 0;
-    private var _degPerPx as Float;
+    private var _swipeTurns as Boolean;     // this build has no onDrag: swipes turn the view
 
     function initialize(view as GameView) {
         BehaviorDelegate.initialize();
         _view = view;
-        _degPerPx = Config.FOV_DEG / System.getDeviceSettings().screenWidth;
+        // From the build, not from the firmware: a Venu Mercedes-Benz on Connect IQ 3.3 has drag events,
+        // but its build (shared with the 3.2 firmware) has no onDrag.
+        _swipeTurns = !(self has :hasDragHandler);
     }
 
     // START / ENTER: fire. Handled as a key because on some touch watches (Venu Sq 2, vivoactive...)
@@ -320,12 +323,17 @@ class GameDelegate extends WatchUi.BehaviorDelegate {
 
     // Touch screens, manual mode: the landscape follows the finger (drag left = turn right).
     // Dragging rather than swiping: some watches (Venu 3) never report a swipe to the right.
+    // Drag events arrived with Connect IQ 3.3: the jungles leave this out (:drag) on older watches.
+    (:drag)
     function onDrag(dragEvent as WatchUi.DragEvent) as Boolean {
         if (!_view.canTurn()) {
             _dragX = null;
             return false;
         }
         _lastDragMs = System.getTimer();
+        if (_degPerPx == 0.0) {
+            _degPerPx = Config.FOV_DEG / System.getDeviceSettings().screenWidth;
+        }
         var x = dragEvent.getCoordinates()[0];
         var type = dragEvent.getType();
         var last = type == WatchUi.DRAG_TYPE_START ? null : _dragX;
@@ -336,11 +344,25 @@ class GameDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
+    // Present only when onDrag above is (same annotation): tested in initialize().
+    (:drag)
+    function hasDragHandler() as Boolean {
+        return true;
+    }
+
     // The drag above already turned the view: swallow the horizontal swipe that ends it.
+    // In the builds without onDrag (watches with a Connect IQ 3.1 or 3.2 firmware: D2 Air, vivoactive 3
+    // Music...), the swipe turns the view by one manual step instead (swipe left = turn right, like the drag).
     function onSwipe(swipeEvent as WatchUi.SwipeEvent) as Boolean {
         var dir = swipeEvent.getDirection();
         if (dir == WatchUi.SWIPE_LEFT || dir == WatchUi.SWIPE_RIGHT) {
-            return _view.canTurn();
+            if (!_view.canTurn()) {
+                return false;
+            }
+            if (_swipeTurns) {
+                _view.turn(dir == WatchUi.SWIPE_LEFT ? Config.MANUAL_STEP_DEG : -Config.MANUAL_STEP_DEG);
+            }
+            return true;
         }
         return false;
     }
