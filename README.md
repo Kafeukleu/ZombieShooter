@@ -232,15 +232,15 @@ consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MI
 ## Montres prises en charge
 
 Les montres à écran couleur sorties depuis 2019, dont le système est en Connect IQ 3.2 ou plus
-(`minApiLevel`), soit 104 produits du SDK pour Zombie Shooter FPS :
+(`minApiLevel`), soit 100 produits du SDK pour Zombie Shooter FPS :
 
 - **Forerunner** : 70, 165, 170, 245 / 245 Music, 255, 265, 570, 745, 945 / LTE, 955, 965, 970 ;
 - **Venu, vívoactive** : Venu, Venu Mercedes-Benz, Venu 2 / 2 Plus / 2S, 3 / 3S, 4, Sq / Sq Music, Sq 2,
   X1 ; vívoactive 4 / 4S, 5, 6 ;
-- **fēnix, epix, Enduro** : fēnix 6 / 6S / 6 Pro, 7 / 7 Pro, 8, 9, E ; epix 2 / Pro ; Enduro, Enduro 3, 4 ;
+- **fēnix, epix, Enduro** : fēnix 6 / 6S / 6 Pro, 7 / 7 Pro, 8, 9, E ; epix 2 / Pro ; Enduro, Enduro 3 ;
 - **Instinct 3 AMOLED** ;
-- **Descent, Approach, D2, MARQ** : Descent Mk2, Mk3, G2 ; Approach S50, S70, S72 ; D2 Air, Air X10,
-  Mach 1, Mach 2 ; MARQ des trois générations ;
+- **Descent, Approach, D2, MARQ** : Descent Mk2, Mk3, G2 ; Approach S50, S70 ; D2 Air, Air X10,
+  Mach 1, Mach 2 ; MARQ des deux premières générations ;
 - **Legacy Hero, Legacy Saga** : Captain Marvel, First Avenger, Darth Vader, Rey.
 
 La liste exacte est dans `manifest.xml`. Sur les montres sans boussole, le jeu passe en mode manuel.
@@ -252,7 +252,7 @@ laissent au moins 512). Le simulateur y donne 124 Ko au jeu, et Zombie Shooter F
 de côté sur la fēnix 6. Le contrôle de mémoire de la CI (`ci/memory.sh`) rejoue sur les cinq montres les
 moments les plus lourds du jeu en gardant 12 Ko de côté, et échoue si la mémoire manque.
 Lick Attack!, dont les décors sont plus lourds, occupe 11 Ko de plus et n'y garde pas 8 Ko de marge :
-`cute/manifest.xml` reprend la même liste sans ces cinq montres, soit 99 produits. Les `.prg` de la CI,
+`cute/manifest.xml` reprend la même liste sans ces cinq montres, soit 95 produits. Les `.prg` de la CI,
 compilés sans `-r`, occupent environ 8 Ko de plus que la version du store.
 
 Ne sont pas prises en charge :
@@ -265,6 +265,9 @@ Ne sont pas prises en charge :
   simulateur, y compris en mémoire sur celles qui n'ont que 128 Ko, mais le simulateur ne dit pas s'il
   reste fluide sur ce matériel plus ancien. Elles attendent un essai sur une vraie montre ; la liste est
   en commentaire dans `manifest.xml` ;
+- pour l'instant, l'Enduro 4, l'Approach S72 et la MARQ (Gen 3) : la CI les compile, mais le paquet du
+  store est exporté sur un PC dont le SDK Manager ne les a pas encore téléchargées. Elles sont en
+  commentaire dans les deux manifests, à remettre dans la liste après ce téléchargement ;
 - la Forerunner 55 : son écran n'affiche que 16 couleurs ;
 - les montres restées en Connect IQ 3.0 ou avant (Approach S62, D2 Charlie, Forerunner 230 / 235…) :
   il leur manque `Graphics.fitTextToArea`, qui met en page les textes ;

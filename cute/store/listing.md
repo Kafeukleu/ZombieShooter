@@ -140,7 +140,7 @@ First release:
 
 ## Devices
 
-The 99 products of `manifest.xml`: those of Zombie Shooter FPS without the five that give apps only
+The 95 products of `manifest.xml`: those of Zombie Shooter FPS without the five that give apps only
 128 KB of memory (fēnix 6 / 6S without Pro, Enduro (first generation), Forerunner 245 without Music,
 Venu Sq without Music). The Devices section of [../../store/listing.md](../../store/listing.md) applies
 here, without those five. The store builds its own list from the `.iq` file.
@@ -148,6 +148,7 @@ here, without those five. The store builds its own list from the `.iq` file.
 Notes:
 - watches on Connect IQ 3.x (fēnix 6 series, Forerunner 245 Music / 745 / 945 / 945 LTE, Venu, Venu Sq Music, vívoactive 4 / 4S, D2 Air, Descent Mk2, MARQ (Gen 1), Legacy Hero / Saga) have no glances for apps: the game starts from the app list only;
 - on the touch watches still on Connect IQ 3.2 (D2 Air, Venu Mercedes-Benz Collection), manual control turns 20° per swipe instead of following the finger;
+- Enduro 4, Approach S72 and MARQ (Gen 3) are not in this version yet;
 - black-and-white screens (Instinct 2, Instinct 3 Solar, Instinct E, Descent G1...) are not supported;
 - the Instinct Crossover AMOLED is not supported: its physical hands park across the middle of the screen, over the crosshair;
 - watches that give apps only 128 KB of memory (fēnix 6 / 6S without Pro, Enduro (first generation), Forerunner 245 and 645 without Music, Forerunner 55, Venu Sq without Music, vívoactive 3) are not supported: the meadow's richer scenery needs about 11 KB more than Zombie Shooter FPS, which leaves too little to spare;

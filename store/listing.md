@@ -137,7 +137,7 @@ First release:
 
 ## Devices
 
-The 104 products of `manifest.xml`, more models counting the ones that share a definition. The store
+The 100 products of `manifest.xml`, more models counting the ones that share a definition. The store
 builds its own list from the `.iq` file; this one is for the description or a support page.
 
 - **Forerunner:** 70, 165, 165 Music, 170, 170 Music, 245, 245 Music, 255, 255 Music, 255S, 255S Music, 265, 265S, 570 (42 and 47 mm), 745, 945, 945 LTE, 955 / Solar, 965, 970.
@@ -149,11 +149,11 @@ builds its own list from the `.iq` file; this one is for the description or a su
   - fēnix 8 (43, 47 and 51 mm), 8 Pro, 8 Solar (47 and 51 mm), fēnix E;
   - fēnix 9 (43, 47 and 51 mm), 9 Pro (43, 47 and 51 mm), 9 Pro Solar (47 and 51 mm);
   - epix (Gen 2), epix Pro (Gen 2) 42, 47 and 51 mm;
-  - Enduro (first generation), Enduro 2, Enduro 3, Enduro 4.
+  - Enduro (first generation), Enduro 2, Enduro 3.
 - **Instinct:** Instinct 3 AMOLED (45 and 50 mm).
-- **Descent and Approach:** Descent Mk2 / Mk2i, Mk2 S, Mk3 / Mk3i (43 and 51 mm), G2; Approach S50, S70 (42 and 47 mm), S72 (43 and 47 mm).
+- **Descent and Approach:** Descent Mk2 / Mk2i, Mk2 S, Mk3 / Mk3i (43 and 51 mm), G2; Approach S50, S70 (42 and 47 mm).
 - **quatix, tactix, D2:** quatix 6, 6X, 7, 7X Solar, 7 Sapphire, 7 Pro, 8, 8 Pro; tactix Delta, 7, 7 AMOLED Edition, 8, 8 Solar; D2 Air, D2 Air X10, D2 Air X15, D2 Mach 1, D2 Mach 1 Pro, D2 Mach 2, D2 Mach 2 Pro.
-- **MARQ:** MARQ Adventurer, Athlete, Aviator, Captain, Commander, Driver, Expedition, Golfer; MARQ (Gen 2) Athlete, Adventurer, Aviator, Captain, Golfer, Carbon Edition, Commander; MARQ (Gen 3).
+- **MARQ:** MARQ Adventurer, Athlete, Aviator, Captain, Commander, Driver, Expedition, Golfer; MARQ (Gen 2) Athlete, Adventurer, Aviator, Captain, Golfer, Carbon Edition, Commander.
 - **Legacy Hero and Legacy Saga:** Captain Marvel, First Avenger, Darth Vader, Rey.
 
 Notes:
@@ -161,6 +161,7 @@ Notes:
 - on the touch watches still on Connect IQ 3.2 (D2 Air, Venu Mercedes-Benz Collection), manual control turns 20° per swipe instead of following the finger;
 - on the watches that give apps only 128 KB of memory (fēnix 6 / 6S without Pro, Enduro (first generation), Forerunner 245 without Music, Venu Sq without Music), the game uses up to about 104 of the 124 KB it gets; a CI check (`ci/memory.sh`) replays its heaviest moments there with 12 KB held back;
 - the fēnix 5 generation (2017-2018: fēnix 5 / 5S / 5X / 5 Plus, fēnix Chronos, Forerunner 645 / 645 Music, 935, vívoactive 3 / 3 Music, D2 Delta, Descent Mk1) is held back until the game is tried on one: the simulator does not show whether it stays smooth on that older hardware;
+- Enduro 4, Approach S72 and MARQ (Gen 3) are not in this version yet;
 - black-and-white screens (Instinct 2, Instinct 3 Solar, Instinct E, Descent G1...) are not supported;
 - the Instinct Crossover AMOLED is not supported: its physical hands park across the middle of the screen, over the crosshair;
 - the Forerunner 55 is not supported: its display shows only 16 colours.

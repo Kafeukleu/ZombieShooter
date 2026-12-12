@@ -5,8 +5,6 @@
             <iq:product id="approachs50"/>
             <iq:product id="approachs7042mm"/>
             <iq:product id="approachs7047mm"/>
-            <iq:product id="approachs7243mm"/>
-            <iq:product id="approachs7247mm"/>
             <iq:product id="d2air"/>
             <iq:product id="d2airx10"/>
             <iq:product id="d2mach1"/>
@@ -19,7 +17,6 @@
             <iq:product id="descentmk351mm"/>
             <iq:product id="enduro"/>
             <iq:product id="enduro3"/>
-            <iq:product id="enduro4"/>
             <iq:product id="epix2"/>
             <iq:product id="epix2pro42mm"/>
             <iq:product id="epix2pro47mm"/>
@@ -79,7 +76,6 @@
             <iq:product id="legacysagarey"/>
             <iq:product id="marq2"/>
             <iq:product id="marq2aviator"/>
-            <iq:product id="marq3"/>
             <iq:product id="marqadventurer"/>
             <iq:product id="marqathlete"/>
             <iq:product id="marqaviator"/>
@@ -118,6 +114,9 @@
              fenix5, fenix5s, fenixchronos, fr645, fr935 (Connect IQ 3.1: minApiLevel="3.1.0" and a
              drag line in the jungles, as in ci/memory/memory.jungle); not vivoactive3, which also has a
              3.0 firmware (no fitTextToArea). Not the Forerunner 55 either: its display has 16 colours. -->
+        <!-- Held back: Enduro 4, Approach S72 and MARQ (Gen 3) (enduro4, approachs7243mm, approachs7247mm,
+             marq3). They build in CI, but the store package is exported locally, where SDK Manager has not
+             downloaded them yet: list them here again (and in the other manifest) once it has. -->
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="Sensor"/>

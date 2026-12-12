@@ -6,8 +6,6 @@
             <iq:product id="approachs50"/>
             <iq:product id="approachs7042mm"/>
             <iq:product id="approachs7047mm"/>
-            <iq:product id="approachs7243mm"/>
-            <iq:product id="approachs7247mm"/>
             <iq:product id="d2air"/>
             <iq:product id="d2airx10"/>
             <iq:product id="d2mach1"/>
@@ -19,7 +17,6 @@
             <iq:product id="descentmk343mm"/>
             <iq:product id="descentmk351mm"/>
             <iq:product id="enduro3"/>
-            <iq:product id="enduro4"/>
             <iq:product id="epix2"/>
             <iq:product id="epix2pro42mm"/>
             <iq:product id="epix2pro47mm"/>
@@ -76,7 +73,6 @@
             <iq:product id="legacysagarey"/>
             <iq:product id="marq2"/>
             <iq:product id="marq2aviator"/>
-            <iq:product id="marq3"/>
             <iq:product id="marqadventurer"/>
             <iq:product id="marqathlete"/>
             <iq:product id="marqaviator"/>
@@ -109,6 +105,9 @@
              simulator: to add one, list it here (fenix5x, d2delta, d2deltapx, d2deltas, descentmk1 and
              vivoactive3mlte also need minApiLevel="3.1.0"): fenix5plus, fenix5splus, fenix5xplus, fenix5x,
              d2delta, d2deltapx, d2deltas, descentmk1, fr645m, vivoactive3m, vivoactive3mlte. -->
+        <!-- Held back: Enduro 4, Approach S72 and MARQ (Gen 3) (enduro4, approachs7243mm, approachs7247mm,
+             marq3). They build in CI, but the store package is exported locally, where SDK Manager has not
+             downloaded them yet: list them here again (and in the other manifest) once it has. -->
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="Sensor"/>
