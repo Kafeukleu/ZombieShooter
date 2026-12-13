@@ -50,18 +50,29 @@ SEP = (0, 255, 255)
 # frames kept (first, last; None = to the end) and which frame is the PNG fallback (index in the
 # frames kept). Each flavor has its own build, folders, captions and background.
 # thin: ranges of the frames kept, [first, last[, where every other frame goes (the one before stays on
-# screen twice as long). Lick Attack!'s sunny meadow costs more bytes per frame than the night of the
-# zombies: its turns go to 5 frames per second, so that each GIF stays under 150 KB.
+# screen twice as long), or (first, last, n): one frame in n stays. Lick Attack!'s sunny meadow costs
+# more bytes per frame than the night of the zombies: its turns go to 5 frames per second, so that each
+# GIF stays under 150 KB.
+# The worlds clip: 4 levels of 15 frames (WORLD_FRAMES), each an intro of 10 frames, then the action.
+# Two frames of each intro are enough (half a second each): the action keeps all its frames.
+WORLD_INTROS = [(15 * w, 15 * w + 10, 5) for w in range(4)]
+# Lick Attack!'s worlds cost more bytes (sky, sea, falling snow): one intro frame each, and the animal
+# won over (the last 3 frames of the action) in one frame.
+CUTE_WORLDS = [r for w in range(4) for r in ((15 * w, 15 * w + 10, 10), (15 * w + 12, 15 * w + 15, 3))]
+
 FLAVORS = {
     "zombie": dict(
         jungle="tools/store/app/store.jungle", prg="store", out="tools/out/store", store="store", bg=gfx.BG,
         clips=[
             dict(id="1-aim", text="Turn around to aim", color=gfx.GREEN, keep=(0, None), still=11),
-            dict(id="2-sides", text="They come from all sides", color=gfx.RED, keep=(0, None), still=22),
-            dict(id="3-boss", text="10 levels and a boss", color=gfx.ORANGE, keep=(0, None), still=19),
-            dict(id="4-waves", text="Survive endless waves", color=gfx.YELLOW, keep=(0, None), still=13),
-            dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1),
-            dict(id="6-glance", text="Your records at a glance", color=gfx.GREEN, keep=(0, None), still=0),
+            dict(id="2-worlds", text="4 worlds to fight through", color=gfx.ORANGE, keep=(0, None), still=40,
+                 thin=WORLD_INTROS),
+            dict(id="3-powers", text="Crates and powers", color=gfx.YELLOW, keep=(0, None), still=22),
+            dict(id="4-boss", text="A boss in each world", color=gfx.RED, keep=(0, None), still=17),
+            dict(id="5-sides", text="They come from all sides", color=gfx.RED, keep=(0, None), still=22),
+            dict(id="6-workshop", text="Upgrade your crossbow", color=gfx.ORANGE, keep=(0, None), still=40),
+            dict(id="7-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1),
+            dict(id="8-glance", text="Your records at a glance", color=gfx.GREEN, keep=(0, None), still=0),
         ]),
     "cute": dict(
         jungle="tools/store/app/store-cute.jungle", prg="store-cute", out="tools/out/store-cute", store="cute/store",
@@ -69,14 +80,18 @@ FLAVORS = {
         clips=[
             dict(id="1-aim", text="Turn around to aim", color=gfx.PINK, keep=(0, None), still=11,
                  thin=[(3, 10), (16, 25)]),
-            dict(id="2-sides", text="They come from all sides", color=gfx.HOT_PINK, keep=(0, None), still=22,
+            dict(id="2-worlds", text="4 worlds to explore", color=gfx.HOT_PINK, keep=(0, None), still=40,
+                 thin=CUTE_WORLDS),
+            dict(id="3-powers", text="Gifts and powers", color=gfx.YELLOW, keep=(0, None), still=22,
+                 thin=[(2, 10), (16, 22), (30, 34)]),
+            dict(id="4-boss", text="A giant cat in each world", color=gfx.YELLOW, keep=(0, None), still=17,
+                 thin=[(7, 13), (22, 26)]),
+            dict(id="5-sides", text="They come from all sides", color=gfx.HOT_PINK, keep=(0, None), still=22,
                  thin=[(15, 28)]),
-            dict(id="3-boss", text="10 levels and a giant cat", color=gfx.YELLOW, keep=(0, None), still=19,
-                 thin=[(10, 28)]),
-            dict(id="4-waves", text="Endless waves of cuddles", color=gfx.PINK, keep=(0, None), still=13),
-            dict(id="5-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1,
+            dict(id="6-workshop", text="Upgrade your wand", color=gfx.PINK, keep=(0, None), still=40),
+            dict(id="7-record", text="Beat your best score", color=gfx.YELLOW, keep=(0, None), still=-1,
                  thin=[(10, 17)]),
-            dict(id="6-glance", text="Your records at a glance", color=gfx.PINK, keep=(0, None), still=0),
+            dict(id="8-glance", text="Your records at a glance", color=gfx.PINK, keep=(0, None), still=0),
         ]),
 }
 
@@ -245,10 +260,11 @@ def load_clips():
 # ---------------------------------------------------------------- composition
 
 def thin(frames, durations, ranges):
-    """Drops every other frame in each [first, last[ range; the frame before shows for its time too."""
+    """In each [first, last[ range, keeps one frame in 2 (or in n, for a range (first, last, n)); the frame
+    kept shows for the time of the ones dropped after it."""
     out, times = [], []
     for i, (f, d) in enumerate(zip(frames, durations)):
-        if out and any(a <= i < b and (i - a) % 2 == 1 for a, b in ranges):
+        if out and any(r[0] <= i < r[1] and (i - r[0]) % (r[2] if len(r) > 2 else 2) != 0 for r in ranges):
             times[-1] += d
         else:
             out.append(f)
@@ -281,6 +297,40 @@ def screens():
     return ok
 
 
+# ---------------------------------------------------------------- hero
+
+# The last "clip" of the timeline is the hero image, in tiles (StoreApp.mc, CLIP_HERO): columns of
+# HERO_COL px in HERO_SLOTS frames: a black one, while the app draws the column, then its HERO_ROWS
+# tiles of HERO_TILE px, shown at HERO_TILE_XY on the round screen. The tiles are drawn a little wider
+# (HERO_PAD) and cut back to HERO_COL: the simulator darkens the last column of pixels of a bitmap,
+# which made a seam every HERO_COL px.
+HERO_COL = int(re.search(r"const HERO_COL = (\d+);", _src).group(1))
+HERO_TILE = int(re.search(r"const HERO_TILE = (\d+);", _src).group(1))
+HERO_ROWS = int(re.search(r"const HERO_ROWS = (\d+);", _src).group(1))
+HERO_SLOTS = int(re.search(r"const HERO_SLOTS = (\d+);", _src).group(1))
+HERO_TILE_XY = (int(re.search(r"const HERO_TILE_X = (\d+);", _src).group(1)),
+                int(re.search(r"const HERO_TILE_Y = (\d+);", _src).group(1)))
+HERO_KB = 1536
+
+
+def hero():
+    """store/hero.png, 1440 x 720, no text: the tiles put together."""
+    frames = load_clips()[len(CLIPS)]
+    cols = len(frames) // HERO_SLOTS
+    img = Image.new("RGB", (cols * HERO_COL, HERO_ROWS * HERO_TILE))
+    x0, y0 = HERO_TILE_XY
+    for f, tile in enumerate(frames):
+        row = f % HERO_SLOTS - 1
+        if row < 0:
+            continue
+        img.paste(tile.crop((x0, y0, x0 + HERO_COL, y0 + HERO_TILE)),
+                  ((f // HERO_SLOTS) * HERO_COL, row * HERO_TILE))
+    size = gfx.save_png(img, STORE / "hero.png", HERO_KB)
+    flag = "" if size <= HERO_KB * 1024 else "  OVER BUDGET"
+    print(f"{'hero.png':22} {size / 1024:6.1f}  {img.width} x {img.height}{flag}")
+    return not flag
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] in FLAVORS:
@@ -289,5 +339,9 @@ if __name__ == "__main__":
     if what in ("capture", "resume", "all"):
         # resume keeps the frames already banked (same build, an interrupted capture).
         capture(fresh=what != "resume")
+    ok = True
     if what in ("screens", "all"):
-        sys.exit(0 if screens() else 1)
+        ok = screens()
+    if what in ("hero", "screens", "all"):
+        ok = hero() and ok
+    sys.exit(0 if ok else 1)

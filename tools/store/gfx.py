@@ -20,7 +20,6 @@ HOT_PINK = (255, 0, 85)
 SIZE = 500
 SCREEN = 390               # Forerunner 570 42 mm, shown 1:1
 SCREEN_CY = 282
-TRANSPARENT = 255
 
 
 def font(px):
@@ -123,38 +122,46 @@ def _palette(frames, colors):
 
 
 def _encode(frames, durations, colors):
-    pal = _palette(frames, min(colors, TRANSPARENT))
+    """colors: 255, 127, 63... The transparent index comes right after them, so that the colour table
+    holds it (strict decoders want it) in 2^k entries: 63 colours make a 64-entry table, whose LZW codes
+    start at 7 bits instead of 9 (about 15 % smaller than a 256-entry table)."""
+    pal = _palette(frames, colors)
     idx = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
-    # 256 entries, so that the transparent index exists in the colour table (strict decoders want it).
-    flat = (pal.getpalette() + [0] * 768)[:768]
-    out = [idx[0]]
-    for prev, cur in zip(idx, idx[1:]):
-        # Unchanged pixels become transparent: the previous frame shows through (disposal 1).
+    trans = colors
+    size = 4
+    while size < colors + 1:
+        size *= 2
+    flat = (pal.getpalette()[:3 * colors] + [0] * (3 * size))[:3 * size]
+    out = []
+    for n, cur in enumerate(idx):
         a = Image.frombytes("L", cur.size, cur.tobytes())
-        b = Image.frombytes("L", prev.size, prev.tobytes())
-        changed = ImageChops.difference(a, b).point(lambda v: 255 if v else 0)
-        d = Image.new("L", cur.size, TRANSPARENT)
-        d.paste(a, mask=changed)
-        p = Image.frombytes("P", cur.size, d.tobytes())
+        if n:
+            # Unchanged pixels become transparent: the previous frame shows through (disposal 1).
+            b = Image.frombytes("L", cur.size, idx[n - 1].tobytes())
+            changed = ImageChops.difference(a, b).point(lambda v: 255 if v else 0)
+            d = Image.new("L", cur.size, trans)
+            d.paste(a, mask=changed)
+            a = d
+        p = Image.frombytes("P", cur.size, a.tobytes())
         p.putpalette(flat)
         out.append(p)
     buf = io.BytesIO()
     out[0].save(buf, format="GIF", save_all=True, append_images=out[1:], duration=durations,
-                loop=0, disposal=1, transparency=TRANSPARENT, optimize=False)
+                loop=0, disposal=1, transparency=trans, optimize=False)
     return buf.getvalue()
 
 
-def save_gif(frames, durations, path, budget_kb, colors=255, min_colors=64):
-    """Writes an animated GIF, with fewer colours until it fits budget_kb (down to min_colors).
-    Identical frames in a row become one. Returns {"size", "frames", "seconds", "colors"}: a size
-    over the budget means the clip itself must get shorter."""
+def save_gif(frames, durations, path, budget_kb, colors=255, min_colors=63):
+    """Writes an animated GIF, with fewer colours (255, 127, 63) until it fits budget_kb (down to
+    min_colors). Identical frames in a row become one. Returns {"size", "frames", "seconds", "colors"}:
+    a size over the budget means the clip itself must get shorter."""
     frames = [f.convert("RGB") for f in frames]
     frames, durations = _merge_same(frames, durations)
     while True:
         data = _encode(frames, durations, colors)
         if len(data) <= budget_kb * 1024 or colors <= min_colors:
             break
-        colors = max(min_colors, colors // 2)
+        colors = max(min_colors, (colors + 1) // 2 - 1)
     Path(path).write_bytes(data)
     return {"size": len(data), "frames": len(frames), "seconds": sum(durations) / 1000, "colors": colors}
 

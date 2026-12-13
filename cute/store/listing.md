@@ -160,30 +160,37 @@ Notes:
 
 ## Images
 
-All files are in this folder. Each GIF has a PNG of the same size, in case the form refuses animated GIFs or the file is too large.
+All files are in this folder. Each GIF has a PNG of the same size, in case the form refuses animated GIFs or the file is too large. The hero is a PNG only.
 
 | Store slot | File | Size | Fallback |
 |---|---|---|---|
 | Cover image | `cover.gif` | 500 x 500 | `cover.png` |
 | On-device icon, high colour (AMOLED) | `icon-oled.png` | 128 x 128 | |
 | On-device icon, low colour (MIP) | `icon-mip.png` | 128 x 128, 64-colour palette | |
-| Hero image | `hero.gif` | 1440 x 720, no text | `hero.png` |
+| Hero image: the 4 worlds of the Adventure side by side (the meadow, the beach, the snowy peak, candy land) | `hero.png` | 1440 x 720, no text | |
 | Screenshot 1: turning to aim, two hearts and the x2 combo | `screen-1-aim.gif` | 500 x 500 | `screen-1-aim.png` |
-| Screenshot 2: a lick from behind, the red arrows and the radar, then turning to send a heart | `screen-2-sides.gif` | 500 x 500 | `screen-2-sides.png` |
-| Screenshot 3: Campaign level 10, the giant cat and the victory | `screen-3-boss.gif` | 500 x 500 | `screen-3-boss.png` |
-| Screenshot 4: Survival, a wave won over and the next one coming in | `screen-4-waves.gif` | 500 x 500 | `screen-4-waves.png` |
-| Screenshot 5: slobbered, and a new record | `screen-5-record.gif` | 500 x 500 | `screen-5-record.png` |
-| Screenshot 6: the glance with the records, the title screen and a first wave | `screen-6-glance.gif` | 500 x 500 | `screen-6-glance.png` |
+| Screenshot 2: a level of each world of the Adventure (the meadow, the beach, the snowy peak, candy land), their new animals and the upgraded wand | `screen-2-worlds.gif` | 500 x 500 | `screen-2-worlds.png` |
+| Screenshot 3: a heart sent to a gift box, the burst of love in the power slot, then set off in the crowd | `screen-3-powers.gif` | 500 x 500 | `screen-3-powers.png` |
+| Screenshot 4: level 12, the Cat King and the fluffy sheep, a fan of big hearts and the victory | `screen-4-boss.gif` | 500 x 500 | `screen-4-boss.png` |
+| Screenshot 5: a lick from behind, the red arrows and the radar, then turning to send a heart | `screen-5-sides.gif` | 500 x 500 | `screen-5-sides.png` |
+| Screenshot 6: a page of the story, two upgrades bought in the candy shop, then the heart fan on the snowy peak | `screen-6-workshop.gif` | 500 x 500 | `screen-6-workshop.png` |
+| Screenshot 7: slobbered, and a new record | `screen-7-record.gif` | 500 x 500 | `screen-7-record.png` |
+| Screenshot 8: the glance with the records, the title screen and the main menu | `screen-8-glance.gif` | 500 x 500 | `screen-8-glance.png` |
 
-The screenshots are in order of importance. Garmin does not publish how many the form takes: if it takes fewer than six, leave out the last ones.
+The screenshots are in order of importance. Garmin does not publish how many the form takes: if it takes fewer than eight, leave out the last ones.
 
-The screenshots are the game itself, played by a script on the Forerunner 570 simulator, at 10 frames per second (the game runs at 15). The cover, the hero and the icons are drawn by a Python copy of the game's drawing code (`tools/store/world_cute.py`).
+The screenshots are the game itself, played by a script on the Forerunner 570 simulator, at 10 frames per second (the game runs at 15). The hero is drawn by the game too, in the simulator: each world in its 70° view, with its enemies, and the wand in the middle. The cover and the icons are drawn by a Python copy of the game's drawing code (`tools/store/world_cute.py`).
 
-Size limits developers report on the forum: 300 KB for the cover, 150 KB for each screenshot, 1.5 MB for the hero. Garmin only publishes pixel sizes, so the upload form is the final word.
+File sizes stay under the limits developers report on the forum:
+- 300 KB for the cover (274 KB);
+- 150 KB for each screenshot (88 to 147 KB);
+- 1.5 MB for the hero (171 KB).
+
+Garmin only publishes pixel sizes, so the upload form is the final word.
 
 To regenerate (the simulator stays open, and the PC must stay idle during the capture):
 
 ```
-python tools/store/make_store.py cute        # screenshots: capture, then compose
-python tools/store/make_art_cute.py          # hero, cover, icons and the launcher icon
+python tools/store/make_store.py cute        # screenshots and hero: capture, then compose
+python tools/store/make_art_cute.py          # cover, icons and the launcher icon
 ```

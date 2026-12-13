@@ -382,14 +382,20 @@ applications.
 
 Les captures du store sont celles du vrai jeu, dans le simulateur (Forerunner 570 42 mm, écran de
 390 px affiché pixel pour pixel). Une version scriptée (`tools/store/app`) joue des scènes avec le
-`GameModel` et le `GameRenderer` du jeu, image par image. `tools/store/capture.ps1` les capture sans
-cliquer ni toucher au clavier. Sous Windows, avec le SDK et Pillow :
+`GameModel` et le `GameRenderer` du jeu, image par image ; l'histoire, l'atelier, le menu principal, l'écran
+de fin, le titre et la glance sont aussi les vrais écrans du jeu (l'atelier et le menu sont de vrais `Menu2`,
+posés par-dessus le temps de leurs images). `tools/store/capture.ps1` les capture sans cliquer ni toucher
+au clavier. Huit captures, par ordre d'importance : viser en se tournant, un niveau de chacun des 4 mondes
+de l'Aventure, une caisse et son pouvoir (la bombe), le boss du labo et la victoire, une attaque de dos,
+une page d'histoire puis l'atelier, un nouveau record, la glance puis le menu principal. Le hero
+(1440 x 720) est dessiné par le `WorldArt` du jeu sur un écran simulé de cette taille : les 4 mondes côte
+à côte, en 24 tuiles capturées puis recollées. Sous Windows, avec le SDK et Pillow :
 
 ```sh
-python tools/store/make_store.py          # captures (environ 3 min par passage) puis store/screen-*.gif / .png
+python tools/store/make_store.py          # captures (environ 4 min par passage) puis store/screen-*.gif / .png et store/hero.png
 python tools/store/make_store.py resume   # reprend une capture interrompue, sans refaire les images gardées
-python tools/store/make_store.py screens  # recompose les GIF à partir des images gardées
-python tools/store/make_art.py            # hero, couverture et icônes, dessinés avec les formes du jeu
+python tools/store/make_store.py screens  # recompose les GIF et le hero à partir des images gardées
+python tools/store/make_art.py            # couverture et icônes, dessinées avec les formes du jeu
 ```
 
 Pour Lick Attack!, les mêmes outils écrivent dans `cute/store/` (images intermédiaires dans
@@ -397,13 +403,14 @@ Pour Lick Attack!, les mêmes outils écrivent dans `cute/store/` (images interm
 (`cute/resources/drawables/launcher_icon.png`) :
 
 ```sh
-python tools/store/make_store.py cute     # captures puis cute/store/screen-*.gif / .png
-python tools/store/make_art_cute.py       # hero, couverture, icônes, icône de lancement (world_cute.py)
+python tools/store/make_store.py cute     # captures puis cute/store/screen-*.gif / .png et cute/store/hero.png
+python tools/store/make_art_cute.py       # couverture, icônes, icône de lancement (world_cute.py)
 ```
 
 Le simulateur peut prendre du retard si le PC travaille à côté : une image affichée en retard est
 rejetée, et la scène est rejouée (jusqu'à 4 fois) pour la compléter. Mieux vaut laisser le PC au repos
 pendant la capture.
 
-Chaque GIF respecte les limites relevées sur le forum Garmin : 150 Ko par capture, 300 Ko pour la
-couverture, 1,5 Mo pour le hero.
+Les images respectent les limites relevées sur le forum Garmin : 150 Ko par capture, 300 Ko pour la
+couverture, 1,5 Mo pour le hero. Une capture trop lourde perd des images (réglage `thin` de `make_store.py`) :
+les décors de Lick Attack! coûtent plus cher que ceux de Zombie Shooter FPS.
