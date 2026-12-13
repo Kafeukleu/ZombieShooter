@@ -5,6 +5,7 @@ import Toybox.WatchUi;
 // Screen navigation and menus.
 module Nav {
     var _later as Timer.Timer or Null = null;
+    var _icons as Array<MenuIcon> = [] as Array<MenuIcon>;     // the last main menu's icons (releaseMenu)
 
     function str(id as ResourceId) as String {
         return WatchUi.loadResource(id) as String;
@@ -18,6 +19,7 @@ module Nav {
     }
 
     function startGame(mode as Number, wave as Number) as Void {
+        releaseMenu();
         var view = new GameView(mode, wave);
         WatchUi.switchToView(view, new GameDelegate(view), WatchUi.SLIDE_LEFT);
     }
@@ -47,25 +49,54 @@ module Nav {
         WatchUi.switchToView(menu, new MainMenuDelegate(menu), WatchUi.SLIDE_DOWN);
     }
 
+    // The main menu's icons drop their glyphs (MenuIcon): a game is about to be built while the menu is
+    // still there, and the 128 KB watches cannot hold both.
+    function releaseMenu() as Void {
+        for (var i = 0; i < _icons.size(); i++) {
+            _icons[i].release();
+        }
+        _icons = [] as Array<MenuIcon>;
+    }
+
+    // Each item with its icon (MenuIcon): the modes in their own colour, the others muted.
     function buildMainMenu() as WatchUi.Menu2 {
-        var menu = new WatchUi.Menu2({:title => str(Rez.Strings.AppName)});
+        _icons = [] as Array<MenuIcon>;
+        var menu = new WatchUi.Menu2({:title => new MenuTitle()});
 
         // Survival and Toilet mode, with their best score and wave
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Survival), recordText(Config.MODE_SURVIVAL),
-            :survival, null));
+        menu.addItem(iconItem(Rez.Strings.Survival, recordText(Config.MODE_SURVIVAL), :survival,
+            Rez.JsonData.MenuSurvival, 0.0));
         var toiletSub = recordText(Config.MODE_TOILET);
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Toilet),
-            toiletSub != null ? toiletSub : str(Rez.Strings.ToiletSub), :toilet, null));
+        menu.addItem(iconItem(Rez.Strings.Toilet, toiletSub != null ? toiletSub : str(Rez.Strings.ToiletSub),
+            :toilet, Rez.JsonData.MenuToilet, 0.0));
 
         // Adventure, with the progress, its workshop and a fresh start
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Campaign), Prefs.campaignProgressText(), :campaign, null));
+        menu.addItem(iconItem(Rez.Strings.Campaign, Prefs.campaignProgressText(), :campaign,
+            Rez.JsonData.MenuAdventure, campaignShare()));
         if (Prefs.hasCampaignProgress()) {
-            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Workshop), Workshop.title(), :workshop, null));
-            menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.NewCampaign), null, :newCampaign, null));
+            menu.addItem(iconItem(Rez.Strings.Workshop, Workshop.title(), :workshop, Rez.JsonData.MenuShop, 0.0));
+            menu.addItem(iconItem(Rez.Strings.NewCampaign, null, :newCampaign, Rez.JsonData.MenuNew, 0.0));
         }
 
-        menu.addItem(new WatchUi.MenuItem(str(Rez.Strings.Options), null, :options, null));
+        menu.addItem(iconItem(Rez.Strings.Options, null, :options, Rez.JsonData.MenuOptions, 0.0));
         return menu;
+    }
+
+    function iconItem(label as ResourceId, sub as String or Null, id as Symbol, glyph as ResourceId,
+            progress as Float) as WatchUi.MenuItem {
+        var icon = new MenuIcon(glyph, progress);
+        _icons.add(icon);
+        return new WatchUi.IconMenuItem(str(label), sub, id, icon, null);
+    }
+
+    // The share of the adventure's levels cleared, for the ring round its icon: 1.0 once it has been won
+    // and not restarted ("Completed", as in Prefs.campaignProgressText).
+    function campaignShare() as Float {
+        var level = Prefs.campaignLevel();
+        if (Prefs.campaignDone() && level == 1) {
+            return 1.0;
+        }
+        return (level - 1).toFloat() / Config.CAMPAIGN_LEVELS;
     }
 
     // "Best: 1240 - Wave 7" for Survival or Toilet mode, null before the first score.

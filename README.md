@@ -31,6 +31,13 @@ français) : on envoie des cœurs à des animaux avant qu'ils viennent nous léc
   au dernier niveau atteint, « Nouvelle aventure » repart du prologue (la ferraille et les améliorations
   sont perdues). Le meilleur score et la meilleure vague de Survie ne sont pas touchés par l'Aventure.
 
+Dans le menu principal, chaque entrée a son icône : un badge rond de couleur, rouge pour la Survie (une
+tête de zombie), bleu pour le mode toilettes, vert pour l'Aventure (un drapeau sur une montagne), orange
+pour l'atelier (un engrenage), gris pour « Nouvelle aventure » et les options. Autour de l'icône de
+l'Aventure, un anneau jaune montre les niveaux terminés ; il est plein quand l'Aventure est gagnée. Le titre
+reprend les couleurs de l'écran titre. Lick Attack! a ses propres couleurs et dessins (un chaton, un
+bonbon).
+
 ## Zombies
 
 | Type     | PV | Vitesse | Dégâts | Points | Particularité |
@@ -225,9 +232,9 @@ Au-dessus des animaux coriaces, une rangée de petits cœurs se remplit à chaqu
 C'est une application à part : son propre identifiant, son nom, son icône, sa fiche du store
 ([cute/store/listing.md](cute/store/listing.md)) et ses records. Elle est construite à partir du même code
 (`source/`). Seuls le dessin des mondes (`cute/source/Scenery.mc`), des ennemis, des cadeaux et de l'arme
-(`cute/source/WorldArt.mc`), les couleurs de l'interface (`cute/source/Theme.mc`), les textes, l'histoire et
-l'icône changent. Sur les écrans AMOLED, la prairie claire
-consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MIP (Forerunner 255…), rien ne change.
+(`cute/source/WorldArt.mc`), les couleurs de l'interface (`cute/source/Theme.mc`), les icônes du menu
+(`cute/resources/drawables/menu.xml`), les textes, l'histoire et l'icône changent. Sur les écrans AMOLED,
+la prairie claire consomme plus de batterie que la nuit de Zombie Shooter FPS ; sur les écrans MIP (Forerunner 255…), rien ne change.
 
 ## Montres prises en charge
 
@@ -248,9 +255,12 @@ La liste exacte est dans `manifest.xml`. Sur les montres sans boussole, le jeu p
 Cinq de ces montres ne laissent que 128 Ko de mémoire aux applications : fēnix 6 et 6S sans « Pro »,
 Enduro de première génération, Forerunner 245 sans « Music » et Venu Sq sans « Music » (les autres en
 laissent au moins 512). Le simulateur y donne 124 Ko au jeu, et Zombie Shooter FPS en occupe au plus
-104 environ (vague 20 de Survie, version release comme celle du store) : il passe encore avec 16 Ko tenus
-de côté sur la fēnix 6. Le contrôle de mémoire de la CI (`ci/memory.sh`) rejoue sur les cinq montres les
-moments les plus lourds du jeu en gardant 12 Ko de côté, et échoue si la mémoire manque.
+107 environ (vague 20 de Survie, version release comme celle du store) : il passe encore avec 15 Ko tenus
+de côté sur la fēnix 6. Le code compte : il reste en mémoire pendant toute la partie. C'est pourquoi les
+icônes du menu principal sont des données (`resources/drawables/menu.xml`), chargées seulement quand le
+menu s'affiche et lâchées avant le début d'une partie. Le contrôle de mémoire de la CI (`ci/memory.sh`)
+rejoue sur les cinq montres les moments les plus lourds du jeu en gardant 12 Ko de côté, et échoue si la
+mémoire manque.
 Lick Attack!, dont les décors sont plus lourds, occupe 11 Ko de plus et n'y garde pas 8 Ko de marge :
 `cute/manifest.xml` reprend la même liste sans ces cinq montres, soit 95 produits. Les `.prg` de la CI,
 compilés sans `-r`, occupent environ 8 Ko de plus que la version du store.
@@ -355,8 +365,10 @@ applications.
 | `source-zombie/Theme.mc`       | couleurs de l'interface, de l'écran titre, de fin et de la glance |
 | `cute/`                        | Lick Attack! : manifest, jungle, `source/Scenery.mc`, `source/WorldArt.mc` et `source/Theme.mc` (mondes, animaux, baguette), textes, histoire, icône, fiche du store |
 | `resources*/strings/story.xml` | textes de l'histoire et messages radio (un fichier par jeu et par langue, mêmes identifiants) |
+| `resources/drawables/menu.xml`, `cute/resources/drawables/menu.xml` | icônes du menu principal de chaque jeu : couleurs et formes, en données JSON (format en tête du fichier) |
 | `source/GameView.mc`           | boucle de jeu, vibrations et sons, entrées |
 | `source/Menus.mc`              | menus principal, options et pause, navigation |
+| `source/MenuIcon.mc`           | icônes et titre en couleur du menu principal |
 | `source/TitleView.mc`, `source/ResultView.mc` | écran titre et écran de fin |
 | `source/GlanceView.mc`         | glance : record de Survie et niveau d'Aventure |
 | `source/Prefs.mc`              | records, progression et options enregistrés sur la montre |

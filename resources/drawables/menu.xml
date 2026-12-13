@@ -1,0 +1,26 @@
+<resources>
+    <!-- Main menu icons (source/MenuIcon.mc), one jsonData per item: [badge colour, command, command...].
+         Coordinates in hundredths of the glyph size, from the badge centre (x right, y down); colours are
+         RGB numbers in decimal (0xAA0000 = 11141120), -1 is the badge colour. Commands:
+           [0, colour, x1, y1, x2, y2, ...]               filled polygon
+           [1, colour, x, y, radius]                       filled circle
+           [2, colour, x, y, radius x, radius y]           filled ellipse
+           [3, colour, x, y, width, height]                filled rectangle
+           [4, colour, pen, x1, y1, x2, y2]                line
+           [5, colour, pen, x, y, radius, from, to]        arc, counter-clockwise, in degrees
+           [6, track colour, progress colour]              the adventure's progress, round the badge
+         Same ids in ../../cute/resources/drawables/menu.xml. -->
+
+    <!-- Survival (Zombie Shooter FPS) -->
+    <jsonData id="MenuSurvival">[11141120,[2,5614165,0,0,78,92],[1,0,-32,-15,22],[1,0,32,-15,22],[4,0,10,-40,42,40,42],[4,0,10,-22,30,-22,55],[4,0,10,0,30,0,55],[4,0,10,22,30,22,55],[1,16711680,-32,-15,7],[1,16711680,32,-15,7]]</jsonData>
+    <!-- Toilet mode (Zombie Shooter FPS) -->
+    <jsonData id="MenuToilet">[21930,[3,16777215,-80,-85,40,85],[0,16777215,-45,-12,85,-12,75,15,45,40,0,48,-45,48],[0,16777215,-30,40,20,40,30,85,-40,85],[4,-1,8,-40,2,78,2]]</jsonData>
+    <!-- Adventure (Zombie Shooter FPS) -->
+    <jsonData id="MenuAdventure">[21760,[0,16777215,-95,75,-15,-25,15,20,50,-2,95,75],[4,16777215,12,-15,-20,-15,-95],[0,16776960,-15,-95,60,-72,-15,-50],[6,43520,16776960]]</jsonData>
+    <!-- Workshop (Zombie Shooter FPS) -->
+    <jsonData id="MenuShop">[11162880,[1,11184810,72,0,24],[1,11184810,36,62,24],[1,11184810,-36,62,24],[1,11184810,-72,0,24],[1,11184810,-36,-62,24],[1,11184810,36,-62,24],[1,11184810,0,0,66],[1,-1,0,0,27]]</jsonData>
+    <!-- New adventure (Zombie Shooter FPS) -->
+    <jsonData id="MenuNew">[5592405,[5,16777215,20,0,0,60,120,60],[0,16777215,9,-75,-11,-19,-49,-85]]</jsonData>
+    <!-- Options (Zombie Shooter FPS) -->
+    <jsonData id="MenuOptions">[5592405,[4,16777215,12,-75,-50,75,-50],[4,16777215,12,-75,0,75,0],[4,16777215,12,-75,50,75,50],[1,16777215,-35,-50,18],[1,16777215,30,0,18],[1,16777215,-5,50,18]]</jsonData>
+</resources>

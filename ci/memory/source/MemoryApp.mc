@@ -94,6 +94,7 @@ class Autopilot {
 
     private function _startScene() as Void {
         var s = _scenes[_scene];
+        Nav.releaseMenu();      // as Nav.startGame does
         var view = new GameView(s[0], s[1]);
         _view = view;
         // Like the main menu: the game replaces the menu, the title stays underneath.

@@ -1,0 +1,26 @@
+<resources>
+    <!-- Main menu icons (source/MenuIcon.mc), one jsonData per item: [badge colour, command, command...].
+         Coordinates in hundredths of the glyph size, from the badge centre (x right, y down); colours are
+         RGB numbers in decimal (0xAA0000 = 11141120), -1 is the badge colour. Commands:
+           [0, colour, x1, y1, x2, y2, ...]               filled polygon
+           [1, colour, x, y, radius]                       filled circle
+           [2, colour, x, y, radius x, radius y]           filled ellipse
+           [3, colour, x, y, width, height]                filled rectangle
+           [4, colour, pen, x1, y1, x2, y2]                line
+           [5, colour, pen, x, y, radius, from, to]        arc, counter-clockwise, in degrees
+           [6, track colour, progress colour]              the adventure's progress, round the badge
+         Same ids in ../../../resources/drawables/menu.xml. -->
+
+    <!-- Survival (Lick Attack!) -->
+    <jsonData id="MenuSurvival">[16733610,[0,16755285,-78,0,-70,-88,-12,-50],[0,16755285,78,0,70,-88,12,-50],[2,16755285,0,12,82,70],[1,85,-32,2,12],[1,85,32,2,12],[1,16711765,0,30,10]]</jsonData>
+    <!-- Toilet mode (Lick Attack!) -->
+    <jsonData id="MenuToilet">[5614335,[3,16777215,-80,-85,40,85],[0,16777215,-45,-12,85,-12,75,15,45,40,0,48,-45,48],[0,16777215,-30,40,20,40,30,85,-40,85],[4,-1,8,-40,2,78,2]]</jsonData>
+    <!-- Adventure (Lick Attack!) -->
+    <jsonData id="MenuAdventure">[5614165,[0,16777215,-95,75,-15,-25,15,20,50,-2,95,75],[4,16777215,12,-15,-20,-15,-95],[0,16776960,-15,-95,60,-72,-15,-50],[6,21760,16776960]]</jsonData>
+    <!-- Workshop (Lick Attack!) -->
+    <jsonData id="MenuShop">[5570730,[0,16733610,-45,0,-95,-45,-95,45],[0,16733610,45,0,95,-45,95,45],[1,16776960,0,0,55],[5,16755200,12,0,0,30,0,240]]</jsonData>
+    <!-- New adventure (Lick Attack!) -->
+    <jsonData id="MenuNew">[5592490,[5,16777215,20,0,0,60,120,60],[0,16777215,9,-75,-11,-19,-49,-85]]</jsonData>
+    <!-- Options (Lick Attack!) -->
+    <jsonData id="MenuOptions">[5592490,[4,16777215,12,-75,-50,75,-50],[4,16777215,12,-75,0,75,0],[4,16777215,12,-75,50,75,50],[1,16777215,-35,-50,18],[1,16777215,30,0,18],[1,16777215,-5,50,18]]</jsonData>
+</resources>
